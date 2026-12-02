@@ -95,6 +95,34 @@ describe('saved master versions import service', () => {
 		]);
 	});
 
+	test('publishes a historical profile only after its index is ready', async () => {
+		const writes: string[] = [];
+		const importer = createService(
+			[imported('ios', iosVersion, 'decoded')],
+			writes,
+		);
+		const selected = profile('ios', iosVersion);
+		const failed = await importer.importArchiveProfile(selected, async () => {
+			throw new Error('catalog index could not be written');
+		});
+		expect(failed).toMatchObject({
+			status: 'import-failed',
+			errorMessage: 'catalog index could not be written',
+		});
+		expect(writes).toEqual(['verified:ios']);
+
+		const complete = await importer.importArchiveProfile(selected, async () => {
+			writes.push('index:ios');
+		});
+		expect(complete.status).toBe('supported');
+		expect(writes).toEqual([
+			'verified:ios',
+			'verified:ios',
+			'index:ios',
+			'catalog:ios',
+		]);
+	});
+
 	test('builds and verifies every supported Android and iOS combination', async () => {
 		const writes: string[] = [];
 		const importer = createService(

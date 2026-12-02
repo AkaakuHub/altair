@@ -96,7 +96,19 @@ export class SavedMasterVersionsImportService {
 		};
 	}
 
-	private async importProfile(profile: SavedMasterVersionProfile): Promise<{
+	async importArchiveProfile(
+		profile: SavedMasterVersionProfile,
+		prepareCatalogIndex: () => Promise<void>,
+	): Promise<SavedMasterVersionProfileResult> {
+		const { result } = await this.importProfile(profile, prepareCatalogIndex);
+		this.ports.progressReporter.profileCompleted(1, 1, result);
+		return result;
+	}
+
+	private async importProfile(
+		profile: SavedMasterVersionProfile,
+		prepareCatalogIndex?: () => Promise<void>,
+	): Promise<{
 		result: SavedMasterVersionProfileResult;
 		manifest: PlatformManifest | null;
 	}> {
@@ -130,16 +142,18 @@ export class SavedMasterVersionsImportService {
 			resourceVersion: profile.resourceVersion,
 			sourceSha256: profile.catalogSourceSha256,
 		});
+		let catalog: CatalogMasterManifest;
 		try {
-			await this.ports.manifestStore.writeCatalog(
-				createCatalogMasterManifest({
-					clientVersion: profile.clientVersion,
-					resourceVersion: profile.resourceVersion,
-					catalogIdentitySha256: identitySha256,
-					catalogSourceSha256: profile.catalogSourceSha256,
-					entries,
-				}),
-			);
+			catalog = createCatalogMasterManifest({
+				clientVersion: profile.clientVersion,
+				resourceVersion: profile.resourceVersion,
+				catalogIdentitySha256: identitySha256,
+				catalogSourceSha256: profile.catalogSourceSha256,
+				entries,
+			});
+			if (prepareCatalogIndex === undefined) {
+				await this.ports.manifestStore.writeCatalog(catalog);
+			}
 		} catch (error) {
 			return {
 				result: failedMasterVersionProfile(profile, error),
@@ -180,6 +194,10 @@ export class SavedMasterVersionsImportService {
 				})),
 			});
 			await this.ports.manifestStore.writeVerified(manifest);
+			if (prepareCatalogIndex !== undefined) {
+				await prepareCatalogIndex();
+				await this.ports.manifestStore.writeCatalog(catalog);
+			}
 			return { result, manifest };
 		} catch (error) {
 			return {

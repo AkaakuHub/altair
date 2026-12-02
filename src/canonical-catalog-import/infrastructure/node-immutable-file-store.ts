@@ -1,5 +1,6 @@
-import { mkdir, open, readFile, unlink } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { link, mkdir, open, readFile, unlink } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 
 export async function storeImmutableFile(
 	destinationPath: string,
@@ -11,27 +12,27 @@ export async function storeImmutableFile(
 		verifyExisting(existing, bytes, conflictError);
 		return 'existing';
 	}
-	await mkdir(dirname(destinationPath), { recursive: true });
-	let destinationCreated = false;
+	const directory = dirname(destinationPath);
+	await mkdir(directory, { recursive: true });
+	const pendingPath = join(directory, `.immutable-${randomUUID()}`);
+	const pending = await open(pendingPath, 'wx');
 	try {
-		const destination = await open(destinationPath, 'wx');
-		destinationCreated = true;
 		try {
-			await destination.writeFile(bytes);
-			await destination.sync();
+			await pending.writeFile(bytes);
+			await pending.sync();
 		} finally {
-			await destination.close();
+			await pending.close();
 		}
-		return 'copied';
-	} catch (error) {
-		if (isNodeError(error, 'EEXIST')) {
+		try {
+			await link(pendingPath, destinationPath);
+		} catch (error) {
+			if (!isNodeError(error, 'EEXIST')) throw error;
 			verifyExisting(await readFile(destinationPath), bytes, conflictError);
 			return 'existing';
 		}
-		if (destinationCreated) {
-			await unlink(destinationPath).catch(() => undefined);
-		}
-		throw error;
+		return 'copied';
+	} finally {
+		await unlink(pendingPath);
 	}
 }
 
@@ -51,7 +52,7 @@ function verifyExisting(
 ): void {
 	if (
 		existing.byteLength !== source.byteLength ||
-		!Buffer.from(existing).equals(Buffer.from(source))
+		Buffer.compare(existing, source) !== 0
 	) {
 		throw conflictError();
 	}

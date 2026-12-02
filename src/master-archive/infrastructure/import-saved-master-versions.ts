@@ -60,7 +60,6 @@ export async function importSavedMasterVersions(
 	const storage = resolveRuntimeStorageLayout(environment);
 	const archiveRoot = storage.masterArchiveRoot;
 	const { archiveExtension } = options;
-	const derivedSources = await locateSavedDerivedSources(environment);
 	const fieldNameRegistry = STATIC_MASTER_FIELD_NAME_REGISTRY;
 	const blobStore = new NodeContentAddressedBlobStore(
 		join(archiveRoot, 'blobs'),
@@ -78,15 +77,9 @@ export async function importSavedMasterVersions(
 	);
 	const integrityVerifier = new SavedMasterResourceIntegrityVerifier();
 	const decryptor = new SavedMasterResourceDecryptor();
-	const candidateValidator = await composeSavedReleaseCandidateValidator({
-		archiveRoot,
-		blobStore,
-		fieldNameRegistry,
-		readModels: OFFICIAL_READ_MODEL_DEFINITIONS,
-		derivedSources,
-		documentReader: new NodeSavedJsonDocumentReader(),
-		...(archiveExtension === undefined ? {} : { archiveExtension }),
-	});
+	let candidateValidator:
+		| Awaited<ReturnType<typeof composeSavedReleaseCandidateValidator>>
+		| undefined;
 	const catalogIndexStore = new NodeSavedCatalogIndexStore(archiveRoot);
 
 	const registry = readResourceVersionRegistry(
@@ -173,7 +166,20 @@ export async function importSavedMasterVersions(
 				reportStore,
 			}),
 		manifestStore: new NodeMasterManifestStore(archiveRoot),
-		candidateValidator,
+		candidateValidator: {
+			buildAndVerify: async (pair) => {
+				candidateValidator ??= await composeSavedReleaseCandidateValidator({
+					archiveRoot,
+					blobStore,
+					fieldNameRegistry,
+					readModels: OFFICIAL_READ_MODEL_DEFINITIONS,
+					derivedSources: await locateSavedDerivedSources(environment),
+					documentReader: new NodeSavedJsonDocumentReader(),
+					...(archiveExtension === undefined ? {} : { archiveExtension }),
+				});
+				return candidateValidator.buildAndVerify(pair);
+			},
+		},
 		progressReporter: {
 			profileCompleted: (completed, total, result) => {
 				process.stderr.write(
@@ -182,6 +188,28 @@ export async function importSavedMasterVersions(
 			},
 		},
 	});
+
+	if (profile !== undefined) {
+		const source = catalogSourcesByProfile.get(savedMasterProfileKey(profile));
+		if (source === undefined) {
+			throw new Error('Saved archive catalog source is missing');
+		}
+		const imported = await service.importArchiveProfile(
+			source.profile,
+			async () => {
+				await catalogIndexStore.write(
+					source.identity,
+					await source.sourceReader.read(),
+				);
+			},
+		);
+		if (imported.status !== 'supported') {
+			throw new Error(
+				`Saved archive catalog import failed: ${JSON.stringify(imported)}`,
+			);
+		}
+		return imported;
+	}
 
 	const result = await service.importProfiles(profiles);
 	for (const profile of result.profiles) {
@@ -195,14 +223,7 @@ export async function importSavedMasterVersions(
 			await source.sourceReader.read(),
 		);
 	}
-	if (profile !== undefined) {
-		const imported = result.profiles[0];
-		if (imported?.status !== 'supported')
-			throw new Error(
-				`Saved archive catalog import failed: ${JSON.stringify(imported)}`,
-			);
-		return imported;
-	}
+
 	const releaseIndexAdditions: RuntimeReleaseIndex = {};
 	for (const release of result.releasePairs) {
 		if (release.status === 'verified' && release.releaseId !== null) {

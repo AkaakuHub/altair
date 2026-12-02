@@ -1,10 +1,11 @@
 import { Database } from 'bun:sqlite';
 import { afterEach, describe, expect, test } from 'bun:test';
-import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { importCanonicalCatalogs } from '../src/canonical-catalog-import/infrastructure/node-canonical-catalog-import.ts';
+import { storeImmutableFile } from '../src/canonical-catalog-import/infrastructure/node-immutable-file-store.ts';
 
 const resourceVersion = 'R2606002@RQMqABAxdj0b5c8TKh4+PNDUYQ==';
 const clientVersion = '5.1.0';
@@ -20,6 +21,23 @@ afterEach(async () => {
 });
 
 describe('canonical catalog import', () => {
+	test('concurrent writers publish a single complete immutable file', async () => {
+		const root = await temporaryRoot();
+		const path = join(root, 'immutable');
+		const bytes = Buffer.alloc(2 * 1024 * 1024, 42);
+		const conflict = () => new Error('immutable bytes differ');
+		const statuses = await Promise.all([
+			storeImmutableFile(path, bytes, conflict),
+			storeImmutableFile(path, bytes, conflict),
+		]);
+		expect(statuses.sort()).toEqual(['copied', 'existing']);
+		await expect(
+			storeImmutableFile(path, Buffer.alloc(bytes.length, 7), conflict),
+		).rejects.toThrow('immutable bytes differ');
+		expect(Buffer.compare(await readFile(path), bytes)).toBe(0);
+		expect(await readdir(root)).toEqual(['immutable']);
+	});
+
 	test('Android gzip JSONをbyte-identicalにcopyし、同一destinationをexistingにする', async () => {
 		const root = await temporaryRoot();
 		const sourceRoot = join(root, 'source');
