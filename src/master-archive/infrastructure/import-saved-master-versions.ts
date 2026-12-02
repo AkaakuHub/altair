@@ -11,7 +11,10 @@ import {
 	parseRuntimeReleaseIndex,
 	type RuntimeReleaseIndex,
 } from 'altair/master-archive/domain/runtime-release-index';
-import { savedMasterProfileKey } from 'altair/master-archive/domain/saved-master-version-import';
+import {
+	type SavedMasterVersionIdentity,
+	savedMasterProfileKey,
+} from 'altair/master-archive/domain/saved-master-version-import';
 import { AndroidMasterCatalogAdapter } from 'altair/master-archive/infrastructure/android-master-catalog-adapter';
 import { composeSavedReleaseCandidateValidator } from 'altair/master-archive/infrastructure/compose-saved-release-candidate-validator';
 import { createMasterResourcePayloadReader } from 'altair/master-archive/infrastructure/create-master-resource-payload-reader';
@@ -51,6 +54,7 @@ export async function importSavedMasterVersions(
 	options: {
 		archiveExtension?: ArchiveSourceExtension;
 		catalogRoot?: string;
+		archiveProfile?: SavedMasterVersionIdentity;
 	} = {},
 ) {
 	const storage = resolveRuntimeStorageLayout(environment);
@@ -85,8 +89,35 @@ export async function importSavedMasterVersions(
 	});
 	const catalogIndexStore = new NodeSavedCatalogIndexStore(archiveRoot);
 
+	const registry = readResourceVersionRegistry(
+		storage.resourceVersionRegistryRoot,
+	);
+	const profile = options.archiveProfile;
+	if (
+		profile !== undefined &&
+		!registry[profile.platform][profile.clientVersion]?.includes(
+			profile.resourceVersion,
+		)
+	) {
+		throw new Error(
+			`Saved archive catalog is not registered: ${profile.platform} ${profile.clientVersion} ${profile.resourceVersion}`,
+		);
+	}
+	const selectedRegistry =
+		profile === undefined
+			? registry
+			: {
+					android:
+						profile.platform === 'android'
+							? { [profile.clientVersion]: [profile.resourceVersion] }
+							: {},
+					ios:
+						profile.platform === 'ios'
+							? { [profile.clientVersion]: [profile.resourceVersion] }
+							: {},
+				};
 	const savedProfiles = await savedCatalogProfiles(
-		readResourceVersionRegistry(storage.resourceVersionRegistryRoot),
+		selectedRegistry,
 		options.catalogRoot ?? storage.catalogRoot,
 	);
 	if (savedProfiles.length === 0) {
@@ -163,6 +194,14 @@ export async function importSavedMasterVersions(
 			source.identity,
 			await source.sourceReader.read(),
 		);
+	}
+	if (profile !== undefined) {
+		const imported = result.profiles[0];
+		if (imported?.status !== 'supported')
+			throw new Error(
+				`Saved archive catalog import failed: ${JSON.stringify(imported)}`,
+			);
+		return imported;
 	}
 	const releaseIndexAdditions: RuntimeReleaseIndex = {};
 	for (const release of result.releasePairs) {
