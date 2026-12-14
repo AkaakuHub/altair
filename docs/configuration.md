@@ -15,7 +15,7 @@ Run the commands from the repository root. Install Bun and Node.js, then run `bu
 <DATA_ROOT>/
   inputs/
     catalogs/                            # created by the catalog command
-    resource-version-registry/
+    registry/
       client-res.json
       client-ios-res.json
     archives/

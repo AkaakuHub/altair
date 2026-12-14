@@ -38,7 +38,7 @@ describe('runtime release preflight service', () => {
 
 		const result = preflightRuntimeRelease(
 			{
-				resourceVersionRegistryRoot: '/release/resource-version-registry',
+				resourceVersionRegistryRoot: '/release/registry',
 				activeMasterDatabasePath: '/release/active.sqlite',
 				selectedMasterReleasePath: '/release/selected-release.json',
 				clientVersion: '5.1.0',
@@ -92,7 +92,7 @@ describe('runtime release preflight service', () => {
 		expect(() =>
 			preflightRuntimeRelease(
 				{
-					resourceVersionRegistryRoot: '/release/resource-version-registry',
+					resourceVersionRegistryRoot: '/release/registry',
 					activeMasterDatabasePath: '/release/active.sqlite',
 					selectedMasterReleasePath: '/release/selected-release.json',
 					clientVersion: '5.1.0',

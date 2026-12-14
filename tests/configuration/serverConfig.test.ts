@@ -40,7 +40,7 @@ test('別の作業ディレクトリでも初期所持品と登録情報の既�
 			),
 		);
 		expect(config.resourceVersionRegistryRoot).toBe(
-			join(environment.DATA_ROOT, 'inputs', 'resource-version-registry'),
+			join(environment.DATA_ROOT, 'inputs', 'registry'),
 		);
 		expect(() =>
 			loadConfig({

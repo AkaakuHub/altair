@@ -22,7 +22,7 @@ export function createStandaloneConfig(archiveRoot: string): {
 			import.meta.dir,
 			'../../../official-user-initial-state',
 		),
-		resourceVersionRegistryRoot: join(archiveRoot, 'resource-version-registry'),
+		resourceVersionRegistryRoot: join(archiveRoot, 'registry'),
 		requestLogEnabled: false,
 		requestLogDbPath: ':memory:',
 		stateDbPath: ':memory:',

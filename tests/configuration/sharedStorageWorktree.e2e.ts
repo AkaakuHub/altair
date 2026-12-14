@@ -15,7 +15,7 @@ test('別worktreeからも同じ外部入力と永続DBを参照する', async (
 	const temporary = await mkdtemp(join(tmpdir(), 'shared-worktree-'));
 	const checkout = join(temporary, 'checkout');
 	const storage = join(temporary, 'storage');
-	const registry = join(storage, 'inputs/resource-version-registry');
+	const registry = join(storage, 'inputs/registry');
 	let created = false;
 	try {
 		await mkdir(registry, { recursive: true });

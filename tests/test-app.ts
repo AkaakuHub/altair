@@ -34,7 +34,7 @@ export const config: ServerConfig = {
 	officialUserInitialStateRoot: fileURLToPath(
 		new URL('../official-user-initial-state', import.meta.url),
 	),
-	resourceVersionRegistryRoot: `${root}/resource-version-registry`,
+	resourceVersionRegistryRoot: `${root}/registry`,
 	requestLogEnabled: true,
 	requestLogDbPath: ':memory:',
 	stateDbPath: ':memory:',

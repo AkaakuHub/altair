@@ -11,7 +11,7 @@ export function resolveRuntimeStorageLayout(
 		root,
 		inputs,
 		catalogRoot: join(inputs, 'catalogs'),
-		resourceVersionRegistryRoot: join(inputs, 'resource-version-registry'),
+		resourceVersionRegistryRoot: join(inputs, 'registry'),
 		archiveSourceRoot: join(inputs, 'archives'),
 		webViewGachaSourceRoot: join(inputs, 'webview', 'gacha-detail'),
 		commentsDb: join(inputs, 'comments', 'comments.sqlite'),
