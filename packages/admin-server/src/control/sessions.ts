@@ -3,10 +3,13 @@ import type {
 	AccountLinkState,
 	ServerState,
 } from '../../../../src/server-state-schema.ts';
-import { authenticateGameAccount } from '../../../../src/state/game-account.ts';
+import {
+	authenticateGameAccount,
+	gameAccountRevision,
+} from '../../../../src/state/game-account.ts';
 import { findRegisteredUser } from '../../../../src/state/registered-user-state.ts';
 
-type Session = { link: AccountLinkState; device: string; expires: number };
+type Session = { revision: AccountLinkState; device: string; expires: number };
 export const lifetimeSeconds = 1800;
 function key(token: string) {
 	return createHash('sha256').update(token).digest('hex');
@@ -21,10 +24,11 @@ export function createControlSessions(state: ServerState) {
 		if (!token) return;
 		const session = sessions.get(key(token));
 		if (!session) return;
-		const user = findRegisteredUser(state, session.link.playerId);
+		const user = findRegisteredUser(state, session.revision.playerId);
 		if (
 			session.expires <= Date.now() ||
-			!state.accountLinks.includes(session.link) ||
+			gameAccountRevision(state, session.revision.playerId) !==
+				session.revision ||
 			user?.deviceSpecificId !== session.device
 		) {
 			revoke(token);
@@ -35,15 +39,15 @@ export function createControlSessions(state: ServerState) {
 	function login(playerId: string, password: string) {
 		const account = authenticateGameAccount(state, playerId, password);
 		if (!account) return;
-		const { user, link } = account;
+		const { user, revision } = account;
 		const now = Date.now();
 		for (const [id, session] of sessions) {
-			if (session.expires <= now || session.link.playerId === playerId)
+			if (session.expires <= now || session.revision.playerId === playerId)
 				sessions.delete(id);
 		}
 		const token = randomBytes(32).toString('base64url');
 		sessions.set(key(token), {
-			link,
+			revision,
 			device: user.deviceSpecificId,
 			expires: now + lifetimeSeconds * 1000,
 		});

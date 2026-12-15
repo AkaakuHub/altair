@@ -76,7 +76,7 @@ test('Accessの対象と本人を検証して管理操作と各プレイヤー�
 	).toBe(403);
 	const me = '/control/api/me';
 	const login = '/control/api/login';
-	async function setup(user: typeof a, password: string) {
+	async function setPassword(user: typeof a, password: string) {
 		const linked = await app.request(`${origin}/v1/account/set_connect_data`, {
 			method: 'POST',
 			headers: {
@@ -86,6 +86,9 @@ test('Accessの対象と本人を検証して管理操作と各プレイヤー�
 			body: JSON.stringify({ provider: 1, id_token: password }),
 		});
 		expect(linked.status).toBe(200);
+	}
+	async function setup(user: typeof a, password: string) {
+		await setPassword(user, password);
 		const response = await call(login, '', {
 			playerId: user.player_id,
 			password,
@@ -169,4 +172,26 @@ test('Accessの対象と本人を検証して管理操作と各プレイヤー�
 			})
 		).status,
 	).toBe(200);
+	await setPassword(b, 'updated');
+	expect(await (await call(me, bob)).json()).toBeNull();
+	expect((await call(me, bob, profile)).status).toBe(401);
+	const updated = await call(login, '', {
+		playerId: b.player_id,
+		password: 'updated',
+	});
+	expect(updated.status).toBe(200);
+	const current = z
+		.string()
+		.parse(updated.headers.get('set-cookie'))
+		.split(';')[0];
+	expect(
+		(
+			await call('/v1/account/connect', '', {
+				player_id: b.player_id,
+				provider: 1,
+				id_token: 'updated',
+			})
+		).status,
+	).toBe(200);
+	expect(await (await call(me, current)).json()).toBeNull();
 });

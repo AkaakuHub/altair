@@ -25,8 +25,8 @@ export async function setAccountConnectData(
 	c: Context,
 	context: StateRouteContext,
 ): Promise<Response> {
-	return withRequestUser(c, context, async (requestUser) => {
-		const request = readAccountLinkRequest(await readJson(c.req.raw));
+	const request = readAccountLinkRequest(await readJson(c.req.raw));
+	return withRequestUser(c, context, (requestUser) => {
 		if (request.idToken.length === 0) {
 			return context.respondError(c, 'accountLinkTargetNotFound');
 		}
