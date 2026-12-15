@@ -1,53 +1,62 @@
 import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
+import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
 import type { AppRouteWiring } from '../../../../src/server-composition/app-route-wiring.ts';
 import { createPlayerControl, profileInput } from './players.ts';
+import { createControlSessions, lifetimeSeconds } from './sessions.ts';
+
+const cookie = '__Host-control';
+const options = {
+	path: '/',
+	secure: true,
+	httpOnly: true,
+	sameSite: 'Strict',
+} as const;
+const credentials = z.strictObject({
+	playerId: z.string().trim().min(1).max(64),
+	password: z.string().min(1).max(2048),
+});
 
 export function registerControl(
 	app: Hono,
 	{ state, runtimeConfig }: Pick<AppRouteWiring, 'state' | 'runtimeConfig'>,
 ) {
 	const players = createPlayerControl(state, runtimeConfig.stateStore);
-	const api = new Hono<{ Variables: { subject: string } }>();
-	const limit = bodyLimit({ maxSize: 4096 });
-	const player = zValidator(
-		'json',
-		z.strictObject({ playerId: z.string().min(1) }),
-		(result, c) => {
-			if (!result.success) return c.body(null, 400);
-		},
-	);
-	api.use(
-		'*',
-		async (c, next) => (c.get('subject') ? next() : c.body(null, 403)),
-		limit,
-	);
-	api.get('/me', (c) => c.json(players.profile(c.get('subject'))));
-	api.put('/me', zValidator('json', profileInput), (c) => {
-		const subject = c.get('subject');
-		if (!players.update(subject, c.req.valid('json'))) return c.body(null, 403);
-		return c.json(players.profile(subject));
-	});
+	const sessions = createControlSessions(state);
+	const api = new Hono();
+	api.use('*', bodyLimit({ maxSize: 4096 }));
 	api.post(
-		'/link',
-		zValidator('json', z.strictObject({ code: z.string().length(32) })),
+		'/login',
+		zValidator('json', credentials, (result, c) => {
+			if (!result.success) return c.body(null, 400);
+		}),
 		(c) => {
-			const subject = c.get('subject');
-			if (!players.link(subject, c.req.valid('json').code))
-				return c.body(null, 403);
-			return c.json(players.profile(subject));
+			const { playerId, password } = c.req.valid('json');
+			const session = sessions.login(playerId, password);
+			if (!session) return c.body(null, 401);
+			sessions.revoke(getCookie(c, cookie));
+			setCookie(c, cookie, session.token, {
+				...options,
+				maxAge: lifetimeSeconds,
+			});
+			return c.json(players.profile(session.user));
 		},
 	);
-	app.route('/control/api', api);
-	app.post('/admin/control/issue', limit, player, (c) => {
-		const code = players.issue(c.req.valid('json').playerId);
-		return code ? c.json({ code }) : c.body(null, 409);
+	api.post('/logout', (c) => {
+		sessions.revoke(getCookie(c, cookie));
+		deleteCookie(c, cookie, options);
+		return c.body(null, 204);
 	});
-	app.post('/admin/control/revoke', limit, player, (c) =>
-		players.revoke(c.req.valid('json').playerId)
-			? c.body(null, 204)
-			: c.body(null, 404),
-	);
+	api.get('/me', (c) => {
+		const user = sessions.resolve(getCookie(c, cookie));
+		return c.json(user ? players.profile(user) : null);
+	});
+	api.put('/me', zValidator('json', profileInput), (c) => {
+		const user = sessions.resolve(getCookie(c, cookie));
+		if (!user) return c.body(null, 401);
+		return c.json(players.update(user, c.req.valid('json')));
+	});
+	app.route('/control/api', api);
 }

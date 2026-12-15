@@ -16,7 +16,7 @@ test('Accessの対象と本人を検証して管理操作と各プレイヤー�
 		{
 			CONTROL_ORIGIN: origin,
 			CONTROL_TEAM: 'test',
-			CONTROL_MEMBER_AUD: 'members',
+
 			CONTROL_OWNER_AUD: 'admin',
 		},
 		async () => keys.publicKey,
@@ -43,74 +43,91 @@ test('Accessの対象と本人を検証して管理操作と各プレイヤー�
 			.sign(keys.privateKey);
 	}
 	const owner = await sign('alice', 'admin');
-	const alice = await sign('alice', 'members');
-	const bob = await sign('bob', 'members');
-	function call(path: string, token: string, body?: object, source = origin) {
+	const unrelated = await sign('alice', 'unrelated');
+	function call(
+		path: string,
+		cookie = '',
+		body?: object,
+		token = '',
+		source = origin,
+	) {
 		return app.request(origin + path, {
 			method: body ? (path === '/control/api/me' ? 'PUT' : 'POST') : 'GET',
 			headers: {
 				'cf-access-jwt-assertion': token,
 				origin: source,
+				cookie,
 				'content-type': 'application/json',
 			},
 			...(body ? { body: JSON.stringify(body) } : {}),
 		});
 	}
-	for (const path of [
-		'/admin',
-		'/admin/state.json',
-		'/control/server',
-		'/control/server/ui/index.html',
-	]) {
-		expect((await call(path, '')).status).toBe(401);
-		expect((await call(path, alice)).status).toBe(403);
-	}
+	const admin = '/admin/state.json?page=users';
+	expect((await call(admin, '', undefined, owner)).status).toBe(200);
+	expect(
+		(await call(admin, '', undefined, await sign('alice', 'admin', '-1h')))
+			.status,
+	).toBe(403);
+	expect((await call(admin, '', undefined, `${owner}x`)).status).toBe(403);
+	expect(
+		(await call('/admin/reset', '', {}, owner, 'https://other.example')).status,
+	).toBe(403);
 	const me = '/control/api/me';
-	const link = '/control/api/link';
-	const issue = '/admin/control/issue';
-	expect((await call(me, await sign('alice', 'members', '-1h'))).status).toBe(
-		403,
-	);
-	expect((await call(me, `${bob}x`)).status).toBe(403);
+	const login = '/control/api/login';
+	async function setup(user: typeof a, password: string) {
+		const linked = await app.request(`${origin}/v1/account/set_connect_data`, {
+			method: 'POST',
+			headers: {
+				authorization: `Bearer ${user.session_token}`,
+				'content-type': 'application/json',
+			},
+			body: JSON.stringify({ provider: 1, id_token: password }),
+		});
+		expect(linked.status).toBe(200);
+		const response = await call(login, '', {
+			playerId: user.player_id,
+			password,
+		});
+		expect(response.status).toBe(200);
+		return (
+			z.string().parse(response.headers.get('set-cookie')).split(';')[0] ?? ''
+		);
+	}
+	const alice = await setup(a, 'first');
+	const bob = await setup(b, 'second');
+	expect(
+		(await call(login, '', { playerId: b.player_id, password: 'first' }))
+			.status,
+	).toBe(401);
 	expect(
 		(
 			await call(
-				issue,
-				owner,
-				{ playerId: a.player_id },
+				login,
+				'',
+				{ playerId: a.player_id, password: 'first' },
+				'',
 				'https://other.example',
 			)
 		).status,
 	).toBe(403);
-	async function invite(playerId: string) {
-		return z
-			.object({ code: z.string() })
-			.parse(await (await call(issue, owner, { playerId })).json());
+	for (const path of [
+		'/admin',
+		admin,
+		'/control/server',
+		'/control/server/ui/index.html',
+	]) {
+		expect((await call(path, alice)).status).toBe(401);
+		expect((await call(path, bob, undefined, unrelated)).status).toBe(403);
 	}
-	const expired = await invite(a.player_id);
-	const first = await invite(a.player_id);
-	expect((await call(link, bob, expired)).status).toBe(403);
-	expect((await call(link, alice, first)).status).toBe(200);
-	expect((await call(link, bob, first)).status).toBe(403);
-	expect(await (await call(me, bob)).json()).toBeNull();
-	expect((await call(link, bob, await invite(b.player_id))).status).toBe(200);
-	const login = '/v1/user/login';
+	expect(await (await call(me)).json()).toBeNull();
 	expect(
 		(
-			await call(login, '', {
+			await call('/v1/user/login', '', {
 				player_id: a.player_id,
 				device_specific_id: b.device_specific_id,
 			})
 		).status,
 	).toBe(401);
-	expect(
-		(
-			await call(login, '', {
-				player_id: a.player_id,
-				device_specific_id: a.device_specific_id,
-			})
-		).status,
-	).toBe(200);
 	const profile = { playerName: 'Changed', comment: 'test' };
 	expect(
 		(await call(me, alice, { ...profile, playerId: b.player_id })).status,
@@ -130,10 +147,17 @@ test('Accessの対象と本人を検証して管理操作と各プレイヤー�
 	const second = read.parse(await (await call(me, bob)).json());
 	expect(second.playerId).toBe(b.player_id);
 	expect(second.playerName).not.toBe(profile.playerName);
+	expect((await call('/control/api/logout', alice, {})).status).toBe(204);
+	expect((await call(me, alice, profile)).status).toBe(401);
+	expect(read.parse(await (await call(me, bob)).json()).playerId).toBe(
+		b.player_id,
+	);
 	expect(
-		(await call('/admin/control/revoke', owner, { playerId: a.player_id }))
-			.status,
-	).toBe(204);
-	expect((await call(me, alice, profile)).status).toBe(403);
-	expect((await call(login, '', { player_id: a.player_id })).status).toBe(401);
+		(
+			await call('/v1/user/login', '', {
+				player_id: a.player_id,
+				device_specific_id: a.device_specific_id,
+			})
+		).status,
+	).toBe(200);
 });

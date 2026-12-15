@@ -1,7 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import type { Context } from 'hono';
 import { calculateFanLevel } from '../../state/fan-level-calculation.ts';
-import { findRegisteredUser } from '../../state/registered-user-state.ts';
+import {
+	accountLinkProvider,
+	authenticateGameAccount,
+} from '../../state/game-account.ts';
 import { readJson } from '../http/read-json.ts';
 import type { AccountConnectResponse } from '../response-types/account-response-types.ts';
 import type { ResultResponse } from '../response-types/common-response-types.ts';
@@ -14,12 +17,9 @@ import { persistRouteState, withRequestUser } from './route-state.ts';
 import type { StateRouteContext } from './state-route-context.ts';
 import {
 	deleteRegisteredUser,
-	findAccountLink,
 	saveAccountLink,
 	updateUserLoginState,
 } from './user-login-account-state.ts';
-
-const ACCOUNT_LINK_PROVIDER = 1;
 
 export async function setAccountConnectData(
 	c: Context,
@@ -30,7 +30,7 @@ export async function setAccountConnectData(
 		if (request.idToken.length === 0) {
 			return context.respondError(c, 'accountLinkTargetNotFound');
 		}
-		if (request.provider !== ACCOUNT_LINK_PROVIDER) {
+		if (request.provider !== accountLinkProvider) {
 			return context.respondError(c, 'accountLinkTargetNotFound');
 		}
 		saveAccountLink(context.state, {
@@ -50,23 +50,20 @@ export async function connectAccount(
 	context: StateRouteContext,
 ): Promise<Response> {
 	const request = readAccountConnectRequest(await readJson(c.req.raw));
-	if (request.provider !== ACCOUNT_LINK_PROVIDER) {
+	if (request.provider !== accountLinkProvider) {
 		context.applyResponseHeaders(c, context.defaultHeaders);
 		return invalidAccountLinkResponse(c);
 	}
-	const accountLink = findAccountLink(
+	const account = authenticateGameAccount(
 		context.state,
-		request.provider,
 		request.playerId,
 		request.idToken,
 	);
-	const user = accountLink
-		? findRegisteredUser(context.state, request.playerId)
-		: undefined;
-	if (!accountLink || !user) {
+	if (!account) {
 		context.applyResponseHeaders(c, context.defaultHeaders);
 		return invalidAccountLinkResponse(c);
 	}
+	const { user, link: accountLink } = account;
 	const connectedUser = updateUserLoginState(
 		context.state,
 		user,

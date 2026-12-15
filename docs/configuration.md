@@ -52,12 +52,11 @@ bun run admin:build
 bun run admin:start
 ```
 
-Configure two Cloudflare Access self-hosted applications on the same HTTPS host. Keep the origin private and preserve the host header.
+Keep the API origin private and preserve the HTTPS host header when forwarding requests.
 
-- Protect `/control` with the member identity provider. Serve the site at this path and route `/control/api` and its children to the API.
-- Protect both `/control/server` and `/admin`, including their children, with one owner-only application. Require the owner identity and account membership. Route both paths to the API, including WebSocket upgrades.
-- Set `CONTROL_TEAM` to the team slug, `CONTROL_ORIGIN` to the HTTPS origin without a trailing slash, and `CONTROL_MEMBER_AUD` and `CONTROL_OWNER_AUD` to their distinct Access application audience tags. Restart the server. Missing configuration disables management access.
-- Open `/control/server`, select a player under Users and issue a single-use code. Deliver it privately to the verified player. Redeem it under `/control` within ten minutes. Restarting the API, changing the player record or issuing another code invalidates the code. Linking rotates the game session. Subsequent game logins require the registered device ID even after unlinking.
+- Serve the site at `/control` and route `/control/api` and its children to the API. Members sign in with their existing game player ID and account transfer password. A browser session lasts 30 minutes and ends on logout, a new browser login, a device transfer, credential removal or a server restart.
+- Route `/control/server` and `/admin` and their children to the API, including WebSocket upgrades. Protect both paths with one Cloudflare Access self-hosted application. Require both account membership and the owner's verified email.
+- Set `CONTROL_ORIGIN` to the HTTPS site origin without a trailing slash, `CONTROL_TEAM` to the Access team slug and `CONTROL_OWNER_AUD` to the owner application audience tag. Restart the server and open `/control/server`. Missing Access configuration disables server administration.
 
 For managed release switching, put an executable at `<DATA_ROOT>/config/service-control` that accepts `stop` and `start`, and set `PUBLIC_API_BASE_URL` to the client-facing API URL. The switch checks that URL for the maintenance response and verifies the backend using `HOST` and `PORT` after restart. To switch releases from the command line, run `bun run runtime:switch <release-id>`.
 

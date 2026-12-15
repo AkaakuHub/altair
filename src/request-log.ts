@@ -19,6 +19,16 @@ export function createRequestLogMiddleware(
 	const store = createSqliteRequestLogStore(options.sqlitePath);
 
 	return async (c, next) => {
+		if (
+			[
+				'/v1/user/login',
+				'/v1/register/set_new_user',
+				'/v1/register/approve_terms',
+				'/v1/account/connect',
+				'/v1/account/set_connect_data',
+			].includes(c.req.path)
+		)
+			return next();
 		const startedAt = new Date();
 		const requestBody = await readRequestBodySnapshot(c.req.raw);
 		await next();

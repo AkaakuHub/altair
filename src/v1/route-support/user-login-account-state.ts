@@ -103,20 +103,6 @@ export function saveAccountLink(
 	];
 }
 
-export function findAccountLink(
-	state: ServerState,
-	provider: number,
-	playerId: string,
-	idToken: string,
-): AccountLinkState | undefined {
-	return state.accountLinks.find(
-		(link) =>
-			link.provider === provider &&
-			link.playerId === playerId &&
-			link.idToken === idToken,
-	);
-}
-
 export function deleteRegisteredUser(
 	state: ServerState,
 	playerId: string,

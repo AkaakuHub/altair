@@ -30,11 +30,6 @@ export const chapterRuntimeStateSchema = z.object({
 export const registeredUserStateSchema = z.object({
 	playerId: z.string(),
 	deviceSpecificId: z.string(),
-	controlSubject: z
-		.string()
-		.regex(/^[a-f0-9]{64}$/)
-		.nullable()
-		.optional(),
 	sessionToken: z.string(),
 	playerName: z.string(),
 	birthday: z.string(),
