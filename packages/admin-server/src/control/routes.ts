@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto';
 import { zValidator } from '@hono/zod-validator';
-import { Hono } from 'hono';
+import { type Context, Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
@@ -25,6 +26,14 @@ export function registerControl(
 ) {
 	const players = createPlayerControl(state, runtimeConfig.stateStore);
 	const sessions = createControlSessions(state);
+	type Profile = ReturnType<typeof players.profile>;
+	function version(profile: Profile) {
+		return `"${createHash('sha256').update(JSON.stringify(profile)).digest('base64url')}"`;
+	}
+	function respond(c: Context, profile: Profile) {
+		c.header('ETag', version(profile));
+		return c.json(profile);
+	}
 	const api = new Hono();
 	api.use('*', bodyLimit({ maxSize: 4096 }));
 	api.post(
@@ -41,7 +50,7 @@ export function registerControl(
 				...options,
 				maxAge: lifetimeSeconds,
 			});
-			return c.json(players.profile(session.user));
+			return respond(c, players.profile(session.user));
 		},
 	);
 	api.post('/logout', (c) => {
@@ -51,12 +60,15 @@ export function registerControl(
 	});
 	api.get('/me', (c) => {
 		const user = sessions.resolve(getCookie(c, cookie));
-		return c.json(user ? players.profile(user) : null);
+		return user ? respond(c, players.profile(user)) : c.json(null);
 	});
 	api.put('/me', zValidator('json', profileInput), (c) => {
 		const user = sessions.resolve(getCookie(c, cookie));
 		if (!user) return c.body(null, 401);
-		return c.json(players.update(user, c.req.valid('json')));
+		const expected = c.req.header('If-Match');
+		if (!expected) return c.body(null, 428);
+		if (expected !== version(players.profile(user))) return c.body(null, 412);
+		return respond(c, players.update(user, c.req.valid('json')));
 	});
 	app.route('/control/api', api);
 }

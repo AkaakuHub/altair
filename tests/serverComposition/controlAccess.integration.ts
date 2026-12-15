@@ -50,6 +50,7 @@ test('Accessの対象と本人を検証して管理操作と各プレイヤー�
 		body?: object,
 		token = '',
 		source = origin,
+		version?: string,
 	) {
 		return app.request(origin + path, {
 			method: body ? (path === '/control/api/me' ? 'PUT' : 'POST') : 'GET',
@@ -57,6 +58,7 @@ test('Accessの対象と本人を検証して管理操作と各プレイヤー�
 				'cf-access-jwt-assertion': token,
 				origin: source,
 				cookie,
+				...(version ? { 'if-match': version } : {}),
 				'content-type': 'application/json',
 			},
 			...(body ? { body: JSON.stringify(body) } : {}),
@@ -132,11 +134,18 @@ test('Accessの対象と本人を検証して管理操作と各プレイヤー�
 	expect(
 		(await call(me, alice, { ...profile, playerId: b.player_id })).status,
 	).toBe(400);
-	expect((await call(me, alice, profile)).status).toBe(200);
+	const version = z.string().parse((await call(me, alice)).headers.get('etag'));
+	expect((await call(me, alice, profile)).status).toBe(428);
+	expect((await call(me, bob, profile, '', origin, version)).status).toBe(412);
+	expect((await call(me, alice, profile, '', origin, version)).status).toBe(
+		200,
+	);
+	expect((await call(me, alice, profile, '', origin, version)).status).toBe(
+		412,
+	);
 	const read = z.strictObject({
 		playerId: z.string(),
 		playerLevel: z.number(),
-
 		playerName: z.string(),
 		comment: z.string(),
 	});
