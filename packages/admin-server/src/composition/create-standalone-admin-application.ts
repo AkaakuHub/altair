@@ -19,7 +19,10 @@ export function createStandaloneAdminApplication(
 			),
 		],
 	});
+	const ui = createAdminUiRoutes();
 	return createAdminApp(configuration.server, () => ({
 		runtimeSwitchLauncher: launcher,
-	})).route('/admin', createAdminUiRoutes());
+	}))
+		.route('/admin', ui)
+		.route('/control/server', ui);
 }

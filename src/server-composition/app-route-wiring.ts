@@ -57,7 +57,7 @@ export function wireAppRoutes(
 
 	if (runtimeConfig.requestLogEnabled) {
 		app.use(
-			'*',
+			'/v1/*',
 			createRequestLogMiddleware({
 				sqlitePath: runtimeConfig.requestLogDbPath,
 			}),

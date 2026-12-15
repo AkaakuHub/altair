@@ -19,7 +19,7 @@ export function createAdminUiRoutes(
 		extensionPaths,
 	);
 	app.get('/ui/*', async (c) => {
-		const assetPath = c.req.path.slice('/admin/ui/'.length);
+		const assetPath = c.req.path.slice(c.req.path.indexOf('/ui/') + 4);
 		if (assetPath.includes('..') || assetPath.length === 0) {
 			return c.text('invalid admin asset path', 400);
 		}

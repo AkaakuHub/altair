@@ -4,6 +4,7 @@ import {
 	loadStandaloneAdminConfiguration,
 	type StandaloneAdminConfiguration,
 } from '../configuration/standalone-admin-config.ts';
+import { protectAdmin } from '../control/access.ts';
 
 export function startStandaloneAdminServer(
 	configuration: StandaloneAdminConfiguration,
@@ -13,7 +14,7 @@ export function startStandaloneAdminServer(
 		hostname: configuration.server.host,
 		port: configuration.server.port,
 		idleTimeout: 255,
-		fetch: app.fetch,
+		fetch: protectAdmin(app).fetch,
 	});
 }
 

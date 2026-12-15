@@ -29,7 +29,12 @@ export async function loginUser(
 		context.state,
 		getStringField(body, 'player_id'),
 	);
-	if (!user) {
+	if (
+		!user ||
+		(user.controlSubject !== undefined &&
+			(!user.deviceSpecificId ||
+				user.deviceSpecificId !== getStringField(body, 'device_specific_id')))
+	) {
 		persistRouteState(context);
 		return c.json(
 			{

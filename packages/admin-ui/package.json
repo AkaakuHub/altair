@@ -15,7 +15,8 @@
 		"react-router-dom": "^7.18.1",
 		"react-dom": "^19.2.7",
 		"@emotion/react": "^11.14.0",
-		"@emotion/styled": "^11.14.1"
+		"@emotion/styled": "^11.14.1",
+		"link-like-ui": "0.0.7"
 	},
 	"devDependencies": {
 		"@types/react": "^19.2.17",

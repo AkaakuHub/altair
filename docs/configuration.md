@@ -52,7 +52,14 @@ bun run admin:build
 bun run admin:start
 ```
 
-Open `/admin` on the configured host and port. For managed release switching, put an executable at `<DATA_ROOT>/config/service-control` that accepts `stop` and `start`, and set `PUBLIC_API_BASE_URL` to the client-facing API URL. The switch checks that URL for the maintenance response and verifies the backend using `HOST` and `PORT` after restart. To switch releases from the command line, run `bun run runtime:switch <release-id>`.
+Configure two Cloudflare Access self-hosted applications on the same HTTPS host. Keep the origin private and preserve the host header.
+
+- Protect `/control` with the member identity provider. Serve the site at this path and route `/control/api` and its children to the API.
+- Protect both `/control/server` and `/admin`, including their children, with one owner-only application. Require the owner identity and account membership. Route both paths to the API, including WebSocket upgrades.
+- Set `CONTROL_TEAM` to the team slug, `CONTROL_ORIGIN` to the HTTPS origin without a trailing slash, and `CONTROL_MEMBER_AUD` and `CONTROL_OWNER_AUD` to their distinct Access application audience tags. Restart the server. Missing configuration disables management access.
+- Open `/control/server`, select a player under Users and issue a single-use code. Deliver it privately to the verified player. Redeem it under `/control` within ten minutes. Restarting the API, changing the player record or issuing another code invalidates the code. Linking rotates the game session. Subsequent game logins require the registered device ID even after unlinking.
+
+For managed release switching, put an executable at `<DATA_ROOT>/config/service-control` that accepts `stop` and `start`, and set `PUBLIC_API_BASE_URL` to the client-facing API URL. The switch checks that URL for the maintenance response and verifies the backend using `HOST` and `PORT` after restart. To switch releases from the command line, run `bun run runtime:switch <release-id>`.
 
 ## Tests
 

@@ -5,7 +5,16 @@ const textEncoder = new TextEncoder();
 export function headersToRecord(headers: Headers): Record<string, string> {
 	const record: Record<string, string> = {};
 	headers.forEach((value, name) => {
-		record[name] = value;
+		if (
+			![
+				'cookie',
+				'set-cookie',
+				'authorization',
+				'cf-access-jwt-assertion',
+				'cf-access-authenticated-user-email',
+			].includes(name)
+		)
+			record[name] = value;
 	});
 	return record;
 }
