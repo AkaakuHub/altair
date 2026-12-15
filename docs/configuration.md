@@ -54,7 +54,7 @@ bun run admin:start
 
 Keep the API origin private and preserve the HTTPS host header when forwarding requests.
 
-- Serve the site at `/control` and route `/control/api` and its children to the API. Members sign in with their existing game player ID and account transfer password. A browser session lasts 30 minutes and ends on logout, a new browser login, a device transfer, credential removal or a server restart.
+- Serve the site at `/control` and route `/control/api` and its children to the API. Members sign in with their existing game player ID and account transfer password. Only the last password set for each account is valid. On startup, older entries are removed from the saved state. A browser session lasts 30 minutes and ends on logout, a new browser login, a device transfer, credential replacement or removal or a server restart.
 - Route `/control/server` and `/admin` and their children to the API, including WebSocket upgrades. Protect both paths with one Cloudflare Access self-hosted application. Require both account membership and the owner's verified email.
 - Set `CONTROL_ORIGIN` to the HTTPS site origin without a trailing slash, `CONTROL_TEAM` to the Access team slug and `CONTROL_OWNER_AUD` to the owner application audience tag. Restart the server and open `/control/server`. Missing Access configuration disables server administration.
 

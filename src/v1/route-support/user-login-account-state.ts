@@ -1,6 +1,5 @@
 import { randomUUID } from 'node:crypto';
 import type {
-	AccountLinkState,
 	RegisteredUserState,
 	ServerState,
 } from '../../server-state-schema.ts';
@@ -84,23 +83,6 @@ export function updateUserLoginState(
 	}
 	saveRegisteredUser(state, loggedInUser);
 	return loggedInUser;
-}
-
-export function saveAccountLink(
-	state: ServerState,
-	accountLink: AccountLinkState,
-): void {
-	state.accountLinks = [
-		...state.accountLinks.filter(
-			(link) =>
-				!(
-					link.provider === accountLink.provider &&
-					link.playerId === accountLink.playerId &&
-					link.idToken === accountLink.idToken
-				),
-		),
-		accountLink,
-	];
 }
 
 export function deleteRegisteredUser(

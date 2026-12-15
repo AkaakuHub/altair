@@ -1,9 +1,9 @@
 import type {
-	AccountLinkState,
 	RegisteredUserState,
 	ServerState,
 } from '../../../../../src/server-state-schema.ts';
 import { addFollowRelation } from '../../../../../src/state/follow-state.ts';
+import { saveAccountLink } from '../../../../../src/state/game-account.ts';
 import { renamePlayerScopedState } from '../../../../../src/state/player-scoped-state-lifecycle.ts';
 import {
 	createRegisteredUser,
@@ -150,19 +150,8 @@ export function updateAccountLinkFromForm(
 	) {
 		return false;
 	}
-	saveAdminAccountLink(state, { provider, playerId, idToken, platformType });
+	saveAccountLink(state, { provider, playerId, idToken, platformType });
 	return true;
-}
-
-function saveAdminAccountLink(
-	state: ServerState,
-	accountLink: AccountLinkState,
-): void {
-	state.accountLinks = replaceAdminEntryByKey(
-		state.accountLinks,
-		accountLink,
-		(link) => link.playerId,
-	);
 }
 
 function hasDifferentUser(

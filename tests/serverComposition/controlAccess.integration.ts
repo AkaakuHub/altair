@@ -175,6 +175,19 @@ test('Accessの対象と本人を検証して管理操作と各プレイヤー�
 	await setPassword(b, 'updated');
 	expect(await (await call(me, bob)).json()).toBeNull();
 	expect((await call(me, bob, profile)).status).toBe(401);
+	expect(
+		(await call(login, '', { playerId: b.player_id, password: 'second' }))
+			.status,
+	).toBe(401);
+	expect(
+		(
+			await call('/v1/account/connect', '', {
+				player_id: b.player_id,
+				provider: 1,
+				id_token: 'second',
+			})
+		).status,
+	).toBe(400);
 	const updated = await call(login, '', {
 		playerId: b.player_id,
 		password: 'updated',

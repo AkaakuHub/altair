@@ -1,9 +1,9 @@
 import type { UserStatusController } from '../../../../../src/application/user-status-controller.ts';
 import type { ServerState } from '../../../../../src/server-state-schema.ts';
+import { saveAccountLink } from '../../../../../src/state/game-account.ts';
 import { ensureUserHeaderState } from '../../../../../src/state/user-header-state.ts';
 import type { OfficialDataMigrationDump } from './official-data-migration-dump.ts';
 import type { OfficialDataMigrationApplyResultCollector } from './official-data-migration-feature-types.ts';
-import { upsertOfficialDataMigrationAccountLink } from './projectors/official-data-migration-account-link.ts';
 import {
 	createCardsFromResponse,
 	createDecksFromResponse,
@@ -34,7 +34,7 @@ export function applyOfficialDataMigrationAccountFeatures(
 	);
 	collector.addCategory('registeredUsers');
 	if (accountLinkIdToken.length > 0) {
-		upsertOfficialDataMigrationAccountLink(state, {
+		saveAccountLink(state, {
 			provider: 1,
 			playerId,
 			idToken: accountLinkIdToken,

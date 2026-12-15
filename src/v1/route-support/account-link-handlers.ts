@@ -4,6 +4,7 @@ import { calculateFanLevel } from '../../state/fan-level-calculation.ts';
 import {
 	accountLinkProvider,
 	authenticateGameAccount,
+	saveAccountLink,
 } from '../../state/game-account.ts';
 import { readJson } from '../http/read-json.ts';
 import type { AccountConnectResponse } from '../response-types/account-response-types.ts';
@@ -17,7 +18,6 @@ import { persistRouteState, withRequestUser } from './route-state.ts';
 import type { StateRouteContext } from './state-route-context.ts';
 import {
 	deleteRegisteredUser,
-	saveAccountLink,
 	updateUserLoginState,
 } from './user-login-account-state.ts';
 

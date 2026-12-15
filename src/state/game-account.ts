@@ -11,7 +11,7 @@ function digest(value: string) {
 	return createHash('sha256').update(value).digest();
 }
 
-export function gameAccountRevision(state: ServerState, playerId: string) {
+export function findGameAccount(state: ServerState, playerId: string) {
 	return state.accountLinks.findLast(
 		(link) =>
 			link.provider === accountLinkProvider && link.playerId === playerId,
@@ -24,26 +24,30 @@ export function authenticateGameAccount(
 	token: string,
 ) {
 	if (!playerId || !token) return;
-	const revision = gameAccountRevision(state, playerId);
-	if (!revision) return;
+	const link = findGameAccount(state, playerId);
+	if (!link) return;
 	const now = Date.now();
-	const recent = failures.get(revision);
+	const recent = failures.get(link);
 	const limit =
 		recent && recent.until > now ? recent : { until: now + 60_000, count: 0 };
 	if (limit.count >= 5) return;
-	const candidate = digest(token);
-	const link = state.accountLinks.find(
-		(item) =>
-			item.provider === accountLinkProvider &&
-			item.playerId === playerId &&
-			timingSafeEqual(digest(item.idToken), candidate),
-	);
-	if (!link) {
+	if (!timingSafeEqual(digest(link.idToken), digest(token))) {
 		limit.count++;
-		failures.set(revision, limit);
+		failures.set(link, limit);
 		return;
 	}
-	failures.delete(revision);
+	failures.delete(link);
 	const user = findRegisteredUser(state, playerId);
-	if (user) return { user, link, revision };
+	if (user) return { user, link };
+}
+
+export function latestAccountLinks(links: readonly AccountLinkState[]) {
+	const latest = new Map<string, AccountLinkState>();
+	for (const link of links)
+		latest.set(`${link.provider}:${link.playerId}`, link);
+	return [...latest.values()];
+}
+
+export function saveAccountLink(state: ServerState, link: AccountLinkState) {
+	state.accountLinks = latestAccountLinks([...state.accountLinks, link]);
 }

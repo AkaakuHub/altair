@@ -2,6 +2,7 @@ import type { UserStatusController } from '../application/user-status-controller
 import type { ServerRuntimeDefaults } from '../server-runtime-defaults.ts';
 import type { ServerState } from '../server-state-schema.ts';
 import type { UserArchiveCollectionState } from '../state/archive-collection-definition.ts';
+import { latestAccountLinks } from '../state/game-account.ts';
 import { syncGrandPrixRankingFromRuntime } from '../state/grand-prix-ranking-runtime-sync.ts';
 import { ensureUserHeaderStates } from '../state/user-header-state.ts';
 import type { UserLiveState } from '../state/user-live-state.ts';
@@ -15,6 +16,7 @@ export function applyServerStateMigrations(
 	resolveUserStatus: (playerId: string) => UserStatusController,
 	runtimeDefaults: ServerRuntimeDefaults,
 ): void {
+	state.accountLinks = latestAccountLinks(state.accountLinks);
 	addGradeChallengeRuntimeState(state, runtimeDefaults);
 	addGradeLiveRuntimeState(state, runtimeDefaults);
 	addUserGradeChallengeProgressState(state);
