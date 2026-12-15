@@ -1,4 +1,5 @@
-import { Button } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
+
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { SearchablePaginatedDataTable } from '../../components/SearchablePaginatedDataTable.tsx';
 import {
@@ -41,9 +42,10 @@ export function ArchiveListSection({
 					label: '',
 					render: (row) => (
 						<Button
-							size="small"
 							disabled={disabled}
 							onClick={() => onEdit(row)}
+							variant="secondary"
+							size="sm"
 						>
 							{messages.edit}
 						</Button>

@@ -1,6 +1,7 @@
 import type { UserCard } from '@altair/runtime/admin/dto/admin-catalog-schema.ts';
 import AddIcon from '@mui/icons-material/Add';
-import { Box, Button, Grid, TextField } from '@mui/material';
+import { Box, Grid, TextField } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import type { AdminFormValues } from '../../../form-value.ts';
 import type { AdminTargetSelectionControl } from '../../../hooks/useAdminTargetSelection.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
@@ -69,38 +70,38 @@ export function CardAddForm({
 					</Grid>
 					<Grid size={{ xs: 12, md: 2 }}>
 						<Button
-							fullWidth
-							variant="contained"
-							startIcon={<AddIcon />}
 							type="submit"
-							loading={isSubmitting}
 							disabled={isSubmitting || !canAddCard(playerId, cardDatasId)}
+							variant="primary"
+							aria-busy={isSubmitting}
+							style={{ width: '100%' }}
 						>
+							<AddIcon />
 							{messages.inventory.addCard}
 						</Button>
 					</Grid>
 					<Grid size={{ xs: 12, md: 2 }}>
 						<Button
-							fullWidth
-							variant="outlined"
 							title={messages.inventory.addAllReachableDescription}
 							disabled={isSubmitting || playerId.length === 0}
 							onClick={() =>
 								void submitPlayerForm('/admin/user-card/add-all', playerId, {})
 							}
+							variant="secondary"
+							style={{ width: '100%' }}
 						>
 							{messages.inventory.addAllReachableCards}
 						</Button>
 					</Grid>
 					<Grid size={{ xs: 12, md: 2 }}>
 						<Button
-							fullWidth
-							variant="outlined"
 							title={messages.inventory.maxAllReachableDescription}
 							disabled={isSubmitting || playerId.length === 0}
 							onClick={() =>
 								void submitPlayerForm('/admin/user-card/max-all', playerId, {})
 							}
+							variant="secondary"
+							style={{ width: '100%' }}
 						>
 							{messages.inventory.maxAllReachableCards}
 						</Button>

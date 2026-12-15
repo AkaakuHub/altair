@@ -1,7 +1,8 @@
 import type { AdminUserLive } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
-import { Box, Stack, Switch } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import { useId } from 'react';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { DataTable } from '../../components/DataTable.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
@@ -62,12 +63,12 @@ export function GradeLivePanel({
 						key: 'bonus',
 						label: messages.quest.bonus,
 						render: (row) => (
-							<Switch
-								slotProps={{ input: { 'aria-label': messages.quest.bonus } }}
+							<AdminToggle
+								label={messages.quest.bonus}
+								pressed={row.bonusCleared}
 								disabled={isMutationDisabled}
-								checked={row.bonusCleared}
-								onChange={(event) =>
-									onChange(row, { bonusCleared: event.target.checked })
+								onPressedChange={(pressed) =>
+									onChange(row, { bonusCleared: pressed })
 								}
 							/>
 						),

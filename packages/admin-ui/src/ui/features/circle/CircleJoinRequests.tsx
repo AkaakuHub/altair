@@ -5,7 +5,8 @@ import type {
 import CancelIcon from '@mui/icons-material/Cancel';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { Button, Stack } from '@mui/material';
+import { Stack } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useMemo, useState } from 'react';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
@@ -75,10 +76,10 @@ export function CircleJoinRequests({
 					/>
 					<Button
 						type="submit"
-						loading={isSubmitting}
-						variant="contained"
 						disabled={isSubmitting || !circle || form.playerId.length === 0}
-						sx={{ minWidth: 160 }}
+						variant="primary"
+						aria-busy={isSubmitting}
+						style={{ minWidth: 160 }}
 					>
 						{messages.circle.add}
 					</Button>
@@ -118,46 +119,46 @@ export function CircleJoinRequests({
 						render: (row) => (
 							<RowActions wrap>
 								<Button
-									size="small"
 									disabled={isSubmitting}
-									variant="outlined"
-									startIcon={<CheckCircleIcon />}
 									onClick={() =>
 										void submitForm(
 											'/admin/circle/approve-join',
 											joinRequestIdFormValues(row.guildInvitationId),
 										)
 									}
+									variant="secondary"
+									size="sm"
 								>
+									<CheckCircleIcon />
 									{messages.circle.approve}
 								</Button>
 								<Button
-									size="small"
 									disabled={isSubmitting}
-									variant="outlined"
-									startIcon={<CancelIcon />}
 									onClick={() =>
 										void submitForm(
 											'/admin/circle/reject-join',
 											joinRequestIdFormValues(row.guildInvitationId),
 										)
 									}
+									variant="secondary"
+									size="sm"
 								>
+									<CancelIcon />
 									{messages.circle.reject}
 								</Button>
 								<Button
-									size="small"
 									disabled={isSubmitting}
-									color="error"
-									variant="outlined"
-									startIcon={<DeleteIcon />}
 									onClick={() =>
 										void submitForm(
 											'/admin/circle/join-request/delete',
 											joinRequestIdFormValues(row.guildInvitationId),
 										)
 									}
+									variant="secondary"
+									size="sm"
+									style={{ color: '#b93458' }}
 								>
+									<DeleteIcon />
 									{messages.remove}
 								</Button>
 							</RowActions>

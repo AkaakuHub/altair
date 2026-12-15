@@ -1,17 +1,12 @@
 import { MAX_ADMIN_ITEM_QUANTITY } from '@altair/runtime/admin/domain/admin-limits.ts';
 import type { GachaSeriesSummary } from '@altair/runtime/admin/dto/admin-seed-schema.ts';
-import {
-	Box,
-	Button,
-	FormControlLabel,
-	Grid,
-	Switch,
-	TextField,
-} from '@mui/material';
+import { Box, Grid, TextField } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import type { AdminFormValues } from '../../../form-value.ts';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
+import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { DataTable } from '../../components/DataTable.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
@@ -106,20 +101,17 @@ export function GachaGuaranteeEditor({
 							/>
 						</Grid>
 						<Grid size={{ xs: 12, md: 6 }}>
-							<FormControlLabel
-								control={
-									<Switch
-										checked={guaranteeForm.isHaving}
-										disabled={isSubmitting}
-										onChange={(event) =>
-											setGuaranteeForm({
-												...guaranteeForm,
-												isHaving: event.target.checked,
-											})
-										}
-									/>
-								}
+							<AdminToggle
+								showLabel
 								label={messages.gacha.owned}
+								pressed={guaranteeForm.isHaving}
+								disabled={isSubmitting}
+								onPressedChange={(pressed) =>
+									setGuaranteeForm({
+										...guaranteeForm,
+										isHaving: pressed,
+									})
+								}
 							/>
 						</Grid>
 						<Grid size={{ xs: 12 }}>
@@ -197,13 +189,14 @@ export function GachaGuaranteeTable({
 						label: messages.action,
 						render: (row) => (
 							<Button
-								size="small"
 								disabled={disabled}
 								onClick={() =>
 									requestAction(() =>
 										setGuaranteeForm(createGuaranteeFormFromRow(row)),
 									)
 								}
+								variant="secondary"
+								size="sm"
 							>
 								{messages.edit}
 							</Button>

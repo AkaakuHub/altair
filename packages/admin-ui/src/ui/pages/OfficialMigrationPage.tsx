@@ -4,7 +4,8 @@ import type {
 } from '@altair/runtime/admin/dto/official-data-migration.ts';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import PlaylistAddCheckIcon from '@mui/icons-material/PlaylistAddCheck';
-import { Alert, Button, Stack, TextField } from '@mui/material';
+import { Alert, Stack, TextField } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useRef, useState } from 'react';
 import {
 	applyOfficialDataMigrationDump,
@@ -21,6 +22,7 @@ import type { AdminPageProps } from '../page-props.ts';
 export function OfficialMigrationPage({
 	onReload,
 }: AdminPageProps): React.ReactElement {
+	const fileInput = useRef<HTMLInputElement>(null);
 	const { messages } = useAdminLanguage();
 	const copy = messages.officialMigration;
 	const [file, setFile] = useState<File | null>(null);
@@ -99,32 +101,33 @@ export function OfficialMigrationPage({
 			<AdminSectionCard title={copy.dumpFile}>
 				<Stack spacing={2}>
 					<Button
-						component="label"
 						aria-label={
 							file === null ? copy.selectZip : copy.selectedZip(file.name)
 						}
-						variant="outlined"
-						startIcon={<CloudUploadIcon />}
 						disabled={isPending}
-						sx={{ maxWidth: '100%', overflowWrap: 'anywhere' }}
+						variant="secondary"
+						style={{ maxWidth: '100%', overflowWrap: 'anywhere' }}
+						onClick={() => fileInput.current?.click()}
 					>
+						<CloudUploadIcon />
 						{file?.name ?? copy.selectZip}
-						<input
-							hidden
-							type="file"
-							accept=".zip,application/zip"
-							disabled={isPending}
-							onChange={(event) => {
-								const selectedFile = event.target.files?.[0];
-								event.target.value = '';
-								if (operationRef.current || selectedFile === undefined) return;
-								setFile(selectedFile);
-								setPreview(null);
-								setApplyResult(null);
-								setError(null);
-							}}
-						/>
 					</Button>
+					<input
+						ref={fileInput}
+						hidden
+						type="file"
+						accept=".zip,application/zip"
+						disabled={isPending}
+						onChange={(event) => {
+							const selectedFile = event.target.files?.[0];
+							event.target.value = '';
+							if (operationRef.current || selectedFile === undefined) return;
+							setFile(selectedFile);
+							setPreview(null);
+							setApplyResult(null);
+							setError(null);
+						}}
+					/>
 					<TextField
 						label={copy.password}
 						type="password"
@@ -135,20 +138,19 @@ export function OfficialMigrationPage({
 					/>
 					<Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
 						<Button
-							variant="contained"
-							startIcon={<PlaylistAddCheckIcon />}
-							loading={operation === 'preview'}
 							disabled={file === null || isPending}
 							onClick={() => void handlePreview()}
+							variant="primary"
+							aria-busy={operation === 'preview'}
 						>
+							<PlaylistAddCheckIcon />
 							{copy.preview}
 						</Button>
 						<Button
-							variant="contained"
-							color="secondary"
-							loading={operation === 'apply'}
 							disabled={file === null || preview === null || isPending}
 							onClick={() => void handleApply()}
+							variant="primary"
+							aria-busy={operation === 'apply'}
 						>
 							{messages.apply}
 						</Button>

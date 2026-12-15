@@ -6,7 +6,8 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import GroupAddIcon from '@mui/icons-material/GroupAdd';
 import PersonRemoveIcon from '@mui/icons-material/PersonRemove';
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
-import { Button, Stack } from '@mui/material';
+import { Stack } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useCallback, useMemo } from 'react';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
@@ -104,12 +105,12 @@ export function CircleMembers({
 					/>
 					<Button
 						type="submit"
-						loading={isSubmitting}
-						variant="contained"
-						startIcon={<GroupAddIcon />}
 						disabled={isSubmitting || !circle || form.playerId.length === 0}
-						sx={{ minWidth: 160 }}
+						variant="primary"
+						aria-busy={isSubmitting}
+						style={{ minWidth: 160 }}
 					>
+						<GroupAddIcon />
 						{members.some((member) => member.playerId === form.playerId)
 							? messages.circle.saveMember
 							: messages.circle.addMember}
@@ -145,86 +146,86 @@ export function CircleMembers({
 						render: (row) => (
 							<RowActions wrap>
 								<Button
-									size="small"
 									disabled={isSubmitting}
-									variant="outlined"
 									onClick={() =>
 										void submitForm(
 											'/admin/circle/member/position',
 											memberFormValues(row.playerId, 0),
 										)
 									}
+									variant="secondary"
+									size="sm"
 								>
 									{messages.circle.member}
 								</Button>
 								<Button
-									size="small"
 									disabled={isSubmitting}
-									variant="outlined"
 									onClick={() =>
 										void submitForm(
 											'/admin/circle/member/position',
 											memberFormValues(row.playerId, 2),
 										)
 									}
+									variant="secondary"
+									size="sm"
 								>
 									{messages.circle.subleader}
 								</Button>
 								<Button
-									size="small"
 									disabled={isSubmitting}
-									variant="outlined"
-									startIcon={<SwapHorizIcon />}
 									onClick={() =>
 										void submitForm(
 											'/admin/circle/member/transfer-leader',
 											memberPlayerFormValues(row.playerId),
 										)
 									}
+									variant="secondary"
+									size="sm"
 								>
+									<SwapHorizIcon />
 									{messages.circle.leader}
 								</Button>
 								<Button
-									size="small"
 									disabled={isSubmitting}
-									variant="outlined"
 									onClick={() =>
 										void submitForm(
 											'/admin/circle/member/dismissal',
 											memberPlayerFormValues(row.playerId),
 										)
 									}
+									variant="secondary"
+									size="sm"
 								>
 									{messages.circle.dismiss}
 								</Button>
 								<Button
-									size="small"
 									disabled={isSubmitting}
-									color="error"
-									variant="outlined"
-									startIcon={<PersonRemoveIcon />}
 									onClick={() =>
 										void submitForm(
 											'/admin/circle/member/expulsion',
 											memberPlayerFormValues(row.playerId),
 										)
 									}
+									variant="secondary"
+									size="sm"
+									style={{ color: '#b93458' }}
 								>
+									<PersonRemoveIcon />
 									{messages.circle.expel}
 								</Button>
 								<Button
-									size="small"
 									disabled={isSubmitting}
-									color="error"
-									variant="outlined"
-									startIcon={<DeleteIcon />}
 									onClick={() =>
 										void submitForm(
 											'/admin/circle/member/delete',
 											memberPlayerFormValues(row.playerId),
 										)
 									}
+									variant="secondary"
+									size="sm"
+									style={{ color: '#b93458' }}
 								>
+									<DeleteIcon />
 									{messages.remove}
 								</Button>
 							</RowActions>

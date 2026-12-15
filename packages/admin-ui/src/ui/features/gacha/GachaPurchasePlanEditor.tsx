@@ -1,6 +1,7 @@
 import type { GachaSeriesSummary } from '@altair/runtime/admin/dto/admin-seed-schema.ts';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { Button, Grid, Stack } from '@mui/material';
+import { Grid, Stack } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import type { AdminFormValues } from '../../../form-value.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
@@ -84,14 +85,15 @@ export function GachaPurchasePlanEditor({
 								label: messages.action,
 								render: (row) => (
 									<Button
-										size="small"
-										color="error"
 										disabled={isSubmitting}
 										onClick={() =>
 											setPurchasePlanForm(
 												removePurchasePlanCard(purchasePlanForm, row.order - 1),
 											)
 										}
+										variant="secondary"
+										size="sm"
+										style={{ color: '#b93458' }}
 									>
 										{messages.remove}
 									</Button>
@@ -131,9 +133,6 @@ export function GachaPurchasePlanEditor({
 							}
 						/>
 						<Button
-							variant="outlined"
-							color="error"
-							startIcon={<DeleteIcon />}
 							disabled={
 								isMutationDisabled || purchasePlanForm.gachaSeriesId <= 0
 							}
@@ -142,7 +141,10 @@ export function GachaPurchasePlanEditor({
 									gachaSeriesId: purchasePlanForm.gachaSeriesId,
 								})
 							}
+							variant="secondary"
+							style={{ color: '#b93458' }}
 						>
+							<DeleteIcon />
 							{messages.gacha.deletePlan}
 						</Button>
 					</Stack>
@@ -162,7 +164,6 @@ export function GachaPurchasePlanEditor({
 						label: messages.action,
 						render: (row) => (
 							<Button
-								size="small"
 								disabled={
 									isSubmitting || purchasePlanForm.cardDatasIds.length >= 10
 								}
@@ -171,6 +172,8 @@ export function GachaPurchasePlanEditor({
 										addPurchasePlanCard(purchasePlanForm, row.cardDatasId),
 									)
 								}
+								variant="secondary"
+								size="sm"
 							>
 								{messages.use}
 							</Button>

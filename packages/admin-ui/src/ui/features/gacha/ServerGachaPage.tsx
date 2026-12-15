@@ -2,12 +2,13 @@ import type {
 	GachaSeriesSummary,
 	SelectTicketSeriesSummary,
 } from '@altair/runtime/admin/dto/admin-seed-schema.ts';
-import { Box, Switch } from '@mui/material';
+import { Box } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useAdminActivationDraft } from '../../../hooks/useAdminActivationDraft.ts';
 import { useAdminFormMutation } from '../../../hooks/useAdminFormMutation.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
+import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { PageHeader } from '../../components/PageHeader.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
 import { SearchableActiveOnlyPaginatedDataTable } from '../../components/SearchableActiveOnlyPaginatedDataTable.tsx';
@@ -133,19 +134,12 @@ export function ServerGachaPage({
 						key: 'enabled',
 						label: messages.active,
 						render: (row) => (
-							<Switch
-								checked={activationForm[row.gachaSeriesId] ?? false}
+							<AdminToggle
+								label={messages.activationLabel(row.title, row.gachaSeriesId)}
+								pressed={activationForm[row.gachaSeriesId] ?? false}
 								disabled={isSubmitting}
-								slotProps={{
-									input: {
-										'aria-label': messages.activationLabel(
-											row.title,
-											row.gachaSeriesId,
-										),
-									},
-								}}
-								onChange={(event) =>
-									setActivationEnabled(row.gachaSeriesId, event.target.checked)
+								onPressedChange={(pressed) =>
+									setActivationEnabled(row.gachaSeriesId, pressed)
 								}
 							/>
 						),
@@ -193,24 +187,17 @@ export function ServerGachaPage({
 							key: 'enabled',
 							label: messages.active,
 							render: (row) => (
-								<Switch
-									checked={
+								<AdminToggle
+									label={messages.gacha.selectTicketActivationLabel(
+										row.selectTicketSeriesId,
+									)}
+									pressed={
 										selectTicketActivationForm[row.selectTicketSeriesId] ??
 										false
 									}
 									disabled={isSubmitting}
-									slotProps={{
-										input: {
-											'aria-label': messages.gacha.selectTicketActivationLabel(
-												row.selectTicketSeriesId,
-											),
-										},
-									}}
-									onChange={(event) =>
-										setSelectTicketEnabled(
-											row.selectTicketSeriesId,
-											event.target.checked,
-										)
+									onPressedChange={(pressed) =>
+										setSelectTicketEnabled(row.selectTicketSeriesId, pressed)
 									}
 								/>
 							),

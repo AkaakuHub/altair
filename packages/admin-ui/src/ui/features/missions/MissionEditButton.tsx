@@ -1,4 +1,5 @@
-import { Button } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
+
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 
@@ -17,10 +18,10 @@ export function MissionEditButton({
 	const { requestAction } = useAdminUnsavedChangesContext();
 	return (
 		<Button
-			size="small"
-			variant={selected ? 'contained' : 'outlined'}
 			disabled={disabled}
 			onClick={() => requestAction(onClick)}
+			variant={selected ? 'primary' : 'secondary'}
+			size="sm"
 		>
 			{messages.edit}
 		</Button>

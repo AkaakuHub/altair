@@ -1,14 +1,9 @@
 import { MAX_ADMIN_ITEM_QUANTITY } from '@altair/runtime/admin/domain/admin-limits.ts';
 import type { AdminUserStepUpBeginnerMission } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
-import {
-	FormControlLabel,
-	Grid,
-	MenuItem,
-	Switch,
-	TextField,
-} from '@mui/material';
+import { Grid, MenuItem, TextField } from '@mui/material';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
 import {
@@ -73,31 +68,25 @@ export function StepUpBeginnerMissionEditor({
 				/>
 			</Grid>
 			<Grid size={{ xs: 12, md: 2 }}>
-				<FormControlLabel
-					control={
-						<Switch
-							checked={form.isAchieved}
-							disabled={disabled}
-							onChange={(event) =>
-								onChange({ ...form, isAchieved: event.target.checked })
-							}
-						/>
-					}
+				<AdminToggle
+					showLabel
 					label={messages.missions.completed}
+					pressed={form.isAchieved}
+					disabled={disabled}
+					onPressedChange={(pressed) =>
+						onChange({ ...form, isAchieved: pressed })
+					}
 				/>
 			</Grid>
 			<Grid size={{ xs: 12, md: 2 }}>
-				<FormControlLabel
-					control={
-						<Switch
-							checked={form.isReceived}
-							disabled={disabled}
-							onChange={(event) =>
-								onChange({ ...form, isReceived: event.target.checked })
-							}
-						/>
-					}
+				<AdminToggle
+					showLabel
 					label={messages.received}
+					pressed={form.isReceived}
+					disabled={disabled}
+					onPressedChange={(pressed) =>
+						onChange({ ...form, isReceived: pressed })
+					}
 				/>
 			</Grid>
 			<Grid size={{ xs: 12, md: 3 }}>

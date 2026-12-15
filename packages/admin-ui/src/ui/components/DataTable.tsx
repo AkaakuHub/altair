@@ -1,14 +1,12 @@
+import { Box, TablePagination, Typography } from '@mui/material';
 import {
-	Paper,
-	Table,
 	TableBody,
 	TableCell,
-	TableContainer,
 	TableHead,
-	TablePagination,
+	TableHeaderCell,
+	TableRoot,
 	TableRow,
-	Typography,
-} from '@mui/material';
+} from 'link-like-ui/System/Table';
 import type { ReactNode } from 'react';
 
 export type DataTableColumn<Row> = {
@@ -51,15 +49,29 @@ export function DataTable<Row>({
 		);
 	}
 	return (
-		<Paper variant="outlined">
-			<TableContainer>
-				<Table size="small" stickyHeader>
+		<Box
+			sx={{ borderRadius: 2, overflow: 'hidden', bgcolor: 'background.paper' }}
+		>
+			<Box
+				sx={{
+					overflowX: 'auto',
+					'& thead': { position: 'sticky', top: 0, zIndex: 1 },
+					'& tbody tr:hover': { bgcolor: 'action.hover' },
+					'& tr[aria-selected=true]': { bgcolor: 'action.selected' },
+					'& td': { color: 'text.primary', fontSize: '0.85rem' },
+					'& th': { whiteSpace: 'nowrap' },
+				}}
+			>
+				<TableRoot>
 					<TableHead>
 						<TableRow>
 							{columns.map((column) => (
-								<TableCell key={column.key} align={column.align ?? 'inherit'}>
+								<TableHeaderCell
+									key={column.key}
+									align={column.align ?? 'left'}
+								>
 									{column.label}
-								</TableCell>
+								</TableHeaderCell>
 							))}
 						</TableRow>
 					</TableHead>
@@ -67,8 +79,6 @@ export function DataTable<Row>({
 						{rows.map((row) => (
 							<TableRow
 								key={getRowKey(row)}
-								hover
-								selected={getRowKey(row) === selectedRowKey}
 								aria-selected={
 									selectedRowKey === undefined
 										? undefined
@@ -76,15 +86,15 @@ export function DataTable<Row>({
 								}
 							>
 								{columns.map((column) => (
-									<TableCell key={column.key} align={column.align ?? 'inherit'}>
+									<TableCell key={column.key} align={column.align ?? 'left'}>
 										{column.render(row)}
 									</TableCell>
 								))}
 							</TableRow>
 						))}
 					</TableBody>
-				</Table>
-			</TableContainer>
+				</TableRoot>
+			</Box>
 			{pagination ? (
 				<TablePagination
 					component="div"
@@ -109,6 +119,6 @@ export function DataTable<Row>({
 					}
 				/>
 			) : null}
-		</Paper>
+		</Box>
 	);
 }

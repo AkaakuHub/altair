@@ -1,8 +1,9 @@
 import { MAX_ADMIN_ITEM_QUANTITY } from '@altair/runtime/admin/domain/admin-limits.ts';
 import type { LoginBonusSummary } from '@altair/runtime/admin/dto/admin-seed-schema.ts';
-import { Box, FormControlLabel, Grid, Switch, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
+import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
 import {
@@ -60,19 +61,14 @@ export function LoginBonusProgressSection({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<FormControlLabel
-							control={
-								<Switch
-									checked={form.isReceivedToday}
-									disabled={isSubmitting}
-									onChange={(event) =>
-										onChange(
-											loginBonusReceivedTodayForm(form, event.target.checked),
-										)
-									}
-								/>
-							}
+						<AdminToggle
+							showLabel
 							label={messages.loginBonus.receivedToday}
+							pressed={form.isReceivedToday}
+							disabled={isSubmitting}
+							onPressedChange={(pressed) =>
+								onChange(loginBonusReceivedTodayForm(form, pressed))
+							}
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 2 }}>

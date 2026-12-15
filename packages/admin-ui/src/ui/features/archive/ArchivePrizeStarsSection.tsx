@@ -1,4 +1,5 @@
-import { Box, Button, Grid, TextField } from '@mui/material';
+import { Box, Grid, TextField } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
@@ -66,8 +67,6 @@ export function ArchivePrizeStarsSection({
 									label: '',
 									render: (row) => (
 										<Button
-											size="small"
-											variant="outlined"
 											disabled={isSubmitting}
 											onClick={() =>
 												requestAction(() =>
@@ -77,6 +76,8 @@ export function ArchivePrizeStarsSection({
 													}),
 												)
 											}
+											variant="secondary"
+											size="sm"
 										>
 											{messages.edit}
 										</Button>

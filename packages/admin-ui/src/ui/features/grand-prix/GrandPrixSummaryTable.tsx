@@ -1,5 +1,6 @@
 import type { GrandPrixSummary } from '@altair/runtime/admin/dto/admin-grand-prix-schema.ts';
-import { Button, Chip } from '@mui/material';
+import { Chip } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { SearchablePaginatedDataTable } from '../../components/SearchablePaginatedDataTable.tsx';
@@ -72,14 +73,14 @@ export function GrandPrixSummaryTable({
 							<Chip size="small" color="primary" label={messages.active} />
 						) : (
 							<Button
-								size="small"
 								disabled={isSubmitting}
-								variant="outlined"
 								onClick={() =>
 									requestAction(
 										() => void onSetActive(selectGrandPrixDraft(runtime, row)),
 									)
 								}
+								variant="secondary"
+								size="sm"
 							>
 								{messages.grandPrix.setActive}
 							</Button>

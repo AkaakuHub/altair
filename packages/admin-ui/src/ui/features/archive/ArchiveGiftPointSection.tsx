@@ -1,5 +1,6 @@
 import EditIcon from '@mui/icons-material/Edit';
-import { Box, Button, Grid } from '@mui/material';
+import { Box, Grid } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import type { AdminTargetSelectionControl } from '../../../hooks/useAdminTargetSelection.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
@@ -124,12 +125,12 @@ export function ArchiveGiftPointSection({
 						label: messages.action,
 						render: (row) => (
 							<Button
-								size="small"
-								variant="outlined"
-								startIcon={<EditIcon />}
 								disabled={isSubmitting}
 								onClick={() => selection.select(row.liveId)}
+								variant="secondary"
+								size="sm"
 							>
+								<EditIcon />
 								{messages.edit}
 							</Button>
 						),

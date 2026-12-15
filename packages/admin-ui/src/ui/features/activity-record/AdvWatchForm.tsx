@@ -1,20 +1,13 @@
 import type { ActivityRecordSeriesSummary } from '@altair/runtime/admin/dto/admin-seed-schema.ts';
 import type { AdminUserActivityRecord } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
-import {
-	Box,
-	FormControlLabel,
-	Grid,
-	MenuItem,
-	Stack,
-	Switch,
-	TextField,
-} from '@mui/material';
+import { Box, Grid, MenuItem, Stack, TextField } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
+import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
 import {
 	type AdvForm,
@@ -149,17 +142,14 @@ export function AdvWatchForm({
 						</TextField>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<FormControlLabel
-							control={
-								<Switch
-									disabled={disabled}
-									checked={form.isWatched}
-									onChange={(event) =>
-										setForm({ ...form, isWatched: event.target.checked })
-									}
-								/>
-							}
+						<AdminToggle
+							showLabel
 							label={messages.activityRecord.watched}
+							pressed={form.isWatched}
+							disabled={disabled}
+							onPressedChange={(pressed) =>
+								setForm({ ...form, isWatched: pressed })
+							}
 						/>
 					</Grid>
 				</Grid>

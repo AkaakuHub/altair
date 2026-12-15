@@ -1,4 +1,5 @@
-import { Button } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
+
 import { useMemo } from 'react';
 import { useAdminUnsavedChangesContext } from '../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../i18n/AdminLanguageProvider.tsx';
@@ -46,11 +47,11 @@ export function SearchableSelectablePaginatedDataTable<Row>({
 					return (
 						<Button
 							disabled={disabled}
-							size="small"
-							variant={rowKey === selectedRowKey ? 'contained' : 'outlined'}
 							aria-pressed={rowKey === selectedRowKey}
 							aria-label={`${actionLabel}: ${rowKey}`}
 							onClick={() => requestAction(() => onSelect(row))}
+							variant={rowKey === selectedRowKey ? 'primary' : 'secondary'}
+							size="sm"
 						>
 							{actionLabel}
 						</Button>

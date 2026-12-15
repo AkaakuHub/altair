@@ -1,5 +1,5 @@
-import { FormControlLabel, Switch } from '@mui/material';
 import { useCallback, useState } from 'react';
+import { AdminToggle } from './AdminToggle.tsx';
 import type { DataTableColumn } from './DataTable.tsx';
 import { SearchablePaginatedDataTable } from './SearchablePaginatedDataTable.tsx';
 
@@ -40,17 +40,14 @@ export function SearchableActiveOnlyPaginatedDataTable<Row>({
 			filterRows={filterActiveRows}
 			isFiltered={activeOnly}
 			renderFilters={(resetPage) => (
-				<FormControlLabel
-					control={
-						<Switch
-							checked={activeOnly}
-							onChange={(event) => {
-								setActiveOnly(event.target.checked);
-								resetPage();
-							}}
-						/>
-					}
+				<AdminToggle
+					showLabel
 					label={activeOnlyLabel}
+					pressed={activeOnly}
+					onPressedChange={(pressed) => {
+						setActiveOnly(pressed);
+						resetPage();
+					}}
 				/>
 			)}
 		/>

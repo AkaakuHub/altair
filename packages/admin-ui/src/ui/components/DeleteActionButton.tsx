@@ -1,28 +1,26 @@
 import DeleteIcon from '@mui/icons-material/Delete';
-import { Button, type ButtonProps } from '@mui/material';
+import { Button, type ButtonProps } from 'link-like-ui/System/Button';
 import { useAdminLanguage } from '../../i18n/AdminLanguageProvider.tsx';
 
-type DeleteActionButtonProps = Omit<
-	ButtonProps,
-	'children' | 'color' | 'startIcon' | 'variant'
-> & {
+type DeleteActionButtonProps = Omit<ButtonProps, 'children' | 'variant'> & {
 	label?: string;
+	fullWidth?: boolean;
 };
-
 export function DeleteActionButton({
 	label,
-	size = 'small',
+	fullWidth,
 	...props
-}: DeleteActionButtonProps): React.ReactElement {
+}: DeleteActionButtonProps) {
 	const { messages } = useAdminLanguage();
 	return (
 		<Button
+			type="button"
+			size="sm"
+			variant="secondary"
+			style={{ width: fullWidth ? '100%' : undefined, color: '#b93458' }}
 			{...props}
-			size={size}
-			color="error"
-			variant="outlined"
-			startIcon={<DeleteIcon />}
 		>
+			<DeleteIcon />
 			{label ?? messages.remove}
 		</Button>
 	);

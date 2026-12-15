@@ -1,6 +1,11 @@
 import type { AdminUserLive } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
-import { Box, Tab, Tabs } from '@mui/material';
-import { useState } from 'react';
+import {
+	TabList,
+	TabPanel,
+	TabRoot,
+	TabTrigger,
+} from 'link-like-ui/System/Tab';
+
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { DailyQuestPanel } from './DailyQuestPanel.tsx';
 import { DreamLivePanel } from './DreamLivePanel.tsx';
@@ -60,14 +65,6 @@ type QuestStateTablesProps = {
 	onDailyTicketSave: () => Promise<void>;
 };
 
-type QuestTab =
-	| 'standard'
-	| 'daily'
-	| 'learning'
-	| 'dream'
-	| 'grade'
-	| 'grand-prix';
-
 export function QuestStateTables({
 	standardQuestRows,
 	questEdits,
@@ -93,7 +90,7 @@ export function QuestStateTables({
 	onDailyTicketSave,
 }: QuestStateTablesProps): React.ReactElement {
 	const { messages } = useAdminLanguage();
-	const [tab, setTab] = useState<QuestTab>('standard');
+
 	const standardQuestRowsByArea = standardQuestRows.map(({ area, rows }) => ({
 		area,
 		rows: rows.map((row) => ({
@@ -104,22 +101,18 @@ export function QuestStateTables({
 		})),
 	}));
 	return (
-		<Box>
-			<Tabs
-				value={tab}
-				variant="scrollable"
-				scrollButtons="auto"
-				onChange={(_, value: QuestTab) => setTab(value)}
-				sx={{ mb: 2 }}
-			>
-				<Tab value="standard" label={messages.quest.standard} />
-				<Tab value="daily" label={messages.quest.daily} />
-				<Tab value="learning" label={messages.quest.learning} />
-				<Tab value="dream" label={messages.quest.dream} />
-				<Tab value="grade" label={messages.pages['grade-live']} />
-				<Tab value="grand-prix" label={messages.pages['grand-prix']} />
-			</Tabs>
-			{tab === 'standard' ? (
+		<TabRoot defaultValue="standard">
+			<TabList style={{ overflowX: 'auto', whiteSpace: 'nowrap' }}>
+				<TabTrigger value="standard">{messages.quest.standard}</TabTrigger>
+				<TabTrigger value="daily">{messages.quest.daily}</TabTrigger>
+				<TabTrigger value="learning">{messages.quest.learning}</TabTrigger>
+				<TabTrigger value="dream">{messages.quest.dream}</TabTrigger>
+				<TabTrigger value="grade">{messages.pages['grade-live']}</TabTrigger>
+				<TabTrigger value="grand-prix">
+					{messages.pages['grand-prix']}
+				</TabTrigger>
+			</TabList>
+			<TabPanel value="standard">
 				<StandardQuestPanel
 					areas={standardQuestRowsByArea}
 					standardStar={standardStar}
@@ -127,32 +120,32 @@ export function QuestStateTables({
 					onQuestChange={onQuestChange}
 					onQuestSave={onQuestSave}
 				/>
-			) : null}
-			{tab === 'daily' ? (
+			</TabPanel>
+			<TabPanel value="daily">
 				<DailyQuestPanel
 					form={dailyTicketForm}
 					isMutationDisabled={isMutationDisabled}
 					onChange={onDailyTicketChange}
 					onSave={onDailyTicketSave}
 				/>
-			) : null}
-			{tab === 'learning' ? (
+			</TabPanel>
+			<TabPanel value="learning">
 				<LearningLivePanel
 					rows={learningRows}
 					isMutationDisabled={isMutationDisabled}
 					onChange={onLearningChange}
 					onSave={onLearningSave}
 				/>
-			) : null}
-			{tab === 'dream' ? (
+			</TabPanel>
+			<TabPanel value="dream">
 				<DreamLivePanel
 					rows={dreamLiveRows}
 					isMutationDisabled={isMutationDisabled}
 					onChange={onDreamLiveChange}
 					onSave={onDreamLiveSave}
 				/>
-			) : null}
-			{tab === 'grade' ? (
+			</TabPanel>
+			<TabPanel value="grade">
 				<GradeLivePanel
 					rows={gradeRows}
 					currentGradeQuest={currentGradeQuest}
@@ -160,15 +153,15 @@ export function QuestStateTables({
 					onChange={onGradeChange}
 					onSave={onGradeSave}
 				/>
-			) : null}
-			{tab === 'grand-prix' ? (
+			</TabPanel>
+			<TabPanel value="grand-prix">
 				<GrandPrixPanel
 					rows={grandPrixRows}
 					isMutationDisabled={isMutationDisabled}
 					onChange={onGrandPrixChange}
 					onSave={onGrandPrixSave}
 				/>
-			) : null}
-		</Box>
+			</TabPanel>
+		</TabRoot>
 	);
 }

@@ -1,6 +1,7 @@
 import type { AdminStateResponse } from '@altair/runtime/admin/dto/admin-state-response-schema.ts';
 import AddIcon from '@mui/icons-material/Add';
-import { Box, Button, Grid, TextField } from '@mui/material';
+import { Box, Grid, TextField } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useMemo, useState } from 'react';
 import { useAdminFormMutation } from '../../hooks/useAdminFormMutation.ts';
 import { useAdminUnsavedChanges } from '../../hooks/useAdminUnsavedChanges.ts';
@@ -69,24 +70,22 @@ export function StickersPage({
 						</Grid>
 						<Grid size={{ xs: 12, md: 2 }}>
 							<Button
-								fullWidth
-								variant="contained"
-								startIcon={<AddIcon />}
 								type="submit"
-								loading={isSubmitting}
 								disabled={
 									isSubmitting ||
 									selectedAdminPlayerId.length === 0 ||
 									stickerId.trim().length === 0
 								}
+								variant="primary"
+								aria-busy={isSubmitting}
+								style={{ width: '100%' }}
 							>
+								<AddIcon />
 								{messages.inventory.addSticker}
 							</Button>
 						</Grid>
 						<Grid size={{ xs: 12, md: 2 }}>
 							<Button
-								fullWidth
-								variant="outlined"
 								disabled={isSubmitting || selectedAdminPlayerId.length === 0}
 								onClick={() =>
 									void submitPlayerForm(
@@ -95,6 +94,8 @@ export function StickersPage({
 										{},
 									)
 								}
+								variant="secondary"
+								style={{ width: '100%' }}
 							>
 								{messages.inventory.addAllStickers}
 							</Button>
@@ -116,10 +117,10 @@ export function StickersPage({
 						render: (row) => (
 							<RowActions>
 								<Button
-									size="small"
-									variant="outlined"
 									disabled={isSubmitting}
 									onClick={() => setStickerId(String(row.stickers_id))}
+									variant="secondary"
+									size="sm"
 								>
 									{messages.use}
 								</Button>
@@ -169,9 +170,10 @@ export function StickersPage({
 						label: '',
 						render: (row) => (
 							<Button
-								size="small"
 								disabled={isSubmitting}
 								onClick={() => setStickerId(String(row.stickers_id))}
+								variant="secondary"
+								size="sm"
 							>
 								{messages.use}
 							</Button>

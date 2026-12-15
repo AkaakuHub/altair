@@ -1,5 +1,6 @@
 import ReportIcon from '@mui/icons-material/Report';
-import { Box, Button, Grid, Stack } from '@mui/material';
+import { Box, Grid, Stack } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useState } from 'react';
 import { hasAdminDraftChanges } from '../../domain/forms/draft.ts';
 import { useAdminFormMutation } from '../../hooks/useAdminFormMutation.ts';
@@ -99,16 +100,16 @@ export function SocialPage({
 					<Stack direction="row" sx={{ justifyContent: 'flex-end', mt: 2 }}>
 						<Button
 							type="submit"
-							loading={isSubmitting}
-							variant="contained"
-							startIcon={<ReportIcon />}
 							disabled={
 								isSubmitting ||
 								reportForm.playerId.length === 0 ||
 								reportForm.targetPlayerId.length === 0 ||
 								reportForm.playerId === reportForm.targetPlayerId
 							}
+							variant="primary"
+							aria-busy={isSubmitting}
 						>
+							<ReportIcon />
 							{messages.social.saveReport}
 						</Button>
 					</Stack>

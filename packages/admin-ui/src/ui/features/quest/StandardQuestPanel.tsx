@@ -6,12 +6,12 @@ import {
 	Box,
 	Chip,
 	Stack,
-	Switch,
 	Typography,
 } from '@mui/material';
 import { useId } from 'react';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
+import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { DataTable } from '../../components/DataTable.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
@@ -164,15 +164,13 @@ export function StandardQuestPanel({
 									key: 'clear',
 									label: messages.quest.clear,
 									render: (row) => (
-										<Switch
-											slotProps={{
-												input: { 'aria-label': messages.quest.clear },
-											}}
+										<AdminToggle
+											label={messages.quest.clear}
+											pressed={Number(row.progress.playCount) > 0}
 											disabled={isMutationDisabled}
-											checked={Number(row.progress.playCount) > 0}
-											onChange={(event) =>
+											onPressedChange={(pressed) =>
 												onQuestChange(row.progress, {
-													playCount: event.target.checked ? '1' : '0',
+													playCount: pressed ? '1' : '0',
 												})
 											}
 										/>

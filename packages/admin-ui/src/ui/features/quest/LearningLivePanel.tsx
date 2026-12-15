@@ -1,6 +1,7 @@
-import { Box, Switch } from '@mui/material';
+import { Box } from '@mui/material';
 import { useId } from 'react';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
 import { SearchablePaginatedDataTable } from '../../components/SearchablePaginatedDataTable.tsx';
@@ -77,12 +78,12 @@ export function LearningLivePanel({
 					key: 'mastery',
 					label: messages.quest.mastery,
 					render: (row) => (
-						<Switch
-							slotProps={{ input: { 'aria-label': messages.quest.mastery } }}
+						<AdminToggle
+							label={messages.quest.mastery}
+							pressed={row.isMastery}
 							disabled={isMutationDisabled}
-							checked={row.isMastery}
-							onChange={(event) =>
-								onChange(row, { isMastery: event.target.checked })
+							onPressedChange={(pressed) =>
+								onChange(row, { isMastery: pressed })
 							}
 						/>
 					),

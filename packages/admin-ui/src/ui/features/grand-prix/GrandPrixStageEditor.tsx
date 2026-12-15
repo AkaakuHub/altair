@@ -1,5 +1,6 @@
 import type { AdminStateResponse } from '@altair/runtime/admin/dto/admin-state-response-schema.ts';
-import { Box, Button, Grid, Typography } from '@mui/material';
+import { Box, Grid, Typography } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { DataTable } from '../../components/DataTable.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
@@ -119,7 +120,6 @@ export function GrandPrixStageEditor({
 								label: messages.action,
 								render: (stage) => (
 									<Button
-										size="small"
 										disabled={
 											disabled ||
 											!runtime.stageOverrides.some(
@@ -131,6 +131,8 @@ export function GrandPrixStageEditor({
 												setGrandPrixDraftMusic(runtime, stage.stageId, '0'),
 											)
 										}
+										variant="secondary"
+										size="sm"
 									>
 										{messages.grandPrix.resetMusic}
 									</Button>

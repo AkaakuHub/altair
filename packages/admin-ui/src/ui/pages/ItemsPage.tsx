@@ -1,7 +1,8 @@
 import { MAX_ADMIN_ITEM_QUANTITY } from '@altair/runtime/admin/domain/admin-limits.ts';
 import type { UserItem } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
 import AddIcon from '@mui/icons-material/Add';
-import { Button, Grid } from '@mui/material';
+import { Grid } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useCallback, useMemo } from 'react';
 import type { ItemCatalogEntry } from '../../../../../src/state/item-definition.ts';
 import type { AdminFormValues } from '../../form-value.ts';
@@ -136,10 +137,6 @@ export function ItemsPage({
 					</Grid>
 					<Grid size={{ xs: 12, md: 2 }}>
 						<Button
-							fullWidth
-							variant="contained"
-							loading={isSubmitting}
-							startIcon={<AddIcon />}
 							disabled={
 								selectedAdminPlayerId.length === 0 ||
 								isSubmitting ||
@@ -150,14 +147,16 @@ export function ItemsPage({
 							onClick={() =>
 								submitQuantity('/admin/user-item/add', { itemId }, 1)
 							}
+							variant="primary"
+							aria-busy={isSubmitting}
+							style={{ width: '100%' }}
 						>
+							<AddIcon />
 							{messages.inventory.addItem}
 						</Button>
 					</Grid>
 					<Grid size={{ xs: 12, md: 2 }}>
 						<Button
-							fullWidth
-							variant="outlined"
 							title={messages.inventory.maxAllItemsDescription}
 							disabled={selectedAdminPlayerId.length === 0 || isSubmitting}
 							onClick={() =>
@@ -167,6 +166,8 @@ export function ItemsPage({
 									{},
 								)
 							}
+							variant="secondary"
+							style={{ width: '100%' }}
 						>
 							{messages.inventory.maxAllItems}
 						</Button>
@@ -186,9 +187,10 @@ export function ItemsPage({
 						label: '',
 						render: (row) => (
 							<Button
-								size="small"
 								disabled={isSubmitting}
 								onClick={() => targetSelection.select(String(row.itemId))}
+								variant="secondary"
+								size="sm"
 							>
 								{messages.use}
 							</Button>
@@ -218,10 +220,10 @@ export function ItemsPage({
 						render: (row) => (
 							<RowActions>
 								<Button
-									size="small"
-									variant="outlined"
 									disabled={isSubmitting}
 									onClick={() => targetSelection.select(String(row.itemId))}
+									variant="secondary"
+									size="sm"
 								>
 									{messages.edit}
 								</Button>

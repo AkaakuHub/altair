@@ -1,5 +1,6 @@
-import { FormControlLabel, Grid, Switch } from '@mui/material';
+import { Grid } from '@mui/material';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
 import {
@@ -42,31 +43,25 @@ export function ChapterMissionEditor({
 				/>
 			</Grid>
 			<Grid size={{ xs: 12, md: 2 }}>
-				<FormControlLabel
-					control={
-						<Switch
-							checked={form.isAchieved}
-							disabled={disabled}
-							onChange={(event) =>
-								onChange({ ...form, isAchieved: event.target.checked })
-							}
-						/>
-					}
+				<AdminToggle
+					showLabel
 					label={messages.missions.completed}
+					pressed={form.isAchieved}
+					disabled={disabled}
+					onPressedChange={(pressed) =>
+						onChange({ ...form, isAchieved: pressed })
+					}
 				/>
 			</Grid>
 			<Grid size={{ xs: 12, md: 2 }}>
-				<FormControlLabel
-					control={
-						<Switch
-							checked={form.isReceived}
-							disabled={disabled}
-							onChange={(event) =>
-								onChange({ ...form, isReceived: event.target.checked })
-							}
-						/>
-					}
+				<AdminToggle
+					showLabel
 					label={messages.received}
+					pressed={form.isReceived}
+					disabled={disabled}
+					onPressedChange={(pressed) =>
+						onChange({ ...form, isReceived: pressed })
+					}
 				/>
 			</Grid>
 			<Grid size={{ xs: 12, md: 2 }}>

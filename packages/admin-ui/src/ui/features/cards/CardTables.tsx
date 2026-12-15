@@ -2,7 +2,8 @@ import type {
 	CardCatalogViewEntry,
 	UserCard,
 } from '@altair/runtime/admin/dto/admin-catalog-schema.ts';
-import { Button } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
+
 import type { AdminFormValues } from '../../../form-value.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { DeleteActionButton } from '../../components/DeleteActionButton.tsx';
@@ -54,10 +55,10 @@ export function CardTables({
 						render: (row) => (
 							<RowActions>
 								<Button
-									size="small"
-									variant="outlined"
 									disabled={isSubmitting}
 									onClick={() => onEditCard(row)}
+									variant="secondary"
+									size="sm"
 								>
 									{messages.edit}
 								</Button>
@@ -111,9 +112,10 @@ export function CardTables({
 						label: '',
 						render: (row) => (
 							<Button
-								size="small"
 								disabled={isSubmitting}
 								onClick={() => onUseCatalogCard(String(row.cardDatasId))}
+								variant="secondary"
+								size="sm"
 							>
 								{messages.use}
 							</Button>

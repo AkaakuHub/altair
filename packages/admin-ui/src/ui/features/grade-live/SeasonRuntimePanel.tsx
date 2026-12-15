@@ -1,4 +1,5 @@
-import { Box, Button, Chip, Grid, MenuItem, TextField } from '@mui/material';
+import { Box, Chip, Grid, MenuItem, TextField } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useCallback, useRef, useState } from 'react';
 import {
 	createDateTimeDraft,
@@ -223,12 +224,12 @@ export function SeasonRuntimePanel<
 								<Chip size="small" color="primary" label={messages.active} />
 							) : (
 								<Button
-									size="small"
-									variant="outlined"
 									disabled={isSubmitting}
 									onClick={() =>
 										requestAction(() => void save(selectSeason(row)))
 									}
+									variant="secondary"
+									size="sm"
 								>
 									{messages.grandPrix.setActive}
 								</Button>

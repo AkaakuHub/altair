@@ -1,7 +1,8 @@
 import { MAX_ADMIN_ITEM_QUANTITY } from '@altair/runtime/admin/domain/admin-limits.ts';
 import type { UserPresent } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
 import AddIcon from '@mui/icons-material/Add';
-import { Box, Button, Grid, TextField } from '@mui/material';
+import { Box, Grid, TextField } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useState } from 'react';
 import type { ItemCatalogEntry } from '../../../../../src/state/item-definition.ts';
 import { hasAdminDraftChanges } from '../../domain/forms/draft.ts';
@@ -115,16 +116,16 @@ export function PresentBoxPage({
 						</Grid>
 						<Grid size={{ xs: 12, md: 2 }}>
 							<Button
-								fullWidth
-								variant="contained"
 								type="submit"
-								loading={isSubmitting}
-								startIcon={<AddIcon />}
 								disabled={
 									selectedAdminPlayerId.length === 0 ||
 									itemId.trim().length === 0
 								}
+								variant="primary"
+								aria-busy={isSubmitting}
+								style={{ width: '100%' }}
 							>
+								<AddIcon />
 								{messages.inventory.addPresent}
 							</Button>
 						</Grid>
@@ -207,7 +208,6 @@ export function PresentBoxPage({
 						label: '',
 						render: (row) => (
 							<Button
-								size="small"
 								disabled={isSubmitting}
 								onClick={() =>
 									requestAction(() => {
@@ -218,6 +218,8 @@ export function PresentBoxPage({
 										}));
 									})
 								}
+								variant="secondary"
+								size="sm"
 							>
 								{messages.use}
 							</Button>

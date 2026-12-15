@@ -3,7 +3,8 @@ import type {
 	AdminRegisteredUser,
 } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { Box, Button, Grid, Stack, TextField } from '@mui/material';
+import { Box, Grid, Stack, TextField } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useCallback } from 'react';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
@@ -165,16 +166,16 @@ export function CircleSettingsCard({
 					sx={{ justifyContent: 'flex-end', mt: 2 }}
 				>
 					<Button
-						color="error"
-						variant="outlined"
-						startIcon={<DeleteIcon />}
 						disabled={isSubmitting || !circle}
 						onClick={() =>
 							void submitForm('/admin/circle/delete', {}, () =>
 								draft.acceptSaved(createCircleForm(null, selectedPlayerId)),
 							)
 						}
+						variant="secondary"
+						style={{ color: '#b93458' }}
 					>
+						<DeleteIcon />
 						{messages.remove}
 					</Button>
 					<SaveButton

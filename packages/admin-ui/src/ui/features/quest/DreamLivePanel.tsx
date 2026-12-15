@@ -1,6 +1,7 @@
-import { Box, Switch } from '@mui/material';
+import { Box } from '@mui/material';
 import { useId } from 'react';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
 import { SearchablePaginatedDataTable } from '../../components/SearchablePaginatedDataTable.tsx';
@@ -57,12 +58,12 @@ export function DreamLivePanel({
 					key: 'card',
 					label: messages.quest.card,
 					render: (row) => (
-						<Switch
-							slotProps={{ input: { 'aria-label': messages.quest.card } }}
+						<AdminToggle
+							label={messages.quest.card}
+							pressed={row.isGetCard}
 							disabled={isMutationDisabled}
-							checked={row.isGetCard}
-							onChange={(event) =>
-								onChange(row, { isGetCard: event.target.checked })
+							onPressedChange={(pressed) =>
+								onChange(row, { isGetCard: pressed })
 							}
 						/>
 					),

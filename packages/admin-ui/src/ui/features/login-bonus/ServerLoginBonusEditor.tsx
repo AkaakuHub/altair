@@ -1,10 +1,11 @@
 import type { LoginBonusSummary } from '@altair/runtime/admin/dto/admin-seed-schema.ts';
-import { Box, Switch } from '@mui/material';
+import { Box } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useAdminActivationDraft } from '../../../hooks/useAdminActivationDraft.ts';
 import { useAdminFormMutation } from '../../../hooks/useAdminFormMutation.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
+import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
 import { SearchableActiveOnlyPaginatedDataTable } from '../../components/SearchableActiveOnlyPaginatedDataTable.tsx';
 import type { AdminPageProps } from '../../page-props.ts';
@@ -68,19 +69,12 @@ export function ServerLoginBonusEditor({
 						key: 'enabled',
 						label: messages.active,
 						render: (row) => (
-							<Switch
-								checked={form[row.loginBonusId] ?? false}
+							<AdminToggle
+								label={messages.activationLabel(row.name, row.loginBonusId)}
+								pressed={form[row.loginBonusId] ?? false}
 								disabled={isSubmitting}
-								slotProps={{
-									input: {
-										'aria-label': messages.activationLabel(
-											row.name,
-											row.loginBonusId,
-										),
-									},
-								}}
-								onChange={(event) =>
-									setEnabled(row.loginBonusId, event.target.checked)
+								onPressedChange={(pressed) =>
+									setEnabled(row.loginBonusId, pressed)
 								}
 							/>
 						),
