@@ -1,6 +1,6 @@
 import CloseIcon from '@mui/icons-material/Close';
 import DnsIcon from '@mui/icons-material/Dns';
-import { Drawer, List } from '@mui/material';
+import { Box, Drawer } from '@mui/material';
 import { ScreenTitleBar } from 'link-like-ui/Patterns/ScreenTitleBar';
 import { Button, buttonVariants } from 'link-like-ui/System/Button';
 import type { ReactNode } from 'react';
@@ -60,7 +60,7 @@ export function AdminNavigation({
 			<a href="/control" className={buttonVariants({ variant: 'secondary' })}>
 				{messages.users.control}
 			</a>
-			<List dense sx={{ px: 1 }}>
+			<Box sx={{ px: 1 }}>
 				{extensionNavigation}
 				<NavigationGroup
 					label={messages.management}
@@ -73,7 +73,7 @@ export function AdminNavigation({
 						onClose={onClose}
 					/>
 				</NavigationGroup>
-			</List>
+			</Box>
 		</Drawer>
 	);
 }

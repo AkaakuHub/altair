@@ -1,6 +1,11 @@
-import { Dialog, DialogActions, DialogTitle } from '@mui/material';
 import { Button } from 'link-like-ui/System/Button';
-import { useId } from 'react';
+import {
+	SystemModal,
+	SystemModalActions,
+	SystemModalContent,
+	SystemModalTitle,
+} from 'link-like-ui/System/SystemModal';
+
 import { useAdminLanguage } from '../../i18n/AdminLanguageProvider.tsx';
 
 export function DiscardChangesDialog({
@@ -13,25 +18,28 @@ export function DiscardChangesDialog({
 	onCancel(): void;
 }>): React.ReactElement {
 	const { messages } = useAdminLanguage();
-	const titleId = useId();
 	return (
-		<Dialog
+		<SystemModal
 			open={open}
-			onClose={onCancel}
-			aria-labelledby={titleId}
-			role="alertdialog"
-			fullWidth
-			maxWidth="xs"
+			onOpenChange={(next) => {
+				if (!next) onCancel();
+			}}
 		>
-			<DialogTitle id={titleId}>{messages.discardTitle}</DialogTitle>
-			<DialogActions>
-				<Button variant="primary" autoFocus onClick={onCancel}>
-					{messages.continueEditing}
-				</Button>
-				<Button variant="secondary" onClick={onDiscard}>
-					{messages.discardChanges}
-				</Button>
-			</DialogActions>
-		</Dialog>
+			<SystemModalContent
+				role="alertdialog"
+				width="sm"
+				aria-describedby={undefined}
+			>
+				<SystemModalTitle>{messages.discardTitle}</SystemModalTitle>
+				<SystemModalActions>
+					<Button variant="primary" size="sm" autoFocus onClick={onCancel}>
+						{messages.continueEditing}
+					</Button>
+					<Button variant="secondary" size="sm" onClick={onDiscard}>
+						{messages.discardChanges}
+					</Button>
+				</SystemModalActions>
+			</SystemModalContent>
+		</SystemModal>
 	);
 }

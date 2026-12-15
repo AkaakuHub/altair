@@ -1,12 +1,7 @@
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import {
-	Collapse,
-	List,
-	ListItemButton,
-	ListItemIcon,
-	ListItemText,
-} from '@mui/material';
+import { Collapse } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { type ReactNode, useEffect, useId, useState } from 'react';
 
 export function NavigationGroup({
@@ -29,25 +24,28 @@ export function NavigationGroup({
 	}, [active]);
 	return (
 		<>
-			<ListItemButton
+			<Button
+				variant="secondary"
+				size="sm"
 				onClick={() => setOpen((current) => !current)}
 				aria-expanded={open}
 				aria-controls={id}
-				sx={{ pl: 2 + depth * 2, borderRadius: 1 }}
+				style={{
+					width: '100%',
+					marginBlock: 6,
+					paddingInlineStart: 16 + depth * 12,
+					height: 'auto',
+					minHeight: 44,
+				}}
 			>
-				{icon ? (
-					<ListItemIcon sx={{ minWidth: 36 }}>{icon}</ListItemIcon>
-				) : null}
-				<ListItemText
-					primary={label}
-					slotProps={{
-						primary: { sx: { fontWeight: depth === 0 ? 700 : 600 } },
-					}}
-				/>
+				{icon}
+				<span style={{ flex: 1, textAlign: 'left', whiteSpace: 'normal' }}>
+					{label}
+				</span>
 				{open ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-			</ListItemButton>
+			</Button>
 			<Collapse in={open} id={id}>
-				<List disablePadding>{children}</List>
+				{children}
 			</Collapse>
 		</>
 	);

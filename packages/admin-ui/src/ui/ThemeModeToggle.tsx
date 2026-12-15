@@ -1,7 +1,8 @@
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import DevicesIcon from '@mui/icons-material/Devices';
 import LightModeIcon from '@mui/icons-material/LightMode';
-import { IconButton, Tooltip } from '@mui/material';
+import { Tooltip } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useAdminLanguage } from '../i18n/AdminLanguageProvider.tsx';
 import type { AdminThemeMode } from './AdminApp.tsx';
 
@@ -30,15 +31,17 @@ export function ThemeModeToggle({
 	}[nextMode];
 	return (
 		<Tooltip title={title}>
-			<IconButton
-				color="inherit"
+			<Button
+				style={{ width: 38, height: 38, padding: 0, flexShrink: 0 }}
+				variant="secondary"
+				size="sm"
 				aria-label={title}
 				onClick={() => onChange(nextMode)}
 			>
 				{mode === 'device' ? <DevicesIcon /> : null}
 				{mode === 'light' ? <LightModeIcon /> : null}
 				{mode === 'dark' ? <DarkModeIcon /> : null}
-			</IconButton>
+			</Button>
 		</Tooltip>
 	);
 }
