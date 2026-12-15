@@ -1,10 +1,5 @@
-import {
-	Card,
-	CardContent,
-	type SxProps,
-	type Theme,
-	Typography,
-} from '@mui/material';
+import { Card, CardContent, type SxProps, type Theme } from '@mui/material';
+import { ScreenTitleBar } from 'link-like-ui/Patterns/ScreenTitleBar';
 import type { ReactNode } from 'react';
 
 type AdminSectionCardProps = {
@@ -22,14 +17,23 @@ export function AdminSectionCard({
 }: AdminSectionCardProps): React.ReactElement {
 	return (
 		<Card variant="outlined" sx={sx ?? { mb: 3 }}>
-			<CardContent sx={contentSx}>
-				{title ? (
-					<Typography variant="h6" component="h2" sx={{ mb: 2 }}>
+			{title && (
+				<ScreenTitleBar
+					style={{ height: 'auto', minHeight: 40, padding: '10px 20px' }}
+				>
+					<h2
+						style={{
+							margin: 0,
+							fontSize: '1rem',
+							lineHeight: 1.35,
+							fontWeight: 700,
+						}}
+					>
 						{title}
-					</Typography>
-				) : null}
-				{children}
-			</CardContent>
+					</h2>
+				</ScreenTitleBar>
+			)}
+			<CardContent sx={contentSx}>{children}</CardContent>
 		</Card>
 	);
 }

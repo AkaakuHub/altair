@@ -1,5 +1,6 @@
 import type { AdminStateResponse } from '@altair/runtime/admin/dto/admin-state-response-schema.ts';
-import { FormControlLabel, Switch } from '@mui/material';
+import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
+import { Toggle } from 'link-like-ui/System/Toggle';
 import type { AdminFormValues } from '../../../form-value.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
@@ -19,22 +20,21 @@ export function MaintenanceModePanel({
 	const isEnabled = data.state.maintenanceMode.isEnabled;
 	return (
 		<AdminSectionCard title={messages.serverSettings.maintenance}>
-			<FormControlLabel
-				control={
-					<Switch
-						checked={isEnabled}
-						disabled={isSubmitting}
-						onChange={(event) => {
-							void submitForm('/admin/maintenance-mode', {
-								isEnabled: event.target.checked,
-							});
-						}}
-					/>
-				}
-				label={
-					isEnabled ? messages.serverSettings.on : messages.serverSettings.off
-				}
-			/>
+			<div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+				<Toggle
+					aria-label={messages.serverSettings.maintenance}
+					pressed={isEnabled}
+					disabled={isSubmitting}
+					onPressedChange={(checked) => {
+						void submitForm('/admin/maintenance-mode', {
+							isEnabled: checked,
+						});
+					}}
+				>
+					<PowerSettingsNewIcon />
+				</Toggle>
+				{isEnabled ? messages.serverSettings.on : messages.serverSettings.off}
+			</div>
 		</AdminSectionCard>
 	);
 }

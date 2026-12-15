@@ -1,32 +1,21 @@
-import { MenuItem, Select } from '@mui/material';
+import { Dropdown } from 'link-like-ui/System/Dropdown';
 import { useAdminLanguage } from './AdminLanguageProvider.tsx';
 import { adminLanguages, isAdminLocale } from './messages.ts';
 
 export function AdminLanguageSelect(): React.ReactElement {
 	const { locale, setLocale, messages } = useAdminLanguage();
 	return (
-		<Select
+		<Dropdown
+			label={messages.language}
 			value={locale}
-			size="small"
-			inputProps={{ 'aria-label': messages.language }}
-			sx={{
-				color: 'inherit',
-				mr: 1,
-				'& .MuiSelect-icon': { color: 'inherit' },
+			options={adminLanguages.map(({ locale, label }) => ({
+				value: locale,
+				label,
+				lang: locale,
+			}))}
+			onValueChange={(value) => {
+				if (isAdminLocale(value)) setLocale(value);
 			}}
-			onChange={(event) => {
-				if (isAdminLocale(event.target.value)) setLocale(event.target.value);
-			}}
-		>
-			{adminLanguages.map((language) => (
-				<MenuItem
-					key={language.locale}
-					value={language.locale}
-					lang={language.locale}
-				>
-					{language.label}
-				</MenuItem>
-			))}
-		</Select>
+		/>
 	);
 }

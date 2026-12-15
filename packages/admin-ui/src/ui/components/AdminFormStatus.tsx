@@ -1,4 +1,5 @@
-import { Alert, Button, Stack } from '@mui/material';
+import { Alert, Stack } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useAdminLanguage } from '../../i18n/AdminLanguageProvider.tsx';
 import { ErrorAlert } from './ErrorAlert.tsx';
 
@@ -23,7 +24,12 @@ export function AdminFormStatus({
 					severity="warning"
 					action={
 						onReset ? (
-							<Button disabled={disabled} onClick={onReset}>
+							<Button
+								variant="secondary"
+								size="sm"
+								disabled={disabled}
+								onClick={onReset}
+							>
 								{messages.loadSavedValues}
 							</Button>
 						) : null

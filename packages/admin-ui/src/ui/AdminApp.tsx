@@ -1,12 +1,12 @@
+/// <reference types="vite/client" />
+import 'link-like-ui/styles.css';
 import MenuIcon from '@mui/icons-material/Menu';
 import type { PaletteMode } from '@mui/material';
 import {
 	Alert,
 	AppBar,
 	Box,
-	CircularProgress,
 	CssBaseline,
-	IconButton,
 	LinearProgress,
 	Modal,
 	Toolbar,
@@ -14,6 +14,9 @@ import {
 } from '@mui/material';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import { Button } from 'link-like-ui/System/Button';
+import { LoadingSpinner } from 'link-like-ui/System/Loading';
+import { TapEffect } from 'link-like-ui/System/TapEffect';
 import type { ReactNode } from 'react';
 import { Fragment, Suspense, useEffect, useMemo, useState } from 'react';
 import { type RouteObject, useLocation, useNavigate } from 'react-router-dom';
@@ -65,7 +68,9 @@ export function AdminApp(props: AdminAppProps = {}): React.ReactElement {
 	return (
 		<AdminLanguageProvider>
 			<AdminUnsavedChangesProvider>
-				<AdminShell {...props} />
+				<TapEffect disabled={useMediaQuery('(prefers-reduced-motion: reduce)')}>
+					<AdminShell {...props} />
+				</TapEffect>
 			</AdminUnsavedChangesProvider>
 		</AdminLanguageProvider>
 	);
@@ -120,18 +125,37 @@ function AdminShell({
 			<AdminNavigationGuard />
 			<Box sx={{ display: 'flex', minHeight: '100vh' }}>
 				{isFullscreen ? null : (
-					<AppBar position="fixed" elevation={0}>
-						<Toolbar>
-							<IconButton
-								color="inherit"
-								edge="start"
+					<AppBar
+						position="fixed"
+						color="inherit"
+						elevation={0}
+						sx={{
+							zIndex: 40,
+							borderBottom: '3px solid',
+							borderImage: 'linear-gradient(100deg,#65ddff,#9588ff) 1',
+						}}
+					>
+						<Toolbar
+							sx={{
+								gap: 0.5,
+								'& [role=combobox]': { maxWidth: '100%' },
+								'& [role=combobox] span:first-of-type': {
+									overflow: 'hidden',
+									textOverflow: 'ellipsis',
+									whiteSpace: 'nowrap',
+								},
+							}}
+						>
+							<Button
+								variant="secondary"
+								size="sm"
 								aria-label={messages.openNavigation}
 								aria-expanded={isNavigationOpen}
 								onClick={() => setNavigationOpen(true)}
-								sx={{ mr: 1 }}
+								style={{ marginRight: 12 }}
 							>
 								<MenuIcon />
-							</IconButton>
+							</Button>
 							<Typography
 								variant="h6"
 								component="div"
@@ -183,18 +207,27 @@ function AdminShell({
 						pt: isFullscreen ? 0 : { xs: 9, md: 10 },
 					}}
 				>
-					{readiness.isLoading ? <CircularProgress /> : null}
+					{readiness.isLoading ? (
+						<LoadingSpinner role="status" aria-label={messages.loading} />
+					) : null}
 					{readiness.error ? (
 						<Alert severity="error">{readiness.error}</Alert>
 					) : null}
 					{error ? <Alert severity="error">{error}</Alert> : null}
 					<AdminFormStatus error={selectedUserError} />
 					{readiness.isReady ? (
-						<Suspense fallback={<CircularProgress />}>
+						<Suspense
+							fallback={
+								<LoadingSpinner role="status" aria-label={messages.loading} />
+							}
+						>
 							<AdminRoutes
 								indexElement={
 									isLoading && data === null ? (
-										<CircularProgress />
+										<LoadingSpinner
+											role="status"
+											aria-label={messages.loading}
+										/>
 									) : (
 										<Fragment
 											key={`${pageId}:${data !== null && isUserScopedPage(pageId) ? getSelectedAdminPlayerId(data) : ''}`}
@@ -226,7 +259,7 @@ function AdminShell({
 						outline: 0,
 					}}
 				>
-					<CircularProgress color="inherit" aria-label={messages.processing} />
+					<LoadingSpinner role="status" aria-label={messages.processing} />
 				</Box>
 			</Modal>
 		</ThemeProvider>

@@ -1,5 +1,6 @@
 import RefreshIcon from '@mui/icons-material/Refresh';
-import { Alert, Box, Button, Typography } from '@mui/material';
+import { Alert, Box, Typography } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useRef, useState } from 'react';
 import { useAdminLanguage } from '../../i18n/AdminLanguageProvider.tsx';
 
@@ -48,11 +49,12 @@ export function PageHeader({
 				</Box>
 				{onReload ? (
 					<Button
-						variant="outlined"
-						startIcon={<RefreshIcon />}
-						loading={isReloading}
+						variant="secondary"
+						size="sm"
+						disabled={isReloading}
 						onClick={() => void reload()}
 					>
+						<RefreshIcon />
 						{messages.reload}
 					</Button>
 				) : null}

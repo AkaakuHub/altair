@@ -1,7 +1,9 @@
 import type { ChapterSummary } from '@altair/runtime/admin/dto/admin-chapter-schema.ts';
 import type { AdminStateResponse } from '@altair/runtime/admin/dto/admin-state-response-schema.ts';
 import type { AdminChapterRuntime } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
-import { Box, Grid, MenuItem, TextField } from '@mui/material';
+import { Box, Grid } from '@mui/material';
+import { Dropdown } from 'link-like-ui/System/Dropdown';
+import { FormInputField } from 'link-like-ui/System/Form';
 import { useCallback } from 'react';
 import type { AdminFormValues } from '../../../form-value.ts';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
@@ -78,36 +80,29 @@ export function ChapterRuntimePanel({
 			>
 				<Grid container spacing={2}>
 					<Grid size={{ xs: 12, md: 6 }}>
-						<TextField
-							select
-							fullWidth
-							size="small"
-							disabled={isSubmitting}
-							label={messages.serverSettings.activeChapterId}
-							value={form.activeChapterId}
-							onChange={(event) => {
-								const selectedChapter = data.chapterList.find(
-									(chapter) => chapter.chapterId === Number(event.target.value),
-								);
-								if (selectedChapter !== undefined) {
-									selectChapter(selectedChapter);
-								}
-							}}
-						>
-							{data.chapterList.map((chapter) => (
-								<MenuItem key={chapter.chapterId} value={chapter.chapterId}>
-									{chapter.chapterId} {chapter.chapterName} {chapter.startDate}{' '}
-									- {chapter.endDate}
-								</MenuItem>
-							))}
-						</TextField>
+						<div inert={isSubmitting}>
+							<Dropdown
+								label={messages.serverSettings.activeChapterId}
+								value={String(form.activeChapterId)}
+								onValueChange={(value) => {
+									const chapter = data.chapterList.find(
+										(item) => item.chapterId === Number(value),
+									);
+									if (chapter) selectChapter(chapter);
+								}}
+								options={data.chapterList.map((chapter) => ({
+									value: String(chapter.chapterId),
+									label: `${chapter.chapterId} ${chapter.chapterName} ${chapter.startDate} - ${chapter.endDate}`,
+								}))}
+							/>
+						</div>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<TextField
-							fullWidth
-							size="small"
+						<FormInputField
 							disabled={isSubmitting}
 							label={messages.serverSettings.startDate}
+							aria-label={messages.serverSettings.startDate}
+							requiredText="*"
 							value={form.startDate}
 							onChange={(event) =>
 								setForm({ ...form, startDate: event.target.value })
@@ -115,11 +110,11 @@ export function ChapterRuntimePanel({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<TextField
-							fullWidth
-							size="small"
+						<FormInputField
 							disabled={isSubmitting}
 							label={messages.serverSettings.endDate}
+							aria-label={messages.serverSettings.endDate}
+							requiredText="*"
 							value={form.endDate}
 							onChange={(event) =>
 								setForm({ ...form, endDate: event.target.value })

@@ -1,6 +1,7 @@
 import type { en } from './en.ts';
 
 export const ja = {
+	control: '個人設定',
 	registeredUsers: '登録ユーザー',
 	noRegisteredUsers: '登録ユーザーはいません',
 	searchUsers: 'ユーザーを検索',

@@ -1,4 +1,5 @@
-import { Box, Grid, MenuItem, Stack, TextField } from '@mui/material';
+import { Box, Grid, Stack } from '@mui/material';
+import { FormInputField } from 'link-like-ui/System/Form';
 import { useCallback } from 'react';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
@@ -6,6 +7,7 @@ import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
+import { PlayerDropdown } from '../../components/PlayerDropdown.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
 import type { AdminPageProps } from '../../page-props.ts';
 import { findRegisteredUser } from '../player-state.ts';
@@ -87,15 +89,12 @@ export function EditUserFormCard({
 			>
 				<Grid container spacing={2}>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<TextField
-							select
-							fullWidth
-							size="small"
+						<PlayerDropdown
+							users={data.state.registeredUsers}
 							label={messages.users.target}
 							value={selectedPlayerId}
 							disabled={isSubmitting}
-							onChange={(event) => {
-								const playerId = event.target.value;
+							onValueChange={(playerId) => {
 								requestAction(() => {
 									const selectedUser = findRegisteredUser(data, playerId);
 									draft.setValue({
@@ -107,23 +106,14 @@ export function EditUserFormCard({
 									});
 								});
 							}}
-						>
-							{data.state.registeredUsers.map((registeredUser) => (
-								<MenuItem
-									key={registeredUser.playerId}
-									value={registeredUser.playerId}
-								>
-									{registeredUser.playerName} {registeredUser.playerId}
-								</MenuItem>
-							))}
-						</TextField>
+						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<TextField
+						<FormInputField
 							required
-							fullWidth
-							size="small"
 							label={messages.users.playerId}
+							aria-label={messages.users.playerId}
+							requiredText="*"
 							value={user?.playerId ?? ''}
 							disabled={user === null || isSubmitting}
 							onChange={(event) =>
@@ -132,11 +122,11 @@ export function EditUserFormCard({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<TextField
+						<FormInputField
 							required
-							fullWidth
-							size="small"
 							label={messages.name}
+							aria-label={messages.name}
+							requiredText="*"
 							value={user?.playerName ?? ''}
 							disabled={user === null || isSubmitting}
 							onChange={(event) =>
@@ -160,11 +150,11 @@ export function EditUserFormCard({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 6 }}>
-						<TextField
+						<FormInputField
 							required
-							fullWidth
-							size="small"
 							label={messages.users.birthday}
+							aria-label={messages.users.birthday}
+							requiredText="*"
 							value={user?.birthday ?? unsetBirthday}
 							disabled={user === null || isSubmitting}
 							onChange={(event) =>
@@ -173,11 +163,11 @@ export function EditUserFormCard({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 6 }}>
-						<TextField
+						<FormInputField
 							required
-							fullWidth
-							size="small"
 							label={messages.users.deviceId}
+							aria-label={messages.users.deviceId}
+							requiredText="*"
 							value={user?.deviceSpecificId ?? ''}
 							disabled={user === null || isSubmitting}
 							onChange={(event) =>
@@ -190,11 +180,11 @@ export function EditUserFormCard({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 6 }}>
-						<TextField
+						<FormInputField
 							required
-							fullWidth
-							size="small"
 							label={messages.users.sessionToken}
+							aria-label={messages.users.sessionToken}
+							requiredText="*"
 							value={user?.sessionToken ?? ''}
 							disabled={user === null || isSubmitting}
 							onChange={(event) =>

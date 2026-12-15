@@ -1,4 +1,5 @@
-import { type SxProps, TextField, type Theme } from '@mui/material';
+import { Box, type SxProps, type Theme } from '@mui/material';
+import { FormInputField } from 'link-like-ui/System/Form';
 import { useEffect, useRef, useState } from 'react';
 
 type AdminSearchFieldProps = {
@@ -31,29 +32,30 @@ export function AdminSearchField({
 	};
 
 	return (
-		<TextField
-			fullWidth={fullWidth}
-			size="small"
-			label={label}
-			value={draft}
-			onCompositionStart={() => {
-				composing.current = true;
-			}}
-			onCompositionEnd={(event) => {
-				if (!(event.target instanceof HTMLInputElement))
-					throw new Error('Admin search input target is invalid');
-				const nextValue = event.target.value;
-				composing.current = false;
-				setDraft(nextValue);
-				applyValue(nextValue);
-			}}
-			onChange={(event) => {
-				const nextValue = event.target.value;
-				setDraft(nextValue);
-				if (!composing.current) applyValue(nextValue);
-			}}
-			onBlur={(event) => onValueCommit?.(event.currentTarget.value)}
-			sx={sx}
-		/>
+		<Box style={{ width: fullWidth ? '100%' : undefined }} sx={sx ?? {}}>
+			<FormInputField
+				label={label}
+				aria-label={label}
+				requiredText="*"
+				value={draft}
+				onCompositionStart={() => {
+					composing.current = true;
+				}}
+				onCompositionEnd={(event) => {
+					if (!(event.target instanceof HTMLInputElement))
+						throw new Error('Admin search input target is invalid');
+					const nextValue = event.target.value;
+					composing.current = false;
+					setDraft(nextValue);
+					applyValue(nextValue);
+				}}
+				onChange={(event) => {
+					const nextValue = event.target.value;
+					setDraft(nextValue);
+					if (!composing.current) applyValue(nextValue);
+				}}
+				onBlur={(event) => onValueCommit?.(event.currentTarget.value)}
+			/>
+		</Box>
 	);
 }

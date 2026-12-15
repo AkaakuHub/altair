@@ -1,5 +1,7 @@
 import AddIcon from '@mui/icons-material/Add';
-import { Box, Button, Grid, Stack, TextField } from '@mui/material';
+import { Box, Grid, Stack } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
+import { FormInputField } from 'link-like-ui/System/Form';
 import { useState } from 'react';
 import { hasAdminDraftChanges } from '../../../domain/forms/draft.ts';
 import { useAdminUnsavedChanges } from '../../../hooks/useAdminUnsavedChanges.ts';
@@ -38,11 +40,11 @@ export function NewUserFormCard({
 			>
 				<Grid container spacing={2}>
 					<Grid size={{ xs: 12, md: 8 }}>
-						<TextField
+						<FormInputField
 							required
-							fullWidth
-							size="small"
 							label={messages.name}
+							aria-label={messages.name}
+							requiredText="*"
 							disabled={isSubmitting}
 							value={form.playerName}
 							onChange={(event) =>
@@ -62,11 +64,11 @@ export function NewUserFormCard({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 4 }}>
-						<TextField
+						<FormInputField
 							required
-							fullWidth
-							size="small"
 							label={messages.users.birthday}
+							aria-label={messages.users.birthday}
+							requiredText="*"
 							disabled={isSubmitting}
 							value={form.birthday}
 							onChange={(event) =>
@@ -76,12 +78,8 @@ export function NewUserFormCard({
 					</Grid>
 				</Grid>
 				<Stack direction="row" sx={{ justifyContent: 'flex-end', mt: 2 }}>
-					<Button
-						type="submit"
-						variant="contained"
-						startIcon={<AddIcon />}
-						loading={isSubmitting}
-					>
+					<Button type="submit" variant="primary" disabled={isSubmitting}>
+						<AddIcon />
 						{messages.users.addUser}
 					</Button>
 				</Stack>

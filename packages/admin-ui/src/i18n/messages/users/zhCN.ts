@@ -1,6 +1,7 @@
 import type { en } from './en.ts';
 
 export const zhCN = {
+	control: '个人设置',
 	registeredUsers: '已注册用户',
 	noRegisteredUsers: '暂无已注册用户',
 	searchUsers: '搜索用户',

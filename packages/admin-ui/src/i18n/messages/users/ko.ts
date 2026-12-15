@@ -1,6 +1,7 @@
 import type { en } from './en.ts';
 
 export const ko = {
+	control: '개인 설정',
 	registeredUsers: '등록된 사용자',
 	noRegisteredUsers: '등록된 사용자가 없습니다',
 	searchUsers: '사용자 검색',

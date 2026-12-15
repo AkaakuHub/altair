@@ -1,9 +1,9 @@
 import type { AdminStateResponse } from '@altair/runtime/admin/dto/admin-state-response-schema.ts';
-import { MenuItem, TextField } from '@mui/material';
 import { useEffect } from 'react';
 import { useAdminFormMutation } from '../hooks/useAdminFormMutation.ts';
 import { useAdminUnsavedChangesContext } from '../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../i18n/AdminLanguageProvider.tsx';
+import { PlayerDropdown } from './components/PlayerDropdown.tsx';
 import { getSelectedAdminPlayerId } from './features/player-state.ts';
 
 type SelectedUserSelectProps = {
@@ -26,32 +26,17 @@ export function SelectedUserSelect({
 	);
 	useEffect(() => () => clearError(), [clearError]);
 	return (
-		<TextField
-			select
-			size="small"
+		<PlayerDropdown
 			label={messages.selectedUser}
+			users={data.state.registeredUsers}
 			value={selectedAdminPlayerId}
 			disabled={isSubmitting}
-			sx={{
-				minWidth: 0,
-				width: { xs: 180, sm: 260 },
-				'& .MuiInputBase-root': {
-					backgroundColor: 'background.paper',
-				},
+			onValueChange={(playerId) => {
+				if (playerId !== selectedAdminPlayerId)
+					requestAction(
+						() => void submitForm('/admin/selected-user', { playerId }),
+					);
 			}}
-			onChange={(event) => {
-				const playerId = event.target.value;
-				if (playerId === selectedAdminPlayerId) return;
-				requestAction(
-					() => void submitForm('/admin/selected-user', { playerId }),
-				);
-			}}
-		>
-			{data.state.registeredUsers.map((user) => (
-				<MenuItem key={user.playerId} value={user.playerId}>
-					{user.playerName} {user.playerId}
-				</MenuItem>
-			))}
-		</TextField>
+		/>
 	);
 }

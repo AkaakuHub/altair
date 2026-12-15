@@ -1,4 +1,5 @@
-import { Button, Dialog, DialogActions, DialogTitle } from '@mui/material';
+import { Dialog, DialogActions, DialogTitle } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useId } from 'react';
 import { useAdminLanguage } from '../../i18n/AdminLanguageProvider.tsx';
 
@@ -24,10 +25,10 @@ export function DiscardChangesDialog({
 		>
 			<DialogTitle id={titleId}>{messages.discardTitle}</DialogTitle>
 			<DialogActions>
-				<Button autoFocus onClick={onCancel}>
+				<Button variant="primary" autoFocus onClick={onCancel}>
 					{messages.continueEditing}
 				</Button>
-				<Button color="error" variant="outlined" onClick={onDiscard}>
+				<Button variant="secondary" onClick={onDiscard}>
 					{messages.discardChanges}
 				</Button>
 			</DialogActions>

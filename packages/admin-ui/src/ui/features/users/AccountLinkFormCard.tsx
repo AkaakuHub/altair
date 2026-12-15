@@ -1,4 +1,5 @@
-import { Box, Grid, MenuItem, Stack, TextField } from '@mui/material';
+import { Box, Grid, Stack } from '@mui/material';
+import { FormInputField } from 'link-like-ui/System/Form';
 import { useCallback } from 'react';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
@@ -6,6 +7,7 @@ import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
+import { PlayerDropdown } from '../../components/PlayerDropdown.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
 import type { AdminPageProps } from '../../page-props.ts';
 import { findRegisteredUser } from '../player-state.ts';
@@ -71,15 +73,12 @@ export function AccountLinkFormCard({
 			>
 				<Grid container spacing={2}>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<TextField
-							select
-							fullWidth
-							size="small"
+						<PlayerDropdown
+							users={data.state.registeredUsers}
 							label={messages.user}
 							disabled={isSubmitting}
 							value={form.playerId}
-							onChange={(event) => {
-								const playerId = event.target.value;
+							onValueChange={(playerId) => {
 								requestAction(() =>
 									setForm(
 										createAccountLinkForm(
@@ -89,13 +88,7 @@ export function AccountLinkFormCard({
 									),
 								);
 							}}
-						>
-							{data.state.registeredUsers.map((user) => (
-								<MenuItem key={user.playerId} value={user.playerId}>
-									{user.playerName} {user.playerId}
-								</MenuItem>
-							))}
-						</TextField>
+						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 2 }}>
 						<NumericInput
@@ -122,11 +115,11 @@ export function AccountLinkFormCard({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 5 }}>
-						<TextField
+						<FormInputField
 							required
-							fullWidth
-							size="small"
 							label={messages.users.accountToken}
+							aria-label={messages.users.accountToken}
+							requiredText="*"
 							disabled={isSubmitting}
 							value={form.idToken}
 							onChange={(event) =>

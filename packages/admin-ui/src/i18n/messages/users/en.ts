@@ -1,4 +1,5 @@
 export const en = {
+	control: 'Personal settings',
 	registeredUsers: 'Registered users',
 	noRegisteredUsers: 'No registered users',
 	searchUsers: 'Search users',

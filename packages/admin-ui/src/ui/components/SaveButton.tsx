@@ -1,5 +1,5 @@
 import SaveIcon from '@mui/icons-material/Save';
-import { Button } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useAdminLanguage } from '../../i18n/AdminLanguageProvider.tsx';
 
 type SaveButtonProps = {
@@ -25,14 +25,14 @@ export function SaveButton({
 	return (
 		<Button
 			type={type}
-			size={size}
-			fullWidth={fullWidth}
-			variant="contained"
-			startIcon={<SaveIcon />}
-			disabled={disabled}
-			loading={loading}
+			size={size === 'small' ? 'sm' : size === 'medium' ? 'md' : 'lg'}
+			style={{ width: fullWidth ? '100%' : 'auto' }}
+			variant="primary"
+			disabled={disabled || loading}
+			aria-busy={loading}
 			onClick={onClick}
 		>
+			<SaveIcon />
 			{label ?? messages.save}
 		</Button>
 	);

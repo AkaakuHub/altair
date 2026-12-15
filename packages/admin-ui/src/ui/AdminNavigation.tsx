@@ -1,13 +1,8 @@
 import CloseIcon from '@mui/icons-material/Close';
 import DnsIcon from '@mui/icons-material/Dns';
-import {
-	Divider,
-	Drawer,
-	IconButton,
-	List,
-	Toolbar,
-	Typography,
-} from '@mui/material';
+import { Drawer, List } from '@mui/material';
+import { ScreenTitleBar } from 'link-like-ui/Patterns/ScreenTitleBar';
+import { Button, buttonVariants } from 'link-like-ui/System/Button';
 import type { ReactNode } from 'react';
 import { useAdminLanguage } from '../i18n/AdminLanguageProvider.tsx';
 import type { PageId } from './app-pages.tsx';
@@ -43,21 +38,28 @@ export function AdminNavigation({
 			}}
 			sx={{
 				'& .MuiDrawer-paper': {
-					width: 300,
+					width: 330,
 					maxWidth: '90vw',
 					boxSizing: 'border-box',
 				},
 			}}
 		>
-			<Toolbar>
-				<Typography variant="subtitle1" sx={{ fontWeight: 700, flex: 1 }}>
-					LinkLike
-				</Typography>
-				<IconButton aria-label={messages.closeNavigation} onClick={onClose}>
-					<CloseIcon />
-				</IconButton>
-			</Toolbar>
-			<Divider />
+			<ScreenTitleBar style={{ minHeight: 60, marginBottom: 12 }}>
+				<div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+					<Button
+						size="sm"
+						variant="secondary"
+						aria-label={messages.closeNavigation}
+						onClick={onClose}
+					>
+						<CloseIcon />
+					</Button>
+					{messages.management}
+				</div>
+			</ScreenTitleBar>
+			<a href="/control" className={buttonVariants({ variant: 'secondary' })}>
+				{messages.users.control}
+			</a>
 			<List dense sx={{ px: 1 }}>
 				{extensionNavigation}
 				<NavigationGroup

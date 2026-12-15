@@ -1,6 +1,7 @@
 import type { AdminStateResponse } from '@altair/runtime/admin/dto/admin-state-response-schema.ts';
 import type { RuntimeResourceOptionIds } from '@altair/runtime/admin/dto/runtime-resource-version-schema.ts';
-import { Box, Grid, MenuItem, TextField } from '@mui/material';
+import { Box, Grid } from '@mui/material';
+import { Dropdown } from 'link-like-ui/System/Dropdown';
 import { useCallback } from 'react';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
@@ -68,32 +69,25 @@ export function ResourceVersionPanel({
 				<Grid container spacing={2}>
 					{(['android', 'ios'] as const).map((platform) => (
 						<Grid key={platform} size={{ xs: 12, md: 6 }}>
-							<TextField
-								select
-								fullWidth
-								size="small"
-								label={
-									platform === 'android'
-										? messages.serverSettings.androidResourceVersion
-										: messages.serverSettings.iosResourceVersion
-								}
-								value={draft.value[platform]}
-								disabled={isSubmitting}
-								onChange={(event) =>
-									draft.setValue({
-										...draft.value,
-										[platform]: event.target.value,
-									})
-								}
-							>
-								{data.runtimeReleaseOptions
-									.filter((entry) => entry.platform === platform)
-									.map((entry) => (
-										<MenuItem key={entry.id} value={entry.id}>
-											{entry.clientVersion} {entry.resourceVersion}
-										</MenuItem>
-									))}
-							</TextField>
+							<div inert={isSubmitting}>
+								<Dropdown
+									label={
+										platform === 'android'
+											? messages.serverSettings.androidResourceVersion
+											: messages.serverSettings.iosResourceVersion
+									}
+									value={draft.value[platform]}
+									onValueChange={(value) =>
+										draft.setValue({ ...draft.value, [platform]: value })
+									}
+									options={data.runtimeReleaseOptions
+										.filter((entry) => entry.platform === platform)
+										.map((entry) => ({
+											value: entry.id,
+											label: `${platform === 'ios' ? 'iOS' : 'Android'} · ${entry.clientVersion} ${entry.resourceVersion}`,
+										}))}
+								/>
+							</div>
 						</Grid>
 					))}
 				</Grid>

@@ -1,4 +1,7 @@
-import { TextField, type TextFieldProps } from '@mui/material';
+import {
+	FormInputField,
+	type FormInputFieldProps,
+} from 'link-like-ui/System/Form';
 
 export function NumericInput({
 	label,
@@ -21,17 +24,17 @@ export function NumericInput({
 	step?: number | 'any';
 	form?: string;
 }> &
-	Pick<TextFieldProps, 'onBlur' | 'onKeyDown'>): React.ReactElement {
+	Pick<FormInputFieldProps, 'onBlur' | 'onKeyDown'>): React.ReactElement {
 	return (
-		<TextField
-			fullWidth
-			size="small"
+		<FormInputField
 			type="number"
 			label={label}
+			aria-label={label}
+			requiredText="*"
 			value={value}
 			disabled={disabled}
 			required
-			slotProps={{ htmlInput: { min, max, step, form } }}
+			{...{ min, max, step, form }}
 			onChange={(event) => onValueChange(event.target.value)}
 			onBlur={onBlur}
 			onKeyDown={onKeyDown}

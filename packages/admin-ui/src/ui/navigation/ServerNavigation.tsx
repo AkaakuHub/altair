@@ -1,6 +1,6 @@
 import DnsIcon from '@mui/icons-material/Dns';
 import PeopleIcon from '@mui/icons-material/People';
-import { ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
+import { Button } from 'link-like-ui/System/Button';
 import { useAdminLanguage } from '../../i18n/AdminLanguageProvider.tsx';
 import { adminPages, type PageId, type PageScope } from '../app-pages.tsx';
 import { NavigationGroup } from './NavigationGroup.tsx';
@@ -19,19 +19,28 @@ export function ServerNavigation({
 		return adminPages
 			.filter((page) => page.scope === scope)
 			.map((page) => (
-				<ListItemButton
+				<Button
+					size="sm"
 					key={page.id}
-					selected={page.id === activePageId}
+					variant={page.id === activePageId ? 'primary' : 'secondary'}
 					aria-current={page.id === activePageId ? 'page' : undefined}
-					sx={{ pl: 6, borderRadius: 1 }}
+					style={{
+						width: '100%',
+						justifyContent: 'flex-start',
+						marginBlock: 4,
+						height: 'auto',
+						minHeight: 42,
+						whiteSpace: 'normal',
+						textAlign: 'left',
+					}}
 					onClick={() => {
 						onSelectPage(page.id);
 						onClose();
 					}}
 				>
-					<ListItemIcon sx={{ minWidth: 36 }}>{page.icon}</ListItemIcon>
-					<ListItemText primary={messages.pages[page.id]} />
-				</ListItemButton>
+					{page.icon}
+					{messages.pages[page.id]}
+				</Button>
 			));
 	}
 	return (
