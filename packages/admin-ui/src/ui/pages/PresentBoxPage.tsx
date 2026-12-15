@@ -1,8 +1,9 @@
 import { MAX_ADMIN_ITEM_QUANTITY } from '@altair/runtime/admin/domain/admin-limits.ts';
 import type { UserPresent } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
 import AddIcon from '@mui/icons-material/Add';
-import { Box, Grid, TextField } from '@mui/material';
+import { Box, Grid } from '@mui/material';
 import { Button } from 'link-like-ui/System/Button';
+import { FormInputPrimitive } from 'link-like-ui/System/Form';
 import { useState } from 'react';
 import type { ItemCatalogEntry } from '../../../../../src/state/item-definition.ts';
 import { hasAdminDraftChanges } from '../../domain/forms/draft.ts';
@@ -12,6 +13,7 @@ import {
 	useAdminUnsavedChangesContext,
 } from '../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../i18n/AdminLanguageProvider.tsx';
+import { AdminField } from '../components/AdminField.tsx';
 import { AdminFormStatus } from '../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../components/AdminSectionCard.tsx';
 import { DeleteActionButton } from '../components/DeleteActionButton.tsx';
@@ -75,18 +77,17 @@ export function PresentBoxPage({
 				>
 					<Grid container spacing={2}>
 						<Grid size={{ xs: 12, md: 3 }}>
-							<TextField
-								fullWidth
-								size="small"
-								label={messages.inventory.itemId}
-								required
-								disabled={isSubmitting}
-								value={itemId}
-								onChange={(event) => {
-									const itemId = event.target.value;
-									setForm((current) => ({ ...current, itemId }));
-								}}
-							/>
+							<AdminField label={messages.inventory.itemId}>
+								<FormInputPrimitive
+									required
+									disabled={isSubmitting}
+									value={itemId}
+									onChange={(event) => {
+										const itemId = event.target.value;
+										setForm((current) => ({ ...current, itemId }));
+									}}
+								/>
+							</AdminField>
 						</Grid>
 						<Grid size={{ xs: 12, md: 2 }}>
 							<NumericInput
@@ -102,17 +103,16 @@ export function PresentBoxPage({
 							/>
 						</Grid>
 						<Grid size={{ xs: 12, md: 5 }}>
-							<TextField
-								fullWidth
-								size="small"
-								label={messages.comment}
-								disabled={isSubmitting}
-								value={comment}
-								onChange={(event) => {
-									const comment = event.target.value;
-									setForm((current) => ({ ...current, comment }));
-								}}
-							/>
+							<AdminField label={messages.comment}>
+								<FormInputPrimitive
+									disabled={isSubmitting}
+									value={comment}
+									onChange={(event) => {
+										const comment = event.target.value;
+										setForm((current) => ({ ...current, comment }));
+									}}
+								/>
+							</AdminField>
 						</Grid>
 						<Grid size={{ xs: 12, md: 2 }}>
 							<Button

@@ -1,7 +1,8 @@
 import {
-	FormInputField,
 	type FormInputFieldProps,
+	FormInputPrimitive,
 } from 'link-like-ui/System/Form';
+import { AdminField } from './AdminField.tsx';
 
 export function NumericInput({
 	label,
@@ -26,18 +27,17 @@ export function NumericInput({
 }> &
 	Pick<FormInputFieldProps, 'onBlur' | 'onKeyDown'>): React.ReactElement {
 	return (
-		<FormInputField
-			type="number"
-			label={label}
-			aria-label={label}
-			requiredText="*"
-			value={value}
-			disabled={disabled}
-			required
-			{...{ min, max, step, form }}
-			onChange={(event) => onValueChange(event.target.value)}
-			onBlur={onBlur}
-			onKeyDown={onKeyDown}
-		/>
+		<AdminField label={label}>
+			<FormInputPrimitive
+				type="number"
+				value={value}
+				disabled={disabled}
+				required
+				{...{ min, max, step, form }}
+				onChange={(event) => onValueChange(event.target.value)}
+				onBlur={onBlur}
+				onKeyDown={onKeyDown}
+			/>
+		</AdminField>
 	);
 }

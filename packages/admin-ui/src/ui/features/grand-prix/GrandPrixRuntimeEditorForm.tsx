@@ -1,9 +1,10 @@
 import type { GrandPrixSummary } from '@altair/runtime/admin/dto/admin-grand-prix-schema.ts';
 import type { AdminStateResponse } from '@altair/runtime/admin/dto/admin-state-response-schema.ts';
-import { Box, Grid, MenuItem, TextField } from '@mui/material';
+import { Box, Grid } from '@mui/material';
 import type { RefObject } from 'react';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminDropdown } from '../../components/AdminDropdown.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { DateTimeInput } from '../../components/DateTimeInput.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
@@ -45,17 +46,14 @@ export function GrandPrixRuntimeEditorForm({
 			>
 				<Grid container spacing={2}>
 					<Grid size={{ xs: 12, md: 6 }}>
-						<TextField
-							select
-							fullWidth
-							size="small"
+						<AdminDropdown
 							label={messages.grandPrix.activeId}
-							value={runtime.activeGrandPrixId}
+							value={String(runtime.activeGrandPrixId)}
 							disabled={isSubmitting}
-							onChange={(event) => {
+							onValueChange={(selectedValue) => {
 								const selectedGrandPrix = grandPrixList.find(
 									(grandPrix) =>
-										grandPrix.grandPrixId === Number(event.target.value),
+										grandPrix.grandPrixId === Number(selectedValue),
 								);
 								if (selectedGrandPrix !== undefined) {
 									requestAction(() =>
@@ -65,18 +63,11 @@ export function GrandPrixRuntimeEditorForm({
 									);
 								}
 							}}
-						>
-							{grandPrixList.map((grandPrix) => (
-								<MenuItem
-									key={grandPrix.grandPrixId}
-									value={grandPrix.grandPrixId}
-								>
-									{grandPrix.grandPrixId} {messages.type}:
-									{grandPrix.grandPrixType} {grandPrix.startDate} -{' '}
-									{grandPrix.endDate}
-								</MenuItem>
-							))}
-						</TextField>
+							options={grandPrixList.map((grandPrix) => ({
+								value: String(grandPrix.grandPrixId),
+								label: `${grandPrix.grandPrixId} ${messages.type}: ${grandPrix.grandPrixType} ${grandPrix.startDate} - ${grandPrix.endDate}`,
+							}))}
+						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
 						<NumericInput
@@ -91,24 +82,22 @@ export function GrandPrixRuntimeEditorForm({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<TextField
-							select
-							fullWidth
-							size="small"
+						<AdminDropdown
 							label={messages.status}
-							value={runtime.status}
+							value={String(runtime.status)}
 							disabled={isSubmitting}
-							onChange={(event) =>
+							onValueChange={(selectedValue) =>
 								onRuntimeChange({
 									...runtime,
-									status: Number(event.target.value),
+									status: Number(selectedValue),
 								})
 							}
-						>
-							<MenuItem value={2}>{messages.grandPrix.open}</MenuItem>
-							<MenuItem value={1}>{messages.grandPrix.results}</MenuItem>
-							<MenuItem value={0}>{messages.grandPrix.closed}</MenuItem>
-						</TextField>
+							options={[
+								{ value: '2', label: messages.grandPrix.open },
+								{ value: '1', label: messages.grandPrix.results },
+								{ value: '0', label: messages.grandPrix.closed },
+							]}
+						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
 						<NumericInput

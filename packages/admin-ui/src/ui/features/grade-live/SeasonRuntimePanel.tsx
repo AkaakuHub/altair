@@ -1,4 +1,4 @@
-import { Box, Chip, Grid, MenuItem, TextField } from '@mui/material';
+import { Box, Chip, Grid } from '@mui/material';
 import { Button } from 'link-like-ui/System/Button';
 import { useCallback, useRef, useState } from 'react';
 import {
@@ -9,6 +9,7 @@ import type { AdminFormValues } from '../../../form-value.ts';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminDropdown } from '../../components/AdminDropdown.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import type { DataTableColumn } from '../../components/DataTable.tsx';
@@ -136,46 +137,39 @@ export function SeasonRuntimePanel<
 				>
 					<Grid container spacing={2}>
 						<Grid size={{ xs: 12, md: 8 }}>
-							<TextField
-								select
-								fullWidth
-								size="small"
+							<AdminDropdown
 								label={messages.gradeLive.season}
-								value={form.seasonId}
+								value={String(form.seasonId)}
 								disabled={isSubmitting}
-								onChange={(event) => {
+								onValueChange={(selectedValue) => {
 									const selected = rows.find(
-										(row) => getSeasonId(row) === Number(event.target.value),
+										(row) => getSeasonId(row) === Number(selectedValue),
 									);
 									if (selected !== undefined)
 										requestAction(() => draft.setValue(selectSeason(selected)));
 								}}
-							>
-								{rows.map((row) => (
-									<MenuItem key={getSeasonId(row)} value={getSeasonId(row)}>
-										{getSeasonLabel(row)}
-									</MenuItem>
-								))}
-							</TextField>
+								options={rows.map((row) => ({
+									value: String(getSeasonId(row)),
+									label: getSeasonLabel(row),
+								}))}
+							/>
 						</Grid>
 						<Grid size={{ xs: 12, md: 4 }}>
-							<TextField
-								select
-								fullWidth
-								size="small"
+							<AdminDropdown
 								label={messages.status}
-								value={form.status}
+								value={String(form.status)}
 								disabled={isSubmitting}
-								onChange={(event) =>
+								onValueChange={(selectedValue) =>
 									draft.setValue({
 										...form,
-										status: Number(event.target.value),
+										status: Number(selectedValue),
 									})
 								}
-							>
-								<MenuItem value={1}>{messages.gradeLive.open}</MenuItem>
-								<MenuItem value={0}>{messages.gradeLive.closed}</MenuItem>
-							</TextField>
+								options={[
+									{ value: '1', label: messages.gradeLive.open },
+									{ value: '0', label: messages.gradeLive.closed },
+								]}
+							/>
 						</Grid>
 						<Grid size={{ xs: 12, md: 6 }}>
 							<DateTimeInput

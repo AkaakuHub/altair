@@ -1,5 +1,5 @@
 import type { AdminStateResponse } from '@altair/runtime/admin/dto/admin-state-response-schema.ts';
-import { Box, Grid, MenuItem, TextField } from '@mui/material';
+import { Box, Grid } from '@mui/material';
 import { useCallback } from 'react';
 import {
 	editableLauncherInfoKeys,
@@ -8,6 +8,7 @@ import {
 import type { AdminFormValues } from '../../../form-value.ts';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminDropdown } from '../../components/AdminDropdown.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
@@ -66,32 +67,27 @@ export function LauncherInfoPanel({
 				<Grid container spacing={2}>
 					{launcherInfoKeys.map((key) => (
 						<Grid key={key} size={{ xs: 12, sm: 6, md: 4 }}>
-							<TextField
-								select
-								fullWidth
-								size="small"
+							<AdminDropdown
 								label={messages.serverSettings.launcherFields[key]}
-								value={
+								value={String(
 									key === 'circle_status'
 										? data.userStatus.fanLevel >= 13
 											? 1
 											: 0
-										: (form[key] ?? 1)
-								}
+										: (form[key] ?? 1),
+								)}
 								disabled={isSubmitting || key === 'circle_status'}
-								onChange={(event) =>
+								onValueChange={(selectedValue) =>
 									setForm({
 										...form,
-										[key]: Number(event.target.value),
+										[key]: Number(selectedValue),
 									})
 								}
-							>
-								{launcherStatusOptions.map((value) => (
-									<MenuItem key={value} value={value}>
-										{value} {messages.serverSettings.launcherStatuses[value]}
-									</MenuItem>
-								))}
-							</TextField>
+								options={launcherStatusOptions.map((value) => ({
+									value: String(value),
+									label: `${value} ${messages.serverSettings.launcherStatuses[value]}`,
+								}))}
+							/>
 						</Grid>
 					))}
 				</Grid>

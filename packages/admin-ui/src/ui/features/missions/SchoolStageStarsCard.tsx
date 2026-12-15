@@ -1,5 +1,7 @@
-import { Grid, TextField } from '@mui/material';
+import { Grid } from '@mui/material';
+import { FormInputPrimitive } from 'link-like-ui/System/Form';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminField } from '../../components/AdminField.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 
 export function SchoolStageStarsCard({
@@ -12,22 +14,17 @@ export function SchoolStageStarsCard({
 		<AdminSectionCard title={messages.missions.schoolStageStars} sx={{ mb: 0 }}>
 			<Grid container spacing={2}>
 				<Grid size={{ xs: 12, md: 6 }}>
-					<TextField
-						fullWidth
-						size="small"
-						label={messages.missions.stars}
-						value={stars}
-						slotProps={{ input: { readOnly: true } }}
-					/>
+					<AdminField label={messages.missions.stars}>
+						<FormInputPrimitive value={stars} readOnly />
+					</AdminField>
 				</Grid>
 				<Grid size={{ xs: 12, md: 6 }}>
-					<TextField
-						fullWidth
-						size="small"
-						label={messages.missions.source}
-						value={messages.missions.questProgress}
-						slotProps={{ input: { readOnly: true } }}
-					/>
+					<AdminField label={messages.missions.source}>
+						<FormInputPrimitive
+							value={messages.missions.questProgress}
+							readOnly
+						/>
+					</AdminField>
 				</Grid>
 			</Grid>
 		</AdminSectionCard>

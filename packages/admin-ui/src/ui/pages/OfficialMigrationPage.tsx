@@ -4,8 +4,9 @@ import type {
 } from '@altair/runtime/admin/dto/official-data-migration.ts';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import PlaylistAddCheckIcon from '@mui/icons-material/PlaylistAddCheck';
-import { Alert, Stack, TextField } from '@mui/material';
+import { Alert, Stack } from '@mui/material';
 import { Button } from 'link-like-ui/System/Button';
+import { FormInputPrimitive } from 'link-like-ui/System/Form';
 import { useRef, useState } from 'react';
 import {
 	applyOfficialDataMigrationDump,
@@ -13,6 +14,7 @@ import {
 } from '../../api.ts';
 import { useAdminUnsavedChanges } from '../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../i18n/AdminLanguageProvider.tsx';
+import { AdminField } from '../components/AdminField.tsx';
 import { AdminFormStatus } from '../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../components/AdminSectionCard.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
@@ -128,14 +130,14 @@ export function OfficialMigrationPage({
 							setError(null);
 						}}
 					/>
-					<TextField
-						label={copy.password}
-						type="password"
-						value={accountLinkIdToken}
-						disabled={isPending}
-						onChange={(event) => setAccountLinkIdToken(event.target.value)}
-						fullWidth
-					/>
+					<AdminField label={copy.password}>
+						<FormInputPrimitive
+							type="password"
+							value={accountLinkIdToken}
+							disabled={isPending}
+							onChange={(event) => setAccountLinkIdToken(event.target.value)}
+						/>
+					</AdminField>
 					<Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
 						<Button
 							disabled={file === null || isPending}

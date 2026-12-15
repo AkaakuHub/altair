@@ -1,5 +1,7 @@
-import { Box, Grid, TextField } from '@mui/material';
+import { Box, Grid } from '@mui/material';
+import { FormInputPrimitive } from 'link-like-ui/System/Form';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminField } from '../../components/AdminField.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
 import { UserStatusSectionHeading } from './UserStatusSectionHeading.tsx';
 import type { UserStatusForm } from './user-status-form.ts';
@@ -35,13 +37,9 @@ export function MemberFanLevelsSection({
 					>
 						<Grid container spacing={1.5}>
 							<Grid size={{ xs: 12, sm: 4 }}>
-								<TextField
-									fullWidth
-									disabled
-									size="small"
-									label={messages.character}
-									value={member.characterId}
-								/>
+								<AdminField label={messages.character}>
+									<FormInputPrimitive disabled value={member.characterId} />
+								</AdminField>
 							</Grid>
 							<Grid size={{ xs: 12, sm: 4 }}>
 								<NumericInput

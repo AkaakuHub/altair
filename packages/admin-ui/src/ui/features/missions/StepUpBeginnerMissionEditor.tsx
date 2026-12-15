@@ -1,8 +1,9 @@
 import { MAX_ADMIN_ITEM_QUANTITY } from '@altair/runtime/admin/domain/admin-limits.ts';
 import type { AdminUserStepUpBeginnerMission } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
-import { Grid, MenuItem, TextField } from '@mui/material';
+import { Grid } from '@mui/material';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminDropdown } from '../../components/AdminDropdown.tsx';
 import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
@@ -33,28 +34,23 @@ export function StepUpBeginnerMissionEditor({
 	return (
 		<MissionEditorCard onSave={onSave} title={messages.missions.stepUpBeginner}>
 			<Grid size={{ xs: 12, md: 4 }}>
-				<TextField
-					select
-					fullWidth
-					size="small"
+				<AdminDropdown
 					label={messages.missions.missionId}
-					value={form.missionId}
+					value={String(form.missionId)}
 					disabled={disabled}
-					onChange={(event) => {
-						const missionId = Number(event.target.value);
+					onValueChange={(selectedValue) => {
+						const missionId = Number(selectedValue);
 						requestAction(() =>
 							onChange(
 								createStepUpBeginnerMissionForm(activeMission, missionId),
 							),
 						);
 					}}
-				>
-					{catalog.map((mission) => (
-						<MenuItem key={mission.missionId} value={mission.missionId}>
-							{mission.missionId}
-						</MenuItem>
-					))}
-				</TextField>
+					options={catalog.map((mission) => ({
+						value: String(mission.missionId),
+						label: `${mission.missionId}`,
+					}))}
+				/>
 			</Grid>
 			<Grid size={{ xs: 12, md: 3 }}>
 				<NumericInput

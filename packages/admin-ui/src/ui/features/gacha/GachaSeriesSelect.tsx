@@ -1,7 +1,7 @@
 import type { GachaSeriesSummary } from '@altair/runtime/admin/dto/admin-seed-schema.ts';
-import { MenuItem, TextField } from '@mui/material';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminDropdown } from '../../components/AdminDropdown.tsx';
 
 type GachaSeriesSelectProps = {
 	seriesList: GachaSeriesSummary[];
@@ -19,23 +19,18 @@ export function GachaSeriesSelect({
 	const { messages } = useAdminLanguage();
 	const { requestAction } = useAdminUnsavedChangesContext();
 	return (
-		<TextField
-			select
-			fullWidth
-			size="small"
+		<AdminDropdown
 			label={messages.gacha.series}
-			value={value}
+			value={String(value)}
 			disabled={disabled}
-			onChange={(event) => {
-				const nextValue = Number(event.target.value);
+			onValueChange={(selectedValue) => {
+				const nextValue = Number(selectedValue);
 				requestAction(() => onChange(nextValue));
 			}}
-		>
-			{seriesList.map((series) => (
-				<MenuItem key={series.gachaSeriesId} value={series.gachaSeriesId}>
-					{series.gachaSeriesId} {series.title} {series.timeLimitGachaEndTime}
-				</MenuItem>
-			))}
-		</TextField>
+			options={seriesList.map((series) => ({
+				value: String(series.gachaSeriesId),
+				label: `${series.gachaSeriesId} ${series.title} ${series.timeLimitGachaEndTime}`,
+			}))}
+		/>
 	);
 }

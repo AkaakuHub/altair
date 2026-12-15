@@ -1,6 +1,7 @@
 import type { AdminRegisteredUser } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
-import { MenuItem, TextField } from '@mui/material';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminDropdown } from '../../components/AdminDropdown.tsx';
+import { PlayerDropdown } from '../../components/PlayerDropdown.tsx';
 
 export function UserSelect({
 	label,
@@ -16,21 +17,13 @@ export function UserSelect({
 	onChange: (value: string) => void;
 }): React.ReactElement {
 	return (
-		<TextField
-			select
-			fullWidth
-			size="small"
+		<PlayerDropdown
 			label={label}
+			users={users}
 			value={value}
 			disabled={disabled}
-			onChange={(event) => onChange(event.target.value)}
-		>
-			{users.map((user) => (
-				<MenuItem key={user.playerId} value={user.playerId}>
-					{user.playerName} {user.playerId}
-				</MenuItem>
-			))}
-		</TextField>
+			onValueChange={onChange}
+		/>
 	);
 }
 
@@ -45,18 +38,16 @@ export function PositionSelect({
 }): React.ReactElement {
 	const { messages } = useAdminLanguage();
 	return (
-		<TextField
-			select
-			fullWidth
-			size="small"
+		<AdminDropdown
 			label={messages.circle.position}
+			value={String(value)}
 			disabled={disabled}
-			value={value}
-			onChange={(event) => onChange(Number(event.target.value))}
-		>
-			<MenuItem value={0}>{messages.circle.member}</MenuItem>
-			<MenuItem value={1}>{messages.circle.leader}</MenuItem>
-			<MenuItem value={2}>{messages.circle.subleader}</MenuItem>
-		</TextField>
+			onValueChange={(selectedValue) => onChange(Number(selectedValue))}
+			options={[
+				{ value: '0', label: messages.circle.member },
+				{ value: '1', label: messages.circle.leader },
+				{ value: '2', label: messages.circle.subleader },
+			]}
+		/>
 	);
 }

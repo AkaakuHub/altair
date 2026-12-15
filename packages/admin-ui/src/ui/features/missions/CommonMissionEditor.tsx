@@ -1,9 +1,10 @@
 import { MAX_ADMIN_ITEM_QUANTITY } from '@altair/runtime/admin/domain/admin-limits.ts';
 import type { MissionCatalogEntry } from '@altair/runtime/admin/dto/admin-seed-schema.ts';
 import type { AdminUserMission } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
-import { Grid, MenuItem, TextField } from '@mui/material';
+import { Grid } from '@mui/material';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminDropdown } from '../../components/AdminDropdown.tsx';
 import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
@@ -33,26 +34,21 @@ export function CommonMissionEditor({
 	return (
 		<MissionEditorCard onSave={onSave} title={messages.missions.common}>
 			<Grid size={{ xs: 12 }}>
-				<TextField
-					select
-					fullWidth
-					size="small"
+				<AdminDropdown
 					label={messages.missions.mission}
-					value={form.missionId}
+					value={String(form.missionId)}
 					disabled={disabled}
-					onChange={(event) => {
-						const missionId = Number(event.target.value);
+					onValueChange={(selectedValue) => {
+						const missionId = Number(selectedValue);
 						requestAction(() =>
 							onChange(createMissionForm(activeMission, missionId)),
 						);
 					}}
-				>
-					{catalog.map((mission) => (
-						<MenuItem key={mission.missionId} value={mission.missionId}>
-							{mission.missionId} {mission.name}
-						</MenuItem>
-					))}
-				</TextField>
+					options={catalog.map((mission) => ({
+						value: String(mission.missionId),
+						label: `${mission.missionId} ${mission.name}`,
+					}))}
+				/>
 			</Grid>
 			<Grid size={{ xs: 12, md: 6 }}>
 				<NumericInput

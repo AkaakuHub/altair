@@ -2,13 +2,14 @@ import type { ChapterSummary } from '@altair/runtime/admin/dto/admin-chapter-sch
 import type { AdminStateResponse } from '@altair/runtime/admin/dto/admin-state-response-schema.ts';
 import type { AdminChapterRuntime } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
 import { Box, Grid } from '@mui/material';
-import { Dropdown } from 'link-like-ui/System/Dropdown';
-import { FormInputField } from 'link-like-ui/System/Form';
+import { FormInputPrimitive } from 'link-like-ui/System/Form';
 import { useCallback } from 'react';
 import type { AdminFormValues } from '../../../form-value.ts';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminDropdown } from '../../components/AdminDropdown.tsx';
+import { AdminField } from '../../components/AdminField.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
@@ -80,46 +81,43 @@ export function ChapterRuntimePanel({
 			>
 				<Grid container spacing={2}>
 					<Grid size={{ xs: 12, md: 6 }}>
-						<div inert={isSubmitting}>
-							<Dropdown
-								label={messages.serverSettings.activeChapterId}
-								value={String(form.activeChapterId)}
-								onValueChange={(value) => {
-									const chapter = data.chapterList.find(
-										(item) => item.chapterId === Number(value),
-									);
-									if (chapter) selectChapter(chapter);
-								}}
-								options={data.chapterList.map((chapter) => ({
-									value: String(chapter.chapterId),
-									label: `${chapter.chapterId} ${chapter.chapterName} ${chapter.startDate} - ${chapter.endDate}`,
-								}))}
+						<AdminDropdown
+							disabled={isSubmitting}
+							label={messages.serverSettings.activeChapterId}
+							value={String(form.activeChapterId)}
+							onValueChange={(value) => {
+								const chapter = data.chapterList.find(
+									(item) => item.chapterId === Number(value),
+								);
+								if (chapter) selectChapter(chapter);
+							}}
+							options={data.chapterList.map((chapter) => ({
+								value: String(chapter.chapterId),
+								label: `${chapter.chapterId} ${chapter.chapterName} ${chapter.startDate} - ${chapter.endDate}`,
+							}))}
+						/>
+					</Grid>
+					<Grid size={{ xs: 12, md: 3 }}>
+						<AdminField label={messages.serverSettings.startDate}>
+							<FormInputPrimitive
+								disabled={isSubmitting}
+								value={form.startDate}
+								onChange={(event) =>
+									setForm({ ...form, startDate: event.target.value })
+								}
 							/>
-						</div>
+						</AdminField>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<FormInputField
-							disabled={isSubmitting}
-							label={messages.serverSettings.startDate}
-							aria-label={messages.serverSettings.startDate}
-							requiredText="*"
-							value={form.startDate}
-							onChange={(event) =>
-								setForm({ ...form, startDate: event.target.value })
-							}
-						/>
-					</Grid>
-					<Grid size={{ xs: 12, md: 3 }}>
-						<FormInputField
-							disabled={isSubmitting}
-							label={messages.serverSettings.endDate}
-							aria-label={messages.serverSettings.endDate}
-							requiredText="*"
-							value={form.endDate}
-							onChange={(event) =>
-								setForm({ ...form, endDate: event.target.value })
-							}
-						/>
+						<AdminField label={messages.serverSettings.endDate}>
+							<FormInputPrimitive
+								disabled={isSubmitting}
+								value={form.endDate}
+								onChange={(event) =>
+									setForm({ ...form, endDate: event.target.value })
+								}
+							/>
+						</AdminField>
 					</Grid>
 				</Grid>
 				<Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>

@@ -1,9 +1,10 @@
 import { Box, Grid, Stack } from '@mui/material';
-import { FormInputField } from 'link-like-ui/System/Form';
+import { FormInputPrimitive } from 'link-like-ui/System/Form';
 import { useCallback } from 'react';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminField } from '../../components/AdminField.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
@@ -109,32 +110,32 @@ export function EditUserFormCard({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<FormInputField
-							required
-							label={messages.users.playerId}
-							aria-label={messages.users.playerId}
-							requiredText="*"
-							value={user?.playerId ?? ''}
-							disabled={user === null || isSubmitting}
-							onChange={(event) =>
-								setUser(user ? { ...user, playerId: event.target.value } : null)
-							}
-						/>
+						<AdminField label={messages.users.playerId}>
+							<FormInputPrimitive
+								required
+								value={user?.playerId ?? ''}
+								disabled={user === null || isSubmitting}
+								onChange={(event) =>
+									setUser(
+										user ? { ...user, playerId: event.target.value } : null,
+									)
+								}
+							/>
+						</AdminField>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<FormInputField
-							required
-							label={messages.name}
-							aria-label={messages.name}
-							requiredText="*"
-							value={user?.playerName ?? ''}
-							disabled={user === null || isSubmitting}
-							onChange={(event) =>
-								setUser(
-									user ? { ...user, playerName: event.target.value } : null,
-								)
-							}
-						/>
+						<AdminField label={messages.name}>
+							<FormInputPrimitive
+								required
+								value={user?.playerName ?? ''}
+								disabled={user === null || isSubmitting}
+								onChange={(event) =>
+									setUser(
+										user ? { ...user, playerName: event.target.value } : null,
+									)
+								}
+							/>
+						</AdminField>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
 						<NumericInput
@@ -150,49 +151,48 @@ export function EditUserFormCard({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 6 }}>
-						<FormInputField
-							required
-							label={messages.users.birthday}
-							aria-label={messages.users.birthday}
-							requiredText="*"
-							value={user?.birthday ?? unsetBirthday}
-							disabled={user === null || isSubmitting}
-							onChange={(event) =>
-								setUser(user ? { ...user, birthday: event.target.value } : null)
-							}
-						/>
+						<AdminField label={messages.users.birthday}>
+							<FormInputPrimitive
+								required
+								value={user?.birthday ?? unsetBirthday}
+								disabled={user === null || isSubmitting}
+								onChange={(event) =>
+									setUser(
+										user ? { ...user, birthday: event.target.value } : null,
+									)
+								}
+							/>
+						</AdminField>
 					</Grid>
 					<Grid size={{ xs: 12, md: 6 }}>
-						<FormInputField
-							required
-							label={messages.users.deviceId}
-							aria-label={messages.users.deviceId}
-							requiredText="*"
-							value={user?.deviceSpecificId ?? ''}
-							disabled={user === null || isSubmitting}
-							onChange={(event) =>
-								setUser(
-									user
-										? { ...user, deviceSpecificId: event.target.value }
-										: null,
-								)
-							}
-						/>
+						<AdminField label={messages.users.deviceId}>
+							<FormInputPrimitive
+								required
+								value={user?.deviceSpecificId ?? ''}
+								disabled={user === null || isSubmitting}
+								onChange={(event) =>
+									setUser(
+										user
+											? { ...user, deviceSpecificId: event.target.value }
+											: null,
+									)
+								}
+							/>
+						</AdminField>
 					</Grid>
 					<Grid size={{ xs: 12, md: 6 }}>
-						<FormInputField
-							required
-							label={messages.users.sessionToken}
-							aria-label={messages.users.sessionToken}
-							requiredText="*"
-							value={user?.sessionToken ?? ''}
-							disabled={user === null || isSubmitting}
-							onChange={(event) =>
-								setUser(
-									user ? { ...user, sessionToken: event.target.value } : null,
-								)
-							}
-						/>
+						<AdminField label={messages.users.sessionToken}>
+							<FormInputPrimitive
+								required
+								value={user?.sessionToken ?? ''}
+								disabled={user === null || isSubmitting}
+								onChange={(event) =>
+									setUser(
+										user ? { ...user, sessionToken: event.target.value } : null,
+									)
+								}
+							/>
+						</AdminField>
 					</Grid>
 				</Grid>
 				<Stack direction="row" sx={{ justifyContent: 'flex-end', mt: 2 }}>

@@ -1,11 +1,13 @@
 import type { AdminStateResponse } from '@altair/runtime/admin/dto/admin-state-response-schema.ts';
 import AddIcon from '@mui/icons-material/Add';
-import { Box, Grid, TextField } from '@mui/material';
+import { Box, Grid } from '@mui/material';
 import { Button } from 'link-like-ui/System/Button';
+import { FormInputPrimitive } from 'link-like-ui/System/Form';
 import { useMemo, useState } from 'react';
 import { useAdminFormMutation } from '../../hooks/useAdminFormMutation.ts';
 import { useAdminUnsavedChanges } from '../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../i18n/AdminLanguageProvider.tsx';
+import { AdminField } from '../components/AdminField.tsx';
 import { AdminFormStatus } from '../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../components/AdminSectionCard.tsx';
 import { DeleteActionButton } from '../components/DeleteActionButton.tsx';
@@ -58,15 +60,14 @@ export function StickersPage({
 				>
 					<Grid container spacing={2}>
 						<Grid size={{ xs: 12, md: 3 }}>
-							<TextField
-								fullWidth
-								size="small"
-								label={messages.inventory.stickerId}
-								required
-								disabled={isSubmitting}
-								value={stickerId}
-								onChange={(event) => setStickerId(event.target.value)}
-							/>
+							<AdminField label={messages.inventory.stickerId}>
+								<FormInputPrimitive
+									required
+									disabled={isSubmitting}
+									value={stickerId}
+									onChange={(event) => setStickerId(event.target.value)}
+								/>
+							</AdminField>
 						</Grid>
 						<Grid size={{ xs: 12, md: 2 }}>
 							<Button

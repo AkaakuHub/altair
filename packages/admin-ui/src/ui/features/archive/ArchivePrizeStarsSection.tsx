@@ -1,7 +1,9 @@
-import { Box, Grid, TextField } from '@mui/material';
+import { Box, Grid } from '@mui/material';
 import { Button } from 'link-like-ui/System/Button';
+import { FormInputPrimitive } from 'link-like-ui/System/Form';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminField } from '../../components/AdminField.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { DataTable } from '../../components/DataTable.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
@@ -109,22 +111,17 @@ export function ArchivePrizeStarsSection({
 					{selectedPresent ? (
 						<>
 							<Grid size={{ xs: 12, md: 8 }}>
-								<TextField
-									fullWidth
-									size="small"
-									label={messages.archive.selectedPresentBoxId}
-									value={form.presentBoxId}
-									slotProps={{ input: { readOnly: true } }}
-								/>
+								<AdminField label={messages.archive.selectedPresentBoxId}>
+									<FormInputPrimitive value={form.presentBoxId} readOnly />
+								</AdminField>
 							</Grid>
 							<Grid size={{ xs: 12, md: 2 }}>
-								<TextField
-									fullWidth
-									size="small"
-									label={messages.archive.selectedStars}
-									value={`${selectedStarSum}/${selectedPresent.num}`}
-									slotProps={{ input: { readOnly: true } }}
-								/>
+								<AdminField label={messages.archive.selectedStars}>
+									<FormInputPrimitive
+										value={`${selectedStarSum}/${selectedPresent.num}`}
+										readOnly
+									/>
+								</AdminField>
 							</Grid>
 							<Grid size={{ xs: 12, md: 2 }}>
 								<SaveButton

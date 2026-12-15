@@ -1,9 +1,10 @@
 import { MAX_ADMIN_ITEM_QUANTITY } from '@altair/runtime/admin/domain/admin-limits.ts';
 import type { BeginnerMissionEntry } from '@altair/runtime/admin/dto/admin-seed-schema.ts';
 import type { AdminUserBeginnerMission } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
-import { Grid, MenuItem, TextField } from '@mui/material';
+import { Grid } from '@mui/material';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminDropdown } from '../../components/AdminDropdown.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
 import {
@@ -34,26 +35,21 @@ export function BeginnerMissionEditor({
 	return (
 		<MissionEditorCard onSave={onSave} title={messages.missions.beginner}>
 			<Grid size={{ xs: 12, md: 4 }}>
-				<TextField
-					select
-					fullWidth
-					size="small"
+				<AdminDropdown
 					label={messages.missions.missionId}
-					value={form.missionId}
+					value={String(form.missionId)}
 					disabled={disabled}
-					onChange={(event) => {
-						const missionId = Number(event.target.value);
+					onValueChange={(selectedValue) => {
+						const missionId = Number(selectedValue);
 						requestAction(() =>
 							onChange(createBeginnerMissionForm(activeMission, missionId)),
 						);
 					}}
-				>
-					{catalog.map((mission) => (
-						<MenuItem key={mission.missionId} value={mission.missionId}>
-							{mission.missionId} {mission.name}
-						</MenuItem>
-					))}
-				</TextField>
+					options={catalog.map((mission) => ({
+						value: String(mission.missionId),
+						label: `${mission.missionId} ${mission.name}`,
+					}))}
+				/>
 			</Grid>
 			<Grid size={{ xs: 12, md: 3 }}>
 				<NumericInput
@@ -67,24 +63,22 @@ export function BeginnerMissionEditor({
 				/>
 			</Grid>
 			<Grid size={{ xs: 12, md: 2 }}>
-				<TextField
-					select
-					fullWidth
-					size="small"
+				<AdminDropdown
 					label={messages.status}
-					value={form.status}
+					value={String(form.status)}
 					disabled={disabled}
-					onChange={(event) =>
+					onValueChange={(selectedValue) =>
 						onChange({
 							...form,
-							status: readBeginnerMissionStatus(Number(event.target.value)),
+							status: readBeginnerMissionStatus(Number(selectedValue)),
 						})
 					}
-				>
-					<MenuItem value={0}>0</MenuItem>
-					<MenuItem value={1}>1</MenuItem>
-					<MenuItem value={2}>2</MenuItem>
-				</TextField>
+					options={[
+						{ value: '0', label: '0' },
+						{ value: '1', label: '1' },
+						{ value: '2', label: '2' },
+					]}
+				/>
 			</Grid>
 			<Grid size={{ xs: 12, md: 3 }}>
 				<SaveButton

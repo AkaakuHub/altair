@@ -1,5 +1,6 @@
-import { TextField } from '@mui/material';
+import { FormInputPrimitive } from 'link-like-ui/System/Form';
 import type { DateTimeDraft } from '../../domain/forms/dateTimeDraft.ts';
+import { AdminField } from './AdminField.tsx';
 
 export function DateTimeInput({
 	label,
@@ -15,15 +16,15 @@ export function DateTimeInput({
 	onChange(value: DateTimeDraft): void;
 }>): React.ReactElement {
 	return (
-		<TextField
-			required={required}
-			fullWidth
-			type="datetime-local"
-			label={label}
-			value={value.value}
-			disabled={disabled}
-			slotProps={{ inputLabel: { shrink: true }, htmlInput: { step: 0.001 } }}
-			onChange={(event) => onChange({ ...value, value: event.target.value })}
-		/>
+		<AdminField label={label}>
+			<FormInputPrimitive
+				required={required}
+				type="datetime-local"
+				value={value.value}
+				disabled={disabled}
+				onChange={(event) => onChange({ ...value, value: event.target.value })}
+				step={0.001}
+			/>
+		</AdminField>
 	);
 }

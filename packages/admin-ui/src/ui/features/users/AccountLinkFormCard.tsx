@@ -1,9 +1,10 @@
 import { Box, Grid, Stack } from '@mui/material';
-import { FormInputField } from 'link-like-ui/System/Form';
+import { FormInputPrimitive } from 'link-like-ui/System/Form';
 import { useCallback } from 'react';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminField } from '../../components/AdminField.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
@@ -115,17 +116,16 @@ export function AccountLinkFormCard({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 5 }}>
-						<FormInputField
-							required
-							label={messages.users.accountToken}
-							aria-label={messages.users.accountToken}
-							requiredText="*"
-							disabled={isSubmitting}
-							value={form.idToken}
-							onChange={(event) =>
-								setForm({ ...form, idToken: event.target.value })
-							}
-						/>
+						<AdminField label={messages.users.accountToken}>
+							<FormInputPrimitive
+								required
+								disabled={isSubmitting}
+								value={form.idToken}
+								onChange={(event) =>
+									setForm({ ...form, idToken: event.target.value })
+								}
+							/>
+						</AdminField>
 					</Grid>
 				</Grid>
 				<Stack direction="row" sx={{ justifyContent: 'flex-end', mt: 2 }}>

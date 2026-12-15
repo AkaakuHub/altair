@@ -1,10 +1,12 @@
 import { MAX_ADMIN_ITEM_QUANTITY } from '@altair/runtime/admin/domain/admin-limits.ts';
 import type { GachaSeriesSummary } from '@altair/runtime/admin/dto/admin-seed-schema.ts';
-import { Box, Grid, TextField } from '@mui/material';
+import { Box, Grid } from '@mui/material';
 import { Button } from 'link-like-ui/System/Button';
+import { FormInputPrimitive } from 'link-like-ui/System/Form';
 import type { AdminFormValues } from '../../../form-value.ts';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminField } from '../../components/AdminField.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { AdminToggle } from '../../components/AdminToggle.tsx';
 import { DataTable } from '../../components/DataTable.tsx';
@@ -76,13 +78,12 @@ export function GachaGuaranteeEditor({
 							/>
 						</Grid>
 						<Grid size={{ xs: 12, md: 6 }}>
-							<TextField
-								fullWidth
-								disabled
-								size="small"
-								label={messages.gacha.exchangePointRateId}
-								value={String(guaranteeForm.exchangePointRateId)}
-							/>
+							<AdminField label={messages.gacha.exchangePointRateId}>
+								<FormInputPrimitive
+									disabled
+									value={String(guaranteeForm.exchangePointRateId)}
+								/>
+							</AdminField>
 						</Grid>
 						<Grid size={{ xs: 12, md: 6 }}>
 							<NumericInput

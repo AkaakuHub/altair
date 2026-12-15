@@ -1,10 +1,11 @@
 import type { ActivityRecordSeriesSummary } from '@altair/runtime/admin/dto/admin-seed-schema.ts';
 import type { AdminUserActivityRecord } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
-import { Box, Grid, MenuItem, Stack, TextField } from '@mui/material';
+import { Box, Grid, Stack } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminUnsavedChangesContext } from '../../../hooks/useAdminUnsavedChanges.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminDropdown } from '../../components/AdminDropdown.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { AdminToggle } from '../../components/AdminToggle.tsx';
@@ -84,15 +85,12 @@ export function AdvWatchForm({
 			>
 				<Grid container spacing={2}>
 					<Grid size={{ xs: 12, md: 5 }}>
-						<TextField
-							select
-							fullWidth
-							size="small"
+						<AdminDropdown
 							label={messages.activityRecord.series}
+							value={String(form.advSeriesId)}
 							disabled={disabled}
-							value={form.advSeriesId}
-							onChange={(event) => {
-								const id = Number(event.target.value);
+							onValueChange={(selectedValue) => {
+								const id = Number(selectedValue);
 								requestAction(() =>
 									setForm(
 										createAdvForm(
@@ -104,24 +102,19 @@ export function AdvWatchForm({
 									),
 								);
 							}}
-						>
-							{seriesList.map((series) => (
-								<MenuItem key={series.advSeriesId} value={series.advSeriesId}>
-									{series.advSeriesId} {series.name}
-								</MenuItem>
-							))}
-						</TextField>
+							options={seriesList.map((series) => ({
+								value: String(series.advSeriesId),
+								label: `${series.advSeriesId} ${series.name}`,
+							}))}
+						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 4 }}>
-						<TextField
-							select
-							fullWidth
-							size="small"
+						<AdminDropdown
 							label={messages.activityRecord.adv}
+							value={String(form.advDataId)}
 							disabled={disabled}
-							value={form.advDataId}
-							onChange={(event) => {
-								const advDataId = Number(event.target.value);
+							onValueChange={(selectedValue) => {
+								const advDataId = Number(selectedValue);
 								requestAction(() =>
 									setForm(
 										createAdvForm(
@@ -133,13 +126,11 @@ export function AdvWatchForm({
 									),
 								);
 							}}
-						>
-							{(selectedSeries?.advList ?? []).map((adv) => (
-								<MenuItem key={adv.advDataId} value={adv.advDataId}>
-									{adv.advDataId} {adv.title}
-								</MenuItem>
-							))}
-						</TextField>
+							options={(selectedSeries?.advList ?? []).map((adv) => ({
+								value: String(adv.advDataId),
+								label: `${adv.advDataId} ${adv.title}`,
+							}))}
+						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
 						<AdminToggle

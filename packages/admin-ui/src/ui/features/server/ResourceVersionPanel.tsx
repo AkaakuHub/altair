@@ -1,10 +1,10 @@
 import type { AdminStateResponse } from '@altair/runtime/admin/dto/admin-state-response-schema.ts';
 import type { RuntimeResourceOptionIds } from '@altair/runtime/admin/dto/runtime-resource-version-schema.ts';
 import { Box, Grid } from '@mui/material';
-import { Dropdown } from 'link-like-ui/System/Dropdown';
 import { useCallback } from 'react';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminDropdown } from '../../components/AdminDropdown.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { SaveButton } from '../../components/SaveButton.tsx';
@@ -69,25 +69,24 @@ export function ResourceVersionPanel({
 				<Grid container spacing={2}>
 					{(['android', 'ios'] as const).map((platform) => (
 						<Grid key={platform} size={{ xs: 12, md: 6 }}>
-							<div inert={isSubmitting}>
-								<Dropdown
-									label={
-										platform === 'android'
-											? messages.serverSettings.androidResourceVersion
-											: messages.serverSettings.iosResourceVersion
-									}
-									value={draft.value[platform]}
-									onValueChange={(value) =>
-										draft.setValue({ ...draft.value, [platform]: value })
-									}
-									options={data.runtimeReleaseOptions
-										.filter((entry) => entry.platform === platform)
-										.map((entry) => ({
-											value: entry.id,
-											label: `${platform === 'ios' ? 'iOS' : 'Android'} · ${entry.clientVersion} ${entry.resourceVersion}`,
-										}))}
-								/>
-							</div>
+							<AdminDropdown
+								disabled={isSubmitting}
+								label={
+									platform === 'android'
+										? messages.serverSettings.androidResourceVersion
+										: messages.serverSettings.iosResourceVersion
+								}
+								value={draft.value[platform]}
+								onValueChange={(value) =>
+									draft.setValue({ ...draft.value, [platform]: value })
+								}
+								options={data.runtimeReleaseOptions
+									.filter((entry) => entry.platform === platform)
+									.map((entry) => ({
+										value: entry.id,
+										label: `${platform === 'ios' ? 'iOS' : 'Android'} · ${entry.clientVersion} ${entry.resourceVersion}`,
+									}))}
+							/>
 						</Grid>
 					))}
 				</Grid>

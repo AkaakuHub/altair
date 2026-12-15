@@ -3,11 +3,16 @@ import type {
 	AdminRegisteredUser,
 } from '@altair/runtime/admin/dto/admin-visible-state-schema.ts';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { Box, Grid, Stack, TextField } from '@mui/material';
+import { Box, Grid, Stack } from '@mui/material';
 import { Button } from 'link-like-ui/System/Button';
+import {
+	FormInputPrimitive,
+	FormTextareaPrimitive,
+} from 'link-like-ui/System/Form';
 import { useCallback } from 'react';
 import { useAdminFormDraft } from '../../../hooks/useAdminFormDraft.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminField } from '../../components/AdminField.tsx';
 import { AdminFormStatus } from '../../components/AdminFormStatus.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { NumericInput } from '../../components/NumericInput.tsx';
@@ -80,29 +85,27 @@ export function CircleSettingsCard({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<TextField
-							fullWidth
-							size="small"
-							disabled={isSubmitting}
-							label={messages.circle.searchGuildKey}
-							value={form.searchGuildKey}
-							onChange={(event) =>
-								setForm({ ...form, searchGuildKey: event.target.value })
-							}
-						/>
+						<AdminField label={messages.circle.searchGuildKey}>
+							<FormInputPrimitive
+								disabled={isSubmitting}
+								value={form.searchGuildKey}
+								onChange={(event) =>
+									setForm({ ...form, searchGuildKey: event.target.value })
+								}
+							/>
+						</AdminField>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<TextField
-							required
-							fullWidth
-							size="small"
-							disabled={isSubmitting}
-							label={messages.circle.circleName}
-							value={form.guildName}
-							onChange={(event) =>
-								setForm({ ...form, guildName: event.target.value })
-							}
-						/>
+						<AdminField label={messages.circle.circleName}>
+							<FormInputPrimitive
+								required
+								disabled={isSubmitting}
+								value={form.guildName}
+								onChange={(event) =>
+									setForm({ ...form, guildName: event.target.value })
+								}
+							/>
+						</AdminField>
 					</Grid>
 					<Grid size={{ xs: 12, md: 3 }}>
 						<NumericInput
@@ -131,33 +134,29 @@ export function CircleSettingsCard({
 						/>
 					</Grid>
 					<Grid size={{ xs: 12 }}>
-						<TextField
-							required
-							fullWidth
-							multiline
-							minRows={2}
-							size="small"
-							disabled={isSubmitting}
-							label={messages.circle.description}
-							value={form.guildComment}
-							onChange={(event) =>
-								setForm({ ...form, guildComment: event.target.value })
-							}
-						/>
+						<AdminField label={messages.circle.description}>
+							<FormTextareaPrimitive
+								required
+								disabled={isSubmitting}
+								value={form.guildComment}
+								onChange={(event) =>
+									setForm({ ...form, guildComment: event.target.value })
+								}
+								rows={2}
+							/>
+						</AdminField>
 					</Grid>
 					<Grid size={{ xs: 12 }}>
-						<TextField
-							fullWidth
-							multiline
-							minRows={2}
-							size="small"
-							disabled={isSubmitting}
-							label={messages.circle.iconPartsInfo}
-							value={form.guildIconPartsInfo}
-							onChange={(event) =>
-								setForm({ ...form, guildIconPartsInfo: event.target.value })
-							}
-						/>
+						<AdminField label={messages.circle.iconPartsInfo}>
+							<FormTextareaPrimitive
+								disabled={isSubmitting}
+								value={form.guildIconPartsInfo}
+								onChange={(event) =>
+									setForm({ ...form, guildIconPartsInfo: event.target.value })
+								}
+								rows={2}
+							/>
+						</AdminField>
 					</Grid>
 				</Grid>
 				<Stack

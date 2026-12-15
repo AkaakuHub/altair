@@ -1,10 +1,12 @@
 import type { UserCard } from '@altair/runtime/admin/dto/admin-catalog-schema.ts';
 import AddIcon from '@mui/icons-material/Add';
-import { Box, Grid, TextField } from '@mui/material';
+import { Box, Grid } from '@mui/material';
 import { Button } from 'link-like-ui/System/Button';
+import { FormInputPrimitive } from 'link-like-ui/System/Form';
 import type { AdminFormValues } from '../../../form-value.ts';
 import type { AdminTargetSelectionControl } from '../../../hooks/useAdminTargetSelection.ts';
 import { useAdminLanguage } from '../../../i18n/AdminLanguageProvider.tsx';
+import { AdminField } from '../../components/AdminField.tsx';
 import { AdminSectionCard } from '../../components/AdminSectionCard.tsx';
 import { AdminTargetSelect } from '../../components/AdminTargetSelect.tsx';
 import { DeleteActionButton } from '../../components/DeleteActionButton.tsx';
@@ -58,15 +60,14 @@ export function CardAddForm({
 			>
 				<Grid container spacing={2}>
 					<Grid size={{ xs: 12, md: 3 }}>
-						<TextField
-							fullWidth
-							size="small"
-							label={messages.inventory.cardId}
-							required
-							disabled={isSubmitting}
-							value={cardDatasId}
-							onChange={(event) => onCardDatasIdChange(event.target.value)}
-						/>
+						<AdminField label={messages.inventory.cardId}>
+							<FormInputPrimitive
+								required
+								disabled={isSubmitting}
+								value={cardDatasId}
+								onChange={(event) => onCardDatasIdChange(event.target.value)}
+							/>
+						</AdminField>
 					</Grid>
 					<Grid size={{ xs: 12, md: 2 }}>
 						<Button
