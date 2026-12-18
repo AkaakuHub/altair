@@ -26,6 +26,7 @@ export type FollowMutationSource = Pick<
 
 const FOLLOW_TYPE_FOLLOW = 1;
 const FOLLOW_TYPE_UNFOLLOW = 2;
+const FOLLOW_TYPE_UNFOLLOW_FOLLOWER = 3;
 
 export function addFollowRelation(
 	state: FollowMutationSource,
@@ -51,6 +52,10 @@ export function setFollowRelation(
 	}
 	if (followType === FOLLOW_TYPE_FOLLOW) {
 		addFollowRelationState(state, player.playerId, target.playerId);
+		return true;
+	}
+	if (followType === FOLLOW_TYPE_UNFOLLOW_FOLLOWER) {
+		removeFollowRelationState(state, target.playerId, player.playerId);
 		return true;
 	}
 	if (followType === FOLLOW_TYPE_UNFOLLOW) {

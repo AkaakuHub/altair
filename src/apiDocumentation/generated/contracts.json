@@ -6144,7 +6144,7 @@
     "FollowMutationRequest.6498ab1f": {
       "$ref": "#/components/schemas/FollowMutationRequest"
     },
-    "FriendCardRequest.eff0c8a0": {
+    "FriendCardRequest.ad1e155f": {
       "type": "object",
       "properties": {
         "school_idol_stage_card_id": {
@@ -14860,7 +14860,8 @@
             "follow_type": {
               "enum": [
                 1,
-                2
+                2,
+                3
               ],
               "type": "number"
             }
@@ -17546,7 +17547,7 @@
     {
       "method": "post",
       "path": "/v1/follow/set_friend_card",
-      "requestSchema": "FriendCardRequest.eff0c8a0",
+      "requestSchema": "FriendCardRequest.ad1e155f",
       "responseSchema": "ResultResponse.efbf7ec4",
       "requiresSession": true
     },
