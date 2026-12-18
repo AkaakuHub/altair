@@ -1,6 +1,6 @@
 import type { PetalExchangeCardMaster } from '../../master-data/petal-exchange-master.ts';
 import { getPetalExchangeIdentityFingerprint } from '../../master-data/petal-exchange-master.ts';
-import type { LimitBreakMaterialConvertMaster } from '../../master-data/shop-exchange-purchase-master.ts';
+
 import { readNumber } from '../../state/json-state-utils.ts';
 import type { GpPrizeExchangeMaster } from '../../state/shop-exchange-definition.ts';
 import type { UserShopExchangeState } from '../../state/shop-exchange-types.ts';
@@ -92,21 +92,4 @@ export function isHavingGpPrizeExchange(
 	return userCards !== undefined && productCardTemplate !== undefined
 		? hasUserCardTemplateSeries(userCards, productCardTemplate)
 		: false;
-}
-
-export function aggregateLimitBreakMaterialNumByRarity(
-	masters: readonly LimitBreakMaterialConvertMaster[],
-	inventory: UserInventoryState | undefined,
-): ReadonlyMap<number, number> {
-	const materialNumByRarity = new Map<number, number>();
-	for (const master of masters) {
-		const itemNum = getInventoryItemNum(inventory, master.itemId);
-		if (itemNum > 0) {
-			materialNumByRarity.set(
-				master.rarity,
-				(materialNumByRarity.get(master.rarity) ?? 0) + itemNum,
-			);
-		}
-	}
-	return materialNumByRarity;
 }

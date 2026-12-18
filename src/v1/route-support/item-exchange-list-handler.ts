@@ -5,6 +5,7 @@ import { readJson } from '../http/read-json.ts';
 import { createItemExchangeListResponse } from '../responses/shop-exchange-response.ts';
 import { readItemExchangeCategoryListId } from './item-exchange-request.ts';
 import { ensureProjectedItemExchangeInventory } from './item-exchange-session.ts';
+import { hasAvailableLimitBreakMaterialConvertFromDatabase } from './limit-break-convert-notification-availability.ts';
 import { getRequestUser, persistRouteStateIfChanged } from './route-state.ts';
 import { ensureActiveShopExchangeState } from './shop-exchange-route-state.ts';
 import type { StateRouteContext } from './state-route-context.ts';
@@ -39,7 +40,11 @@ export async function getItemExchangeList(
 			exchangeResult.value,
 			inventory.projected,
 			shopMaster.itemExchangeList,
-			shopMaster.isConvertibleLimitBreakMaterial,
+			hasAvailableLimitBreakMaterialConvertFromDatabase(
+				masterRelease.database,
+				routeContext.state,
+				user,
+			),
 			categoryListId,
 			(itemExchangesId) =>
 				getItemExchangeProvenance(

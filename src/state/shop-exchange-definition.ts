@@ -1,5 +1,4 @@
 export type ShopExchangeMaster = {
-	isConvertibleLimitBreakMaterial: boolean;
 	shopList: ShopMaster[];
 	gpPrizeExchangeList: GpPrizeExchangeMaster[];
 	gpPrizeUserTicketList: GpPrizeUserTicketMaster[];

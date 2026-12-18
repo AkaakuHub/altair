@@ -4,7 +4,6 @@ import type { ShopExchangeMaster } from '../src/state/shop-exchange-definition.t
 import { applyRawServerStateMigrations } from '../src/state-migrations/raw-server-state-migrations.ts';
 
 const master: ShopExchangeMaster = {
-	isConvertibleLimitBreakMaterial: true,
 	shopList: [],
 	gpPrizeExchangeList: [],
 	gpPrizeUserTicketList: [],

@@ -15,6 +15,7 @@ import {
 	apkDumpTypedEndpoint,
 	typedEndpoint,
 } from '../route-support/endpoint-source.ts';
+import { hasAvailableLimitBreakMaterialConvertFromDatabase } from '../route-support/limit-break-convert-notification-availability.ts';
 import {
 	getRequestUser,
 	persistRouteStateIfChanged,
@@ -50,7 +51,17 @@ export function createShopRoutes(routeContext: StateRouteContext): Hono {
 			exchangeResult.created || isShopNewArrivalRead,
 		);
 		routeContext.applyResponseHeaders(c, defaultHeaders, { user });
-		return c.json(createShopListResponse(exchange, exchangeResult.master));
+		return c.json(
+			createShopListResponse(
+				exchange,
+				exchangeResult.master,
+				hasAvailableLimitBreakMaterialConvertFromDatabase(
+					database,
+					state,
+					user,
+				),
+			),
+		);
 	});
 
 	apkDumpTypedEndpoint<EmptyRequest, ItemStoreGetListResponse>({

@@ -46,7 +46,6 @@ export function getShopExchangeMasterFromDatabase(
 	const itemExchangeList = readActiveItemExchanges(database, now);
 	const stickerExchangeList = readActiveStickerExchanges(database, now);
 	return {
-		isConvertibleLimitBreakMaterial: itemExchangeList.length > 0,
 		shopList: readShops(database, {
 			hasGpPrizeExchanges: gpPrizeExchangeList.length > 0,
 			hasItemExchanges: itemExchangeList.length > 0,

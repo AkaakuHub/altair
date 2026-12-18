@@ -4,10 +4,6 @@ import {
 	getPetalExchangeCardsFromDatabase,
 	type PetalExchangeCardMaster,
 } from '../../master-data/petal-exchange-master.ts';
-import {
-	getLimitBreakMaterialConvertMasterFromDatabase,
-	type LimitBreakMaterialConvertMaster,
-} from '../../master-data/shop-exchange-purchase-master.ts';
 import { readNumber } from '../../state/json-state-utils.ts';
 import type { GpPrizeExchangeMaster } from '../../state/shop-exchange-definition.ts';
 import type { UserCardCollectionState } from '../../state/user-card-aggregate-state.ts';
@@ -45,10 +41,4 @@ export function getGpPrizeProductCardTemplate(
 		);
 	}
 	return template;
-}
-
-export function getLimitBreakMaterialConvertMasters(
-	database: Database,
-): readonly LimitBreakMaterialConvertMaster[] {
-	return getLimitBreakMaterialConvertMasterFromDatabase(database);
 }

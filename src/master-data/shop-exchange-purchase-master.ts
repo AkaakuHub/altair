@@ -28,6 +28,9 @@ type StickerExchangePurchaseMaster = {
 };
 
 export type LimitBreakMaterialConvertMaster = {
+	series: number;
+	step: number;
+	cost: number;
 	rarity: number;
 	itemId: number;
 };
@@ -67,6 +70,9 @@ type StickerExchangePurchaseRow = {
 };
 
 type LimitBreakMaterialConvertRow = {
+	card_series_id: number;
+	limit_break_times: number;
+	cost_num: number;
 	rarity: number;
 	cost_items_id: number;
 };
@@ -171,16 +177,19 @@ export function getLimitBreakMaterialConvertMasterFromDatabase(
 	return database
 		.query<LimitBreakMaterialConvertRow, []>(
 			[
-				'SELECT DISTINCT card.rarity, material.cost_items_id',
+				'SELECT DISTINCT card.rarity, material.cost_items_id, material.card_series_id, material.limit_break_times, material.cost_num',
 				'FROM master_card_limit_break_materials material',
 				'JOIN master_card_datas card ON card.card_series_id = material.card_series_id',
-				'ORDER BY card.rarity, material.cost_items_id',
+				'ORDER BY card.rarity, material.cost_items_id, material.limit_break_times',
 			].join(' '),
 		)
 		.all()
 		.map((row) => ({
 			rarity: row.rarity,
 			itemId: row.cost_items_id,
+			series: row.card_series_id,
+			step: row.limit_break_times,
+			cost: row.cost_num,
 		}));
 }
 

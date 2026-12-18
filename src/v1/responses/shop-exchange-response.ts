@@ -21,23 +21,22 @@ import type {
 	StickerExchangeListResponse,
 } from '../response-types/shop-inventory-response-types.ts';
 import {
-	aggregateLimitBreakMaterialNumByRarity,
 	createCharacterPetalExchangeList,
 	getInventoryItemNum,
 	isHavingGpPrizeExchange,
 } from './shop-exchange-inventory-read-model.ts';
 import {
 	getGpPrizeProductCardTemplate,
-	getLimitBreakMaterialConvertMasters,
 	getPetalExchangeCardMasters,
 } from './shop-exchange-master-query.ts';
 
 export function createShopListResponse(
 	exchange: UserShopExchangeState,
 	master: ShopExchangeMaster,
+	convertible: boolean,
 ): ShopListResponse {
 	return {
-		is_convertible_limit_break_material: master.isConvertibleLimitBreakMaterial,
+		is_convertible_limit_break_material: convertible,
 		shop_list: master.shopList.map((shop) => ({
 			is_exist_products: shop.isExistProducts,
 			is_maintenance:
@@ -184,18 +183,17 @@ export function createStickerExchangeListResponse(
 }
 
 export function createLimitBreakMaterialConvertListResponse(
-	database: Database,
-	inventory: UserInventoryState | undefined,
+	materials: ReadonlyMap<number, ReadonlyMap<number, number>>,
 ): LimitBreakMaterialConvertListResponse {
-	const materialNumByRarity = aggregateLimitBreakMaterialNumByRarity(
-		getLimitBreakMaterialConvertMasters(database),
-		inventory,
-	);
 	return {
-		convert_limit_break_material_list: [...materialNumByRarity.entries()].map(
-			([rarity, limitBreakMaterialNum]) => ({
-				limit_break_material_num: limitBreakMaterialNum,
+		convert_limit_break_material_list: Array.from(
+			materials,
+			([rarity, items]) => ({
 				rarity,
+				limit_break_material_num: [...items.values()].reduce(
+					(a, b) => a + b,
+					0,
+				),
 			}),
 		),
 	};

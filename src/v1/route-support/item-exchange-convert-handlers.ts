@@ -1,10 +1,8 @@
 import type { Context } from 'hono';
 import { createLimitBreakMaterialConvertListResponse } from '../responses/shop-exchange-response.ts';
-import {
-	ensureItemExchangeInventory,
-	ensureProjectedItemExchangeInventory,
-} from './item-exchange-session.ts';
+import { ensureItemExchangeInventory } from './item-exchange-session.ts';
 import { convertLimitBreakMaterialsToItems } from './limit-break-material-convert.ts';
+import { limitBreakSurplus } from './limit-break-surplus.ts';
 import {
 	getRequestUser,
 	persistRouteState,
@@ -19,14 +17,12 @@ export function getLimitBreakMaterialConvertList(
 	const user = getRequestUser(c, routeContext);
 	if (user instanceof Response) return user;
 	const database = routeContext.resolveMasterDatabase(c, user);
-	const inventory = ensureProjectedItemExchangeInventory(
-		routeContext,
-		user,
-		database,
-	);
+	const inventory = ensureItemExchangeInventory(routeContext, user);
 	persistRouteStateIfChanged(routeContext, inventory.created);
 	return c.json(
-		createLimitBreakMaterialConvertListResponse(database, inventory.projected),
+		createLimitBreakMaterialConvertListResponse(
+			limitBreakSurplus(database, routeContext.state, user.playerId),
+		),
 	);
 }
 

@@ -1,18 +1,15 @@
 import type { Database } from 'bun:sqlite';
 import { getItemIdentityFingerprint } from '../../master-data/entity-identity-fingerprints.ts';
 import { getItemDefinitionByItemIdFromDatabase } from '../../master-data/item-master.ts';
-import {
-	getLimitBreakMaterialConvertMasterFromDatabase,
-	getLimitBreakMaterialConvertRatesFromDatabase,
-} from '../../master-data/shop-exchange-purchase-master.ts';
+import { getLimitBreakMaterialConvertRatesFromDatabase } from '../../master-data/shop-exchange-purchase-master.ts';
 import type { ServerState } from '../../server-state-schema.ts';
-import { findUserItemByItemId } from '../../state/user-inventory-aggregate.ts';
 import type { UserInventoryState } from '../../state/user-item-definition.ts';
 import {
 	addUserItemQuantity,
 	canApplyUserItemProvenance,
 } from '../../state/user-item-mutation.ts';
 import { consumeMasterReleaseUserItems } from './item-consumption.ts';
+import { limitBreakSurplus } from './limit-break-surplus.ts';
 
 const PRODUCT_ITEM_TYPE_ITEM = 1;
 
@@ -28,15 +25,7 @@ export function convertLimitBreakMaterialsToItems(
 	playerId: string,
 	inventory: UserInventoryState,
 ): LimitBreakMaterialConvertItem[] | undefined {
-	const materialItemIdsByRarity = new Map<number, number[]>();
-	for (const material of getLimitBreakMaterialConvertMasterFromDatabase(
-		database,
-	)) {
-		const itemIds = materialItemIdsByRarity.get(material.rarity) ?? [];
-		itemIds.push(material.itemId);
-		materialItemIdsByRarity.set(material.rarity, itemIds);
-	}
-
+	const materials = limitBreakSurplus(database, state, playerId);
 	const getItemList: LimitBreakMaterialConvertItem[] = [];
 	const rates = getLimitBreakMaterialConvertRatesFromDatabase(database);
 	const productProvenanceByItemId = new Map(
@@ -60,12 +49,9 @@ export function convertLimitBreakMaterialsToItems(
 		) {
 			return undefined;
 		}
-		const materialItemIds = materialItemIdsByRarity.get(rate.rarity) ?? [];
-		const materialCount = materialItemIds.reduce(
-			(total, itemId) =>
-				total + (findUserItemByItemId(inventory, itemId)?.itemNum ?? 0),
-			0,
-		);
+		const items = materials.get(rate.rarity);
+		if (!items) continue;
+		const materialCount = [...items.values()].reduce((a, b) => a + b, 0);
 		const convertCount = Math.floor(materialCount / rate.materialNum);
 		if (convertCount <= 0) {
 			continue;
@@ -86,15 +72,11 @@ export function convertLimitBreakMaterialsToItems(
 		}
 		let remainingMaterialNum = convertCount * rate.materialNum;
 		const consumptions = [];
-		for (const materialItemId of materialItemIds) {
+		for (const [materialItemId, available] of items) {
 			if (remainingMaterialNum <= 0) {
 				break;
 			}
-			const materialItem = findUserItemByItemId(inventory, materialItemId);
-			if (!materialItem || materialItem.itemNum <= 0) {
-				continue;
-			}
-			const consumeNum = Math.min(materialItem.itemNum, remainingMaterialNum);
+			const consumeNum = Math.min(available, remainingMaterialNum);
 			consumptions.push({
 				userItemId: '',
 				itemId: materialItemId,
