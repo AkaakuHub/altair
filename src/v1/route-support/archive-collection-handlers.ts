@@ -3,6 +3,7 @@ import {
 	getArchiveHomeFromDatabase,
 	getWithStationListFromDatabase,
 } from '../active-master-database/archive-list-responses.ts';
+import { readJson } from '../http/read-json.ts';
 import { getRequestUserArchiveCollectionState } from './request-user-state.ts';
 import { getRequestUser, persistRouteStateIfChanged } from './route-state.ts';
 import type { StateRouteContext } from './state-route-context.ts';
@@ -29,7 +30,7 @@ export function createArchiveHomeHandler(routeContext: StateRouteContext) {
 export function createArchiveWithStationListHandler(
 	routeContext: StateRouteContext,
 ) {
-	return (c: Context) => {
+	return async (c: Context) => {
 		const user = getRequestUser(c, routeContext);
 		if (user instanceof Response) return user;
 		return routeContext.respondStored(
@@ -37,6 +38,7 @@ export function createArchiveWithStationListHandler(
 			routeContext.defaultHeaders,
 			getWithStationListFromDatabase(
 				routeContext.resolveMasterDatabase(c, user),
+				await readJson(c.req.raw),
 			),
 		);
 	};

@@ -40,4 +40,45 @@ describe('archive with station list', () => {
 			label: 'With Starの数',
 		});
 	});
+	test('combines station cast and PLUS filters before ordering and paging', async () => {
+		const app = createTestApp();
+		await registerNewUser(app);
+		async function list(request: object) {
+			const response = await postJson(
+				app,
+				'/v1/archive/get_with_station_list',
+				request,
+			);
+			expect(response.status).toBe(200);
+			const body: {
+				with_station_list: {
+					start_time: string;
+					character_list: { character_id: number }[];
+				}[];
+			} = await response.json();
+			return body.with_station_list;
+		}
+		const cast = await list({
+			characters: [
+				{ character_id: 1031, appearance: 1 },
+				{ character_id: 1032, appearance: 2 },
+			],
+		});
+		expect(
+			cast.map((row) =>
+				row.character_list.map((member) => member.character_id),
+			),
+		).toEqual([[1031]]);
+		expect(await list({ has_withlive_extra: 1 })).toHaveLength(0);
+		const page = await list({
+			sort: 'live_start_time',
+			order: 'asc',
+			offset: 1,
+			limit: 1,
+			characters: [{ character_id: 1051, appearance: 1 }],
+		});
+		expect(page.map((row) => Date.parse(row.start_time))).toEqual([
+			Date.UTC(2026, 3, 13, 11, 30),
+		]);
+	});
 });

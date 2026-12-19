@@ -5,23 +5,30 @@ import type {
 	ArchiveListRequest,
 } from './archive-list-request-parser.ts';
 
+type ArchiveSource =
+	| { time: 'start_time' }
+	| {
+			time: 'live_start_time';
+			findPrizeMaster: (archiveId: string) => ArchivePrizeMaster | undefined;
+	  };
+
 export function applyArchiveListRequest<T extends JsonObject>(
 	archiveList: T[],
 	request: ArchiveListRequest,
-	findArchivePrizeMaster: (archiveId: string) => ArchivePrizeMaster | undefined,
+	source: ArchiveSource,
 ): T[] {
 	const sortedArchiveList = archiveList
-		.filter((archive) =>
-			archiveMatchesRequest(archive, request, findArchivePrizeMaster),
-		)
-		.sort((left, right) => compareArchiveListEntry(left, right, request));
+		.filter((archive) => archiveMatchesRequest(archive, request, source))
+		.sort((left, right) =>
+			compareArchiveListEntry(left, right, request, source.time),
+		);
 	return sliceArchiveList(sortedArchiveList, request);
 }
 
 function archiveMatchesRequest(
 	archive: JsonObject,
 	request: ArchiveListRequest,
-	findArchivePrizeMaster: (archiveId: string) => ArchivePrizeMaster | undefined,
+	source: ArchiveSource,
 ): boolean {
 	if (
 		request.liveType !== undefined &&
@@ -55,17 +62,13 @@ function archiveMatchesRequest(
 	) {
 		return false;
 	}
-	return archiveMatchesCharacters(
-		archive,
-		request.characters,
-		findArchivePrizeMaster,
-	);
+	return archiveMatchesCharacters(archive, request.characters, source);
 }
 
 function archiveMatchesCharacters(
 	archive: JsonObject,
 	characters: readonly ArchiveListCharacterRequest[],
-	findArchivePrizeMaster: (archiveId: string) => ArchivePrizeMaster | undefined,
+	source: ArchiveSource,
 ): boolean {
 	const requestedAppearances = characters.filter(
 		(character) => character.appearance === 1 || character.appearance === 2,
@@ -73,9 +76,7 @@ function archiveMatchesCharacters(
 	if (requestedAppearances.length === 0) {
 		return true;
 	}
-	const characterIds = new Set(
-		readArchiveCharacterIds(archive, findArchivePrizeMaster),
-	);
+	const characterIds = new Set(readArchiveCharacterIds(archive, source));
 	return requestedAppearances.every((character) => {
 		const appears = characterIds.has(character.characterId);
 		if (character.appearance === 1) {
@@ -87,7 +88,7 @@ function archiveMatchesCharacters(
 
 function readArchiveCharacterIds(
 	archive: JsonObject,
-	findArchivePrizeMaster: (archiveId: string) => ArchivePrizeMaster | undefined,
+	source: ArchiveSource,
 ): number[] {
 	const characterList = archive.character_list;
 	const visibleCharacterIds = Array.isArray(characterList)
@@ -99,17 +100,18 @@ function readArchiveCharacterIds(
 					(characterId): characterId is number => characterId !== undefined,
 				)
 		: [];
-	if (visibleCharacterIds.length > 0) {
+	if (source.time === 'start_time' || visibleCharacterIds.length > 0) {
 		return visibleCharacterIds;
 	}
 	const archiveId = readArchiveId(archive);
-	return findArchivePrizeMaster(archiveId)?.characterIds ?? [];
+	return source.findPrizeMaster(archiveId)?.characterIds ?? [];
 }
 
 function compareArchiveListEntry(
 	left: JsonObject,
 	right: JsonObject,
 	request: ArchiveListRequest,
+	time: ArchiveSource['time'],
 ): number {
 	if (request.sort === 'star_count') {
 		const starCountCompare = compareNumber(
@@ -120,11 +122,15 @@ function compareArchiveListEntry(
 		if (starCountCompare !== 0) {
 			return starCountCompare;
 		}
-		return compareIsoTimeDesc(left, right);
+		return compareNumber(
+			readIsoTime(left, time),
+			readIsoTime(right, time),
+			'desc',
+		);
 	}
 	return compareNumber(
-		readIsoTime(left, 'live_start_time'),
-		readIsoTime(right, 'live_start_time'),
+		readIsoTime(left, time),
+		readIsoTime(right, time),
 		request.order,
 	);
 }
@@ -177,12 +183,4 @@ function readIsoTime(archive: JsonObject, field: string): number {
 function compareNumber(left: number, right: number, order: string | undefined) {
 	const compare = left === right ? 0 : left < right ? -1 : 1;
 	return order === 'asc' ? compare : -compare;
-}
-
-function compareIsoTimeDesc(left: JsonObject, right: JsonObject): number {
-	return compareNumber(
-		readIsoTime(left, 'live_start_time'),
-		readIsoTime(right, 'live_start_time'),
-		'desc',
-	);
 }

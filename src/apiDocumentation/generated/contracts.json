@@ -17085,7 +17085,7 @@
     {
       "method": "post",
       "path": "/v1/archive/get_with_station_list",
-      "requestSchema": "EmptyRequest.2b810c0d",
+      "requestSchema": "ArchiveCatalogRequest.fc326ce2",
       "responseSchema": "ArchiveStationListResponse.8db8f4b0",
       "requiresSession": true
     },

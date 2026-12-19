@@ -22,7 +22,6 @@ import type {
 	ArchiveWithliveInfoPostResponse,
 } from '../response-types/archive-operation-types.ts';
 import type { NullResponse } from '../response-types/common-response-types.ts';
-import type { EmptyRequest } from '../response-types/empty-request.ts';
 import type { EmptyLiveBroadcastRequest } from '../response-types/live-broadcast-response-types.ts';
 import type { ArchiveHomeResponse } from '../responses/live-broadcast-home-response.ts';
 import {
@@ -100,7 +99,7 @@ export function createArchiveRoutes(routeContext: StateRouteContext): Hono {
 		'/v1/archive/get_fes_archive_data',
 		createArchiveFesDataHandler(routeContext),
 	);
-	typedEndpoint<EmptyRequest, ArchiveStationListResponse>({
+	typedEndpoint<ArchiveCatalogRequest, ArchiveStationListResponse>({
 		requiresSession: true,
 	});
 	app.post(

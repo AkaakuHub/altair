@@ -5,6 +5,9 @@ import {
 	getWithStationListItemsFromDatabase,
 } from '../../master-data/archive-master-data.ts';
 
+import { parseArchiveListRequest } from '../responses/archive-list-request-parser.ts';
+import { applyArchiveListRequest } from '../responses/archive-list-response-mapper.ts';
+
 export function getArchiveHomeFromDatabase(database: Database) {
 	return {
 		body: {
@@ -19,10 +22,17 @@ export function getArchiveHomeFromDatabase(database: Database) {
 	};
 }
 
-export function getWithStationListFromDatabase(database: Database) {
+export function getWithStationListFromDatabase(
+	database: Database,
+	request: unknown,
+) {
 	return {
 		body: {
-			with_station_list: getWithStationListItemsFromDatabase(database),
+			with_station_list: applyArchiveListRequest(
+				getWithStationListItemsFromDatabase(database),
+				parseArchiveListRequest(request),
+				{ time: 'start_time' },
+			),
 			filterable_characters:
 				getArchiveFilterableCharactersFromDatabase(database),
 			sortable_fields: getArchiveSortableFieldsFromDatabase(database),

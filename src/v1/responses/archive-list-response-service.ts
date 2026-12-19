@@ -23,7 +23,7 @@ export function createArchiveListResponse(
 		archive_list: applyArchiveListRequest(
 			projected,
 			parseArchiveListRequest(request),
-			catalog.findPrizeMaster,
+			{ time: 'live_start_time', findPrizeMaster: catalog.findPrizeMaster },
 		),
 		filterable_characters: catalog.filterableCharacters,
 		sortable_fields: catalog.sortableFields,
