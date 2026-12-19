@@ -1,5 +1,6 @@
-import { Hono } from 'hono';
+import { type Context, Hono } from 'hono';
 import { getActiveGachaSeriesAdminSummary } from '../../../application/gacha-availability-service.ts';
+import { getGachaPresentationMaster } from '../../../master-data/gacha-presentation-master.ts';
 import { getGachaSeriesProvenance } from '../../../master-data/gacha-series-identity.ts';
 import { getGachaSeriesAdminSummaryFromDatabase } from '../../../master-data/gacha-series-master.ts';
 import { jstGameDate } from '../../../master-data/master-time.ts';
@@ -23,7 +24,10 @@ export function createGachaListRoutes(routeContext: StateRouteContext): Hono {
 	typedEndpoint<EmptyRequest, GachaSeriesListResponse>({
 		requiresSession: true,
 	});
-	app.post('/v1/gacha/get_series_list', (c) => {
+	app.post('/v1/gacha/get_series_list', (c) => lineup(c, false));
+	app.post('/v1/selfhost/gacha/presentation', (c) => lineup(c, true));
+
+	function lineup(c: Context, includePresentation: boolean) {
 		const user = getRequestUser(c, routeContext);
 		if (user instanceof Response) {
 			return user;
@@ -44,26 +48,30 @@ export function createGachaListRoutes(routeContext: StateRouteContext): Hono {
 			routeContext,
 			userGachaResult.created || inventoryResult?.created === true,
 		);
-		return c.json(
-			createGachaSeriesListResponse(
-				userGacha,
-				getActiveGachaSeriesAdminSummary(
-					getGachaSeriesAdminSummaryFromDatabase(masterDatabase),
-					state.gachaSeriesActivations,
-				),
-				jstGameDate(routeContext.date.currentDate()),
-				inventory === undefined
-					? []
-					: getActiveSelectTicketSeriesList(masterDatabase, inventory, state),
-				(gachaSeriesId) =>
-					getGachaSeriesProvenance(
-						masterDatabase,
-						masterRelease.masterReleaseId,
-						gachaSeriesId,
-					),
+		const response = createGachaSeriesListResponse(
+			userGacha,
+			getActiveGachaSeriesAdminSummary(
+				getGachaSeriesAdminSummaryFromDatabase(masterDatabase),
+				state.gachaSeriesActivations,
 			),
+			jstGameDate(routeContext.date.currentDate()),
+			inventory === undefined
+				? []
+				: getActiveSelectTicketSeriesList(masterDatabase, inventory, state),
+			(gachaSeriesId) =>
+				getGachaSeriesProvenance(
+					masterDatabase,
+					masterRelease.masterReleaseId,
+					gachaSeriesId,
+				),
 		);
-	});
+		return includePresentation
+			? c.json({
+					...response,
+					presentation: getGachaPresentationMaster(masterDatabase, response),
+				})
+			: c.json(response);
+	}
 
 	return app;
 }

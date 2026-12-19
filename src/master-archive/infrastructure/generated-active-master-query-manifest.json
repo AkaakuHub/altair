@@ -113,77 +113,107 @@
 		"indexes": [
 			{
 				"name": "idx_master_adv_datas_adv_series_id",
-				"columns": ["adv_series_id"],
+				"columns": [
+					"adv_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_adv_unlock_condition_value",
-				"columns": ["adv_unlock_condition_value"],
+				"columns": [
+					"adv_unlock_condition_value"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_adv_unlock_item_id",
-				"columns": ["adv_unlock_item_id"],
+				"columns": [
+					"adv_unlock_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_adv_unlock_item_num",
-				"columns": ["adv_unlock_item_num"],
+				"columns": [
+					"adv_unlock_item_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_description",
-				"columns": ["description"],
+				"columns": [
+					"description"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_open_season_fan_level",
-				"columns": ["open_season_fan_level"],
+				"columns": [
+					"open_season_fan_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_reward_type",
-				"columns": ["reward_type"],
+				"columns": [
+					"reward_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_sub_title_name",
-				"columns": ["sub_title_name"],
+				"columns": [
+					"sub_title_name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_watch_reward_id",
-				"columns": ["watch_reward_id"],
+				"columns": [
+					"watch_reward_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_datas_watch_reward_num",
-				"columns": ["watch_reward_num"],
+				"columns": [
+					"watch_reward_num"
+				],
 				"unique": false
 			}
 		]
@@ -239,32 +269,44 @@
 		"indexes": [
 			{
 				"name": "idx_master_adv_series_description",
-				"columns": ["description"],
+				"columns": [
+					"description"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_series_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_series_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_series_is_badge_display_type",
-				"columns": ["is_badge_display_type"],
+				"columns": [
+					"is_badge_display_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_series_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_adv_series_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -306,22 +348,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_beginner_mission_banner_rewards_item_id",
-				"columns": ["item_id"],
+				"columns": [
+					"item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_beginner_mission_banner_rewards_item_type",
-				"columns": ["item_type"],
+				"columns": [
+					"item_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_beginner_mission_banner_rewards_mission_type",
-				"columns": ["mission_type"],
+				"columns": [
+					"mission_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_beginner_mission_banner_rewards_num",
-				"columns": ["num"],
+				"columns": [
+					"num"
+				],
 				"unique": false
 			}
 		]
@@ -377,32 +427,44 @@
 		"indexes": [
 			{
 				"name": "idx_master_campaign_campaign_type",
-				"columns": ["campaign_type"],
+				"columns": [
+					"campaign_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_campaign_effect_value",
-				"columns": ["effect_value"],
+				"columns": [
+					"effect_value"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_campaign_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_campaign_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_campaign_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_campaign_target_contents",
-				"columns": ["target_contents"],
+				"columns": [
+					"target_contents"
+				],
 				"unique": false
 			}
 		]
@@ -436,13 +498,6 @@
 				"source": "field",
 				"fieldCrc": 3107591708,
 				"columnName": "card_series_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 240505062,
-				"columnName": "center_attribute_series_id",
 				"type": "INTEGER",
 				"binaryTypeCode": 32
 			},
@@ -570,112 +625,149 @@
 		"indexes": [
 			{
 				"name": "idx_master_card_datas_attribute_id",
-				"columns": ["attribute_id"],
+				"columns": [
+					"attribute_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_beat_point",
-				"columns": ["beat_point"],
+				"columns": [
+					"beat_point"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_card_level_limit_addition",
-				"columns": ["card_level_limit_addition"],
+				"columns": [
+					"card_level_limit_addition"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_card_series_id",
-				"columns": ["card_series_id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_card_datas_center_attribute_series_id",
-				"columns": ["center_attribute_series_id"],
+				"columns": [
+					"card_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_center_skill_lv_up_item_id",
-				"columns": ["center_skill_lv_up_item_id"],
+				"columns": [
+					"center_skill_lv_up_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_characters_id",
-				"columns": ["characters_id"],
+				"columns": [
+					"characters_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_evolve_times",
-				"columns": ["evolve_times"],
+				"columns": [
+					"evolve_times"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_experience_type",
-				"columns": ["experience_type"],
+				"columns": [
+					"experience_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_initial_cool",
-				"columns": ["initial_cool"],
+				"columns": [
+					"initial_cool"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_initial_mental",
-				"columns": ["initial_mental"],
+				"columns": [
+					"initial_mental"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_initial_pure",
-				"columns": ["initial_pure"],
+				"columns": [
+					"initial_pure"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_initial_smile",
-				"columns": ["initial_smile"],
+				"columns": [
+					"initial_smile"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_rarity",
-				"columns": ["rarity"],
+				"columns": [
+					"rarity"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_rhythm_game_skill_lv_up_item_id",
-				"columns": ["rhythm_game_skill_lv_up_item_id"],
+				"columns": [
+					"rhythm_game_skill_lv_up_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_rhythm_game_skill_series_id",
-				"columns": ["rhythm_game_skill_series_id"],
+				"columns": [
+					"rhythm_game_skill_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_skill_series_id",
-				"columns": ["skill_series_id"],
+				"columns": [
+					"skill_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_special_appeal_series_id",
-				"columns": ["special_appeal_series_id"],
+				"columns": [
+					"special_appeal_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_datas_style",
-				"columns": ["style"],
+				"columns": [
+					"style"
+				],
 				"unique": false
 			}
 		]
@@ -738,37 +830,51 @@
 		"indexes": [
 			{
 				"name": "idx_master_card_evolution_materials_cost_items_id1",
-				"columns": ["cost_items_id1"],
+				"columns": [
+					"cost_items_id1"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_evolution_materials_cost_items_id2",
-				"columns": ["cost_items_id2"],
+				"columns": [
+					"cost_items_id2"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_evolution_materials_cost_items_id3",
-				"columns": ["cost_items_id3"],
+				"columns": [
+					"cost_items_id3"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_evolution_materials_cost_num1",
-				"columns": ["cost_num1"],
+				"columns": [
+					"cost_num1"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_evolution_materials_cost_num2",
-				"columns": ["cost_num2"],
+				"columns": [
+					"cost_num2"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_evolution_materials_cost_num3",
-				"columns": ["cost_num3"],
+				"columns": [
+					"cost_num3"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_evolution_materials_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			}
 		]
@@ -803,17 +909,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_card_levels_card_level",
-				"columns": ["card_level"],
+				"columns": [
+					"card_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_levels_experience",
-				"columns": ["experience"],
+				"columns": [
+					"experience"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_levels_experience_type",
-				"columns": ["experience_type"],
+				"columns": [
+					"experience_type"
+				],
 				"unique": false
 			}
 		]
@@ -855,22 +967,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_card_limit_break_materials_card_series_id",
-				"columns": ["card_series_id"],
+				"columns": [
+					"card_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_limit_break_materials_cost_items_id",
-				"columns": ["cost_items_id"],
+				"columns": [
+					"cost_items_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_limit_break_materials_cost_num",
-				"columns": ["cost_num"],
+				"columns": [
+					"cost_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_limit_break_materials_limit_break_times",
-				"columns": ["limit_break_times"],
+				"columns": [
+					"limit_break_times"
+				],
 				"unique": false
 			}
 		]
@@ -933,37 +1053,51 @@
 		"indexes": [
 			{
 				"name": "idx_master_card_rarities_evolution0_max_level",
-				"columns": ["evolution0_max_level"],
+				"columns": [
+					"evolution0_max_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_rarities_evolution1_max_level",
-				"columns": ["evolution1_max_level"],
+				"columns": [
+					"evolution1_max_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_rarities_evolution2_max_level",
-				"columns": ["evolution2_max_level"],
+				"columns": [
+					"evolution2_max_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_rarities_evolution3_max_level",
-				"columns": ["evolution3_max_level"],
+				"columns": [
+					"evolution3_max_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_rarities_evolution4_max_level",
-				"columns": ["evolution4_max_level"],
+				"columns": [
+					"evolution4_max_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_rarities_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_rarities_rarity_name",
-				"columns": ["rarity_name"],
+				"columns": [
+					"rarity_name"
+				],
 				"unique": false
 			}
 		]
@@ -1040,47 +1174,65 @@
 		"indexes": [
 			{
 				"name": "idx_master_card_series_evolution0_id",
-				"columns": ["evolution0_id"],
+				"columns": [
+					"evolution0_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_series_evolution1_id",
-				"columns": ["evolution1_id"],
+				"columns": [
+					"evolution1_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_series_evolution2_id",
-				"columns": ["evolution2_id"],
+				"columns": [
+					"evolution2_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_series_evolution3_id",
-				"columns": ["evolution3_id"],
+				"columns": [
+					"evolution3_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_series_evolution3_required_fan_lv",
-				"columns": ["evolution3_required_fan_lv"],
+				"columns": [
+					"evolution3_required_fan_lv"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_series_evolution4_id",
-				"columns": ["evolution4_id"],
+				"columns": [
+					"evolution4_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_series_evolution4_required_fan_lv",
-				"columns": ["evolution4_required_fan_lv"],
+				"columns": [
+					"evolution4_required_fan_lv"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_series_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_series_limited_type",
-				"columns": ["limited_type"],
+				"columns": [
+					"limited_type"
+				],
 				"unique": false
 			}
 		]
@@ -1157,47 +1309,65 @@
 		"indexes": [
 			{
 				"name": "idx_master_card_skill_level_up_materials_card_series_id",
-				"columns": ["card_series_id"],
+				"columns": [
+					"card_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_skill_level_up_materials_cost_items_id1",
-				"columns": ["cost_items_id1"],
+				"columns": [
+					"cost_items_id1"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_skill_level_up_materials_cost_items_id2",
-				"columns": ["cost_items_id2"],
+				"columns": [
+					"cost_items_id2"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_skill_level_up_materials_cost_items_id3",
-				"columns": ["cost_items_id3"],
+				"columns": [
+					"cost_items_id3"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_skill_level_up_materials_cost_num1",
-				"columns": ["cost_num1"],
+				"columns": [
+					"cost_num1"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_skill_level_up_materials_cost_num2",
-				"columns": ["cost_num2"],
+				"columns": [
+					"cost_num2"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_skill_level_up_materials_cost_num3",
-				"columns": ["cost_num3"],
+				"columns": [
+					"cost_num3"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_skill_level_up_materials_skill_level",
-				"columns": ["skill_level"],
+				"columns": [
+					"skill_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_skill_level_up_materials_skill_type",
-				"columns": ["skill_type"],
+				"columns": [
+					"skill_type"
+				],
 				"unique": false
 			}
 		]
@@ -1225,114 +1395,16 @@
 		"indexes": [
 			{
 				"name": "idx_master_card_skills_card_skill_series_id",
-				"columns": ["card_skill_series_id"],
+				"columns": [
+					"card_skill_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_card_skills_skill_level",
-				"columns": ["skill_level"],
-				"unique": false
-			}
-		]
-	},
-	{
-		"tableLabel": "centerattributeeffects.tsv",
-		"databaseTableName": "master_center_attribute_effects",
-		"columns": [
-			{
-				"source": "field",
-				"fieldCrc": 2628770506,
-				"columnName": "center_attribute_effect_type",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 610572923,
-				"columnName": "center_attribute_effect_value",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 392064731,
-				"columnName": "id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			}
-		],
-		"primaryKey": [],
-		"indexes": [
-			{
-				"name": "idx_master_center_attribute_effects_center_attribute_effect_type",
-				"columns": ["center_attribute_effect_type"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_center_attribute_effects_center_attribute_effect_value",
-				"columns": ["center_attribute_effect_value"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_center_attribute_effects_id",
-				"columns": ["id"],
-				"unique": false
-			}
-		]
-	},
-	{
-		"tableLabel": "centerattributes.tsv",
-		"databaseTableName": "master_center_attributes",
-		"columns": [
-			{
-				"source": "field",
-				"fieldCrc": 3533646712,
-				"columnName": "center_attribute_effect_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 607186332,
-				"columnName": "center_attribute_series_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 1169193204,
-				"columnName": "id",
-				"type": "INTEGER",
-				"binaryTypeCode": 51
-			},
-			{
-				"source": "field",
-				"fieldCrc": 789662781,
-				"columnName": "target_ids",
-				"type": "TEXT",
-				"binaryTypeCode": 16
-			}
-		],
-		"primaryKey": [],
-		"indexes": [
-			{
-				"name": "idx_master_center_attributes_center_attribute_effect_id",
-				"columns": ["center_attribute_effect_id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_center_attributes_center_attribute_series_id",
-				"columns": ["center_attribute_series_id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_center_attributes_id",
-				"columns": ["id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_center_attributes_target_ids",
-				"columns": ["target_ids"],
+				"columns": [
+					"skill_level"
+				],
 				"unique": false
 			}
 		]
@@ -1367,17 +1439,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_chapter_mission_categorys_category_id",
-				"columns": ["category_id"],
+				"columns": [
+					"category_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_mission_categorys_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_mission_categorys_limit_point",
-				"columns": ["limit_point"],
+				"columns": [
+					"limit_point"
+				],
 				"unique": false
 			}
 		]
@@ -1454,47 +1532,65 @@
 		"indexes": [
 			{
 				"name": "idx_master_chapter_missions_chapter_mission_categorys_id",
-				"columns": ["chapter_mission_categorys_id"],
+				"columns": [
+					"chapter_mission_categorys_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_missions_description",
-				"columns": ["description"],
+				"columns": [
+					"description"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_missions_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_missions_mission_condition_detail",
-				"columns": ["mission_condition_detail"],
+				"columns": [
+					"mission_condition_detail"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_missions_mission_condition_num",
-				"columns": ["mission_condition_num"],
+				"columns": [
+					"mission_condition_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_missions_mission_condition_type",
-				"columns": ["mission_condition_type"],
+				"columns": [
+					"mission_condition_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_missions_mission_group",
-				"columns": ["mission_group"],
+				"columns": [
+					"mission_group"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_missions_sort_order",
-				"columns": ["sort_order"],
+				"columns": [
+					"sort_order"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_missions_transition_contents_id",
-				"columns": ["transition_contents_id"],
+				"columns": [
+					"transition_contents_id"
+				],
 				"unique": false
 			}
 		]
@@ -1543,27 +1639,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_chapter_point_reward_details_chapter_point_rewards_id",
-				"columns": ["chapter_point_rewards_id"],
+				"columns": [
+					"chapter_point_rewards_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_point_reward_details_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_point_reward_details_reward_item_id",
-				"columns": ["reward_item_id"],
+				"columns": [
+					"reward_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_point_reward_details_reward_num",
-				"columns": ["reward_num"],
+				"columns": [
+					"reward_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_point_reward_details_reward_type",
-				"columns": ["reward_type"],
+				"columns": [
+					"reward_type"
+				],
 				"unique": false
 			}
 		]
@@ -1598,17 +1704,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_chapter_point_rewards_chapter_id",
-				"columns": ["chapter_id"],
+				"columns": [
+					"chapter_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_point_rewards_chapter_point",
-				"columns": ["chapter_point"],
+				"columns": [
+					"chapter_point"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_point_rewards_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			}
 		]
@@ -1643,17 +1755,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_chapter_ranks_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_ranks_require_point",
-				"columns": ["require_point"],
+				"columns": [
+					"require_point"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapter_ranks_reward_icon_frame",
-				"columns": ["reward_icon_frame"],
+				"columns": [
+					"reward_icon_frame"
+				],
 				"unique": false
 			}
 		]
@@ -1702,27 +1820,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_chapters_chapter_name",
-				"columns": ["chapter_name"],
+				"columns": [
+					"chapter_name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapters_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapters_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapters_mission_group",
-				"columns": ["mission_group"],
+				"columns": [
+					"mission_group"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_chapters_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -1757,17 +1885,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_character_favorite_gifts_characters_id",
-				"columns": ["characters_id"],
+				"columns": [
+					"characters_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_character_favorite_gifts_favorite_rank",
-				"columns": ["favorite_rank"],
+				"columns": [
+					"favorite_rank"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_character_favorite_gifts_items_id",
-				"columns": ["items_id"],
+				"columns": [
+					"items_id"
+				],
 				"unique": false
 			}
 		]
@@ -1789,13 +1923,6 @@
 				"columnName": "contained_characters",
 				"type": "TEXT",
 				"binaryTypeCode": 16
-			},
-			{
-				"source": "field",
-				"fieldCrc": 4187172288,
-				"columnName": "generations_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
 			},
 			{
 				"source": "field",
@@ -1858,57 +1985,72 @@
 		"indexes": [
 			{
 				"name": "idx_master_characters_character_voice",
-				"columns": ["character_voice"],
+				"columns": [
+					"character_voice"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_characters_contained_characters",
-				"columns": ["contained_characters"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_characters_generations_id",
-				"columns": ["generations_id"],
+				"columns": [
+					"contained_characters"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_characters_icon_order_id",
-				"columns": ["icon_order_id"],
+				"columns": [
+					"icon_order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_characters_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_characters_is_exist_fan_lv",
-				"columns": ["is_exist_fan_lv"],
+				"columns": [
+					"is_exist_fan_lv"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_characters_latin_alphabet_name_first",
-				"columns": ["latin_alphabet_name_first"],
+				"columns": [
+					"latin_alphabet_name_first"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_characters_latin_alphabet_name_last",
-				"columns": ["latin_alphabet_name_last"],
+				"columns": [
+					"latin_alphabet_name_last"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_characters_name_first",
-				"columns": ["name_first"],
+				"columns": [
+					"name_first"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_characters_name_last",
-				"columns": ["name_last"],
+				"columns": [
+					"name_last"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_characters_theme_color",
-				"columns": ["theme_color"],
+				"columns": [
+					"theme_color"
+				],
 				"unique": false
 			}
 		]
@@ -1936,12 +2078,16 @@
 		"indexes": [
 			{
 				"name": "idx_master_cheer_members_characters_id",
-				"columns": ["characters_id"],
+				"columns": [
+					"characters_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_cheer_members_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			}
 		]
@@ -1983,22 +2129,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_cheer_rankings_cheer_members_id",
-				"columns": ["cheer_members_id"],
+				"columns": [
+					"cheer_members_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_cheer_rankings_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_cheer_rankings_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_cheer_rankings_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -2047,27 +2201,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_cheer_reward_datas_cheer_rewards_id",
-				"columns": ["cheer_rewards_id"],
+				"columns": [
+					"cheer_rewards_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_cheer_reward_datas_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_cheer_reward_datas_reward_item_id",
-				"columns": ["reward_item_id"],
+				"columns": [
+					"reward_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_cheer_reward_datas_reward_num",
-				"columns": ["reward_num"],
+				"columns": [
+					"reward_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_cheer_reward_datas_reward_type",
-				"columns": ["reward_type"],
+				"columns": [
+					"reward_type"
+				],
 				"unique": false
 			}
 		]
@@ -2109,22 +2273,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_cheer_rewards_cheer_rankings_id",
-				"columns": ["cheer_rankings_id"],
+				"columns": [
+					"cheer_rankings_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_cheer_rewards_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_cheer_rewards_max_target_num",
-				"columns": ["max_target_num"],
+				"columns": [
+					"max_target_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_cheer_rewards_min_target_num",
-				"columns": ["min_target_num"],
+				"columns": [
+					"min_target_num"
+				],
 				"unique": false
 			}
 		]
@@ -2166,22 +2338,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_comics_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_comics_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_comics_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_comics_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -2251,144 +2431,58 @@
 		"indexes": [
 			{
 				"name": "idx_master_common_missions_clear_condition_num",
-				"columns": ["clear_condition_num"],
+				"columns": [
+					"clear_condition_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_common_missions_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_common_missions_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_common_missions_items_id",
-				"columns": ["items_id"],
+				"columns": [
+					"items_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_common_missions_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_common_missions_reward_num",
-				"columns": ["reward_num"],
+				"columns": [
+					"reward_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_common_missions_reward_type",
-				"columns": ["reward_type"],
+				"columns": [
+					"reward_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_common_missions_start_time",
-				"columns": ["start_time"],
-				"unique": false
-			}
-		]
-	},
-	{
-		"tableLabel": "costumemodels.tsv",
-		"databaseTableName": "master_costume_models",
-		"columns": [
-			{
-				"source": "field",
-				"fieldCrc": 2251620680,
-				"columnName": "characters_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 2215953127,
-				"columnName": "costumes_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 1358813342,
-				"columnName": "hair_style_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 3821191884,
-				"columnName": "id",
-				"type": "INTEGER",
-				"binaryTypeCode": 51
-			},
-			{
-				"source": "field",
-				"fieldCrc": 61960728,
-				"columnName": "label",
-				"type": "TEXT",
-				"binaryTypeCode": 16
-			}
-		],
-		"primaryKey": [],
-		"indexes": [
-			{
-				"name": "idx_master_costume_models_characters_id",
-				"columns": ["characters_id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_costume_models_costumes_id",
-				"columns": ["costumes_id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_costume_models_hair_style_id",
-				"columns": ["hair_style_id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_costume_models_id",
-				"columns": ["id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_costume_models_label",
-				"columns": ["label"],
-				"unique": false
-			}
-		]
-	},
-	{
-		"tableLabel": "costumes.tsv",
-		"databaseTableName": "master_costumes",
-		"columns": [
-			{
-				"source": "field",
-				"fieldCrc": 1145533072,
-				"columnName": "id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 520125564,
-				"columnName": "label",
-				"type": "TEXT",
-				"binaryTypeCode": 16
-			}
-		],
-		"primaryKey": [],
-		"indexes": [
-			{
-				"name": "idx_master_costumes_id",
-				"columns": ["id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_costumes_label",
-				"columns": ["label"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -2423,17 +2517,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_daily_quest_series_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_daily_quest_series_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_daily_quest_series_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -2489,32 +2589,44 @@
 		"indexes": [
 			{
 				"name": "idx_master_daily_quest_stages_daily_quest_series_id",
-				"columns": ["daily_quest_series_id"],
+				"columns": [
+					"daily_quest_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_daily_quest_stages_gain_style_point",
-				"columns": ["gain_style_point"],
+				"columns": [
+					"gain_style_point"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_daily_quest_stages_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_daily_quest_stages_quest_musics_detail",
-				"columns": ["quest_musics_detail"],
+				"columns": [
+					"quest_musics_detail"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_daily_quest_stages_quest_musics_type",
-				"columns": ["quest_musics_type"],
+				"columns": [
+					"quest_musics_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_daily_quest_stages_use_num",
-				"columns": ["use_num"],
+				"columns": [
+					"use_num"
+				],
 				"unique": false
 			}
 		]
@@ -2556,22 +2668,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_dream_live_release_conditions_conditions_type",
-				"columns": ["conditions_type"],
+				"columns": [
+					"conditions_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_live_release_conditions_conditions_value",
-				"columns": ["conditions_value"],
+				"columns": [
+					"conditions_value"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_live_release_conditions_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_live_release_conditions_release_dream_live_id",
-				"columns": ["release_dream_live_id"],
+				"columns": [
+					"release_dream_live_id"
+				],
 				"unique": false
 			}
 		]
@@ -2634,37 +2754,51 @@
 		"indexes": [
 			{
 				"name": "idx_master_dream_quest_series_characters_id",
-				"columns": ["characters_id"],
+				"columns": [
+					"characters_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_series_dream_live_series_list_id",
-				"columns": ["dream_live_series_list_id"],
+				"columns": [
+					"dream_live_series_list_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_series_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_series_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_series_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_series_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_series_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -2741,47 +2875,65 @@
 		"indexes": [
 			{
 				"name": "idx_master_dream_quest_stages_dream_quest_series_id",
-				"columns": ["dream_quest_series_id"],
+				"columns": [
+					"dream_quest_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_stages_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_stages_live_stages_id",
-				"columns": ["live_stages_id"],
+				"columns": [
+					"live_stages_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_stages_quest_musics_detail",
-				"columns": ["quest_musics_detail"],
+				"columns": [
+					"quest_musics_detail"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_stages_quest_musics_type",
-				"columns": ["quest_musics_type"],
+				"columns": [
+					"quest_musics_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_stages_stage_type",
-				"columns": ["stage_type"],
+				"columns": [
+					"stage_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_stages_use_item",
-				"columns": ["use_item"],
+				"columns": [
+					"use_item"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_stages_use_num",
-				"columns": ["use_num"],
+				"columns": [
+					"use_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_dream_quest_stages_use_type",
-				"columns": ["use_type"],
+				"columns": [
+					"use_type"
+				],
 				"unique": false
 			}
 		]
@@ -2835,32 +2987,44 @@
 		"indexes": [
 			{
 				"name": "idx_master_event_login_bonuses_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_login_bonuses_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_login_bonuses_login_bonus_reward_series_id",
-				"columns": ["login_bonus_reward_series_id"],
+				"columns": [
+					"login_bonus_reward_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_login_bonuses_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_login_bonuses_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_login_bonuses___row_index",
-				"columns": ["__row_index"],
+				"columns": [
+					"__row_index"
+				],
 				"unique": false
 			}
 		]
@@ -2930,42 +3094,58 @@
 		"indexes": [
 			{
 				"name": "idx_master_event_mission_rewards_event_mission_series_id",
-				"columns": ["event_mission_series_id"],
+				"columns": [
+					"event_mission_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_mission_rewards_event_missions_id",
-				"columns": ["event_missions_id"],
+				"columns": [
+					"event_missions_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_mission_rewards_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_mission_rewards_items_id",
-				"columns": ["items_id"],
+				"columns": [
+					"items_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_mission_rewards_reward_category",
-				"columns": ["reward_category"],
+				"columns": [
+					"reward_category"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_mission_rewards_reward_num",
-				"columns": ["reward_num"],
+				"columns": [
+					"reward_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_mission_rewards_reward_type",
-				"columns": ["reward_type"],
+				"columns": [
+					"reward_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_mission_rewards_sort_order",
-				"columns": ["sort_order"],
+				"columns": [
+					"sort_order"
+				],
 				"unique": false
 			}
 		]
@@ -3000,17 +3180,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_event_mission_series_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_mission_series_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_mission_series_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -3080,42 +3266,58 @@
 		"indexes": [
 			{
 				"name": "idx_master_event_missions_description",
-				"columns": ["description"],
+				"columns": [
+					"description"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_missions_event_mission_series_id",
-				"columns": ["event_mission_series_id"],
+				"columns": [
+					"event_mission_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_missions_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_missions_mission_condition_num",
-				"columns": ["mission_condition_num"],
+				"columns": [
+					"mission_condition_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_missions_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_missions_open_type",
-				"columns": ["open_type"],
+				"columns": [
+					"open_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_missions_sort_order",
-				"columns": ["sort_order"],
+				"columns": [
+					"sort_order"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_event_missions_transition_contents_id",
-				"columns": ["transition_contents_id"],
+				"columns": [
+					"transition_contents_id"
+				],
 				"unique": false
 			}
 		]
@@ -3199,52 +3401,72 @@
 		"indexes": [
 			{
 				"name": "idx_master_exchange_point_rate_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_exchange_point_rate_exchange_item_id",
-				"columns": ["exchange_item_id"],
+				"columns": [
+					"exchange_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_exchange_point_rate_exchange_item_quantity",
-				"columns": ["exchange_item_quantity"],
+				"columns": [
+					"exchange_item_quantity"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_exchange_point_rate_exchange_item_type",
-				"columns": ["exchange_item_type"],
+				"columns": [
+					"exchange_item_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_exchange_point_rate_exchange_point_id",
-				"columns": ["exchange_point_id"],
+				"columns": [
+					"exchange_point_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_exchange_point_rate_exchange_price",
-				"columns": ["exchange_price"],
+				"columns": [
+					"exchange_price"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_exchange_point_rate_gacha_series_id",
-				"columns": ["gacha_series_id"],
+				"columns": [
+					"gacha_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_exchange_point_rate_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_exchange_point_rate_limited_count",
-				"columns": ["limited_count"],
+				"columns": [
+					"limited_count"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_exchange_point_rate_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -3257,6 +3479,13 @@
 				"source": "field",
 				"fieldCrc": 679783648,
 				"columnName": "available_time",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 4235669896,
+				"columnName": "bg_type",
 				"type": "INTEGER",
 				"binaryTypeCode": 32
 			},
@@ -3391,97 +3620,142 @@
 		"indexes": [
 			{
 				"name": "idx_master_gacha_series_available_time",
-				"columns": ["available_time"],
+				"columns": [
+					"available_time"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_gacha_series_bg_type",
+				"columns": [
+					"bg_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_exchange_point_lock_flag",
-				"columns": ["exchange_point_lock_flag"],
+				"columns": [
+					"exchange_point_lock_flag"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_filter_type",
-				"columns": ["filter_type"],
+				"columns": [
+					"filter_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_gacha_exchange_point_id",
-				"columns": ["gacha_exchange_point_id"],
+				"columns": [
+					"gacha_exchange_point_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_gacha_series_name",
-				"columns": ["gacha_series_name"],
+				"columns": [
+					"gacha_series_name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_gacha_time_limit_type",
-				"columns": ["gacha_time_limit_type"],
+				"columns": [
+					"gacha_time_limit_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_gacha_type",
-				"columns": ["gacha_type"],
+				"columns": [
+					"gacha_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_is_gacha_prize",
-				"columns": ["is_gacha_prize"],
+				"columns": [
+					"is_gacha_prize"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_limited_gacha_reset_type",
-				"columns": ["limited_gacha_reset_type"],
+				"columns": [
+					"limited_gacha_reset_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_pick_up_card_series_id_1",
-				"columns": ["pick_up_card_series_id_1"],
+				"columns": [
+					"pick_up_card_series_id_1"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_pick_up_card_series_id_2",
-				"columns": ["pick_up_card_series_id_2"],
+				"columns": [
+					"pick_up_card_series_id_2"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_pick_up_card_series_id_3",
-				"columns": ["pick_up_card_series_id_3"],
+				"columns": [
+					"pick_up_card_series_id_3"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_pick_up_card_series_id_4",
-				"columns": ["pick_up_card_series_id_4"],
+				"columns": [
+					"pick_up_card_series_id_4"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_pick_up_card_series_id_5",
-				"columns": ["pick_up_card_series_id_5"],
+				"columns": [
+					"pick_up_card_series_id_5"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_pick_up_card_series_id_6",
-				"columns": ["pick_up_card_series_id_6"],
+				"columns": [
+					"pick_up_card_series_id_6"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gacha_series_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -3544,37 +3818,51 @@
 		"indexes": [
 			{
 				"name": "idx_master_gift_bonus_gachas_consective_gacha_price",
-				"columns": ["consective_gacha_price"],
+				"columns": [
+					"consective_gacha_price"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gift_bonus_gachas_consective_gacha_times",
-				"columns": ["consective_gacha_times"],
+				"columns": [
+					"consective_gacha_times"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gift_bonus_gachas_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gift_bonus_gachas_paid_sis_ca_only_gacha_flag",
-				"columns": ["paid_sis_ca_only_gacha_flag"],
+				"columns": [
+					"paid_sis_ca_only_gacha_flag"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gift_bonus_gachas_paid_sis_ca_only_gacha_price",
-				"columns": ["paid_sis_ca_only_gacha_price"],
+				"columns": [
+					"paid_sis_ca_only_gacha_price"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gift_bonus_gachas_paid_sis_ca_only_gacha_times",
-				"columns": ["paid_sis_ca_only_gacha_times"],
+				"columns": [
+					"paid_sis_ca_only_gacha_times"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gift_bonus_gachas_single_gacha_price",
-				"columns": ["single_gacha_price"],
+				"columns": [
+					"single_gacha_price"
+				],
 				"unique": false
 			}
 		]
@@ -3637,37 +3925,51 @@
 		"indexes": [
 			{
 				"name": "idx_master_giftless_gachas_consective_gacha_price",
-				"columns": ["consective_gacha_price"],
+				"columns": [
+					"consective_gacha_price"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_giftless_gachas_consective_gacha_times",
-				"columns": ["consective_gacha_times"],
+				"columns": [
+					"consective_gacha_times"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_giftless_gachas_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_giftless_gachas_paid_sis_ca_only_gacha_flag",
-				"columns": ["paid_sis_ca_only_gacha_flag"],
+				"columns": [
+					"paid_sis_ca_only_gacha_flag"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_giftless_gachas_paid_sis_ca_only_gacha_price",
-				"columns": ["paid_sis_ca_only_gacha_price"],
+				"columns": [
+					"paid_sis_ca_only_gacha_price"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_giftless_gachas_paid_sis_ca_only_gacha_times",
-				"columns": ["paid_sis_ca_only_gacha_times"],
+				"columns": [
+					"paid_sis_ca_only_gacha_times"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_giftless_gachas_single_gacha_price",
-				"columns": ["single_gacha_price"],
+				"columns": [
+					"single_gacha_price"
+				],
 				"unique": false
 			}
 		]
@@ -3758,57 +4060,79 @@
 		"indexes": [
 			{
 				"name": "idx_master_gp_prize_exchanges_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gp_prize_exchanges_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gp_prize_exchanges_material_item_id",
-				"columns": ["material_item_id"],
+				"columns": [
+					"material_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gp_prize_exchanges_material_item_num",
-				"columns": ["material_item_num"],
+				"columns": [
+					"material_item_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gp_prize_exchanges_material_item_type",
-				"columns": ["material_item_type"],
+				"columns": [
+					"material_item_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gp_prize_exchanges_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gp_prize_exchanges_product_item_id",
-				"columns": ["product_item_id"],
+				"columns": [
+					"product_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gp_prize_exchanges_product_item_num",
-				"columns": ["product_item_num"],
+				"columns": [
+					"product_item_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gp_prize_exchanges_product_item_type",
-				"columns": ["product_item_type"],
+				"columns": [
+					"product_item_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gp_prize_exchanges_reset_type",
-				"columns": ["reset_type"],
+				"columns": [
+					"reset_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_gp_prize_exchanges_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -3829,7 +4153,9 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_add_skills_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			}
 		]
@@ -3892,37 +4218,51 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_chal_quest_stages_grade_chal_season_id",
-				"columns": ["grade_chal_season_id"],
+				"columns": [
+					"grade_chal_season_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_quest_stages_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_quest_stages_live_stages_id",
-				"columns": ["live_stages_id"],
+				"columns": [
+					"live_stages_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_quest_stages_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_quest_stages_quest_musics_detail",
-				"columns": ["quest_musics_detail"],
+				"columns": [
+					"quest_musics_detail"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_quest_stages_quest_musics_type",
-				"columns": ["quest_musics_type"],
+				"columns": [
+					"quest_musics_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_quest_stages_stage_type",
-				"columns": ["stage_type"],
+				"columns": [
+					"stage_type"
+				],
 				"unique": false
 			}
 		]
@@ -3971,27 +4311,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_chal_quest_stages_rewards_conditions_type",
-				"columns": ["conditions_type"],
+				"columns": [
+					"conditions_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_quest_stages_rewards_conditions_value",
-				"columns": ["conditions_value"],
+				"columns": [
+					"conditions_value"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_quest_stages_rewards_grade_chal_quest_stages_id",
-				"columns": ["grade_chal_quest_stages_id"],
+				"columns": [
+					"grade_chal_quest_stages_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_quest_stages_rewards_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_quest_stages_rewards_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			}
 		]
@@ -4054,37 +4404,51 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_chal_season_bg_image_id",
-				"columns": ["bg_image_id"],
+				"columns": [
+					"bg_image_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_season_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_season_give_season_grade_id",
-				"columns": ["give_season_grade_id"],
+				"columns": [
+					"give_season_grade_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_season_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_season_is_ranking_prize",
-				"columns": ["is_ranking_prize"],
+				"columns": [
+					"is_ranking_prize"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_season_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_chal_season_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -4112,12 +4476,16 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_datas_grade_num",
-				"columns": ["grade_num"],
+				"columns": [
+					"grade_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_datas_require_grade_points",
-				"columns": ["require_grade_points"],
+				"columns": [
+					"require_grade_points"
+				],
 				"unique": false
 			}
 		]
@@ -4152,17 +4520,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_quest_rewards_grade_quest_series_id",
-				"columns": ["grade_quest_series_id"],
+				"columns": [
+					"grade_quest_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_rewards_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_rewards_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			}
 		]
@@ -4211,27 +4585,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_quest_rewards_datas_grade_quest_rewards_id",
-				"columns": ["grade_quest_rewards_id"],
+				"columns": [
+					"grade_quest_rewards_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_rewards_datas_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_rewards_datas_reward_item_id",
-				"columns": ["reward_item_id"],
+				"columns": [
+					"reward_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_rewards_datas_reward_num",
-				"columns": ["reward_num"],
+				"columns": [
+					"reward_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_rewards_datas_reward_type",
-				"columns": ["reward_type"],
+				"columns": [
+					"reward_type"
+				],
 				"unique": false
 			}
 		]
@@ -4294,37 +4678,51 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_quest_season_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_season_generation",
-				"columns": ["generation"],
+				"columns": [
+					"generation"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_season_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_season_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_season_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_season_season",
-				"columns": ["season"],
+				"columns": [
+					"season"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_season_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -4373,27 +4771,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_quest_series_default_action_point",
-				"columns": ["default_action_point"],
+				"columns": [
+					"default_action_point"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_series_grade_quest_season_id",
-				"columns": ["grade_quest_season_id"],
+				"columns": [
+					"grade_quest_season_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_series_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_series_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_series_sound_id",
-				"columns": ["sound_id"],
+				"columns": [
+					"sound_id"
+				],
 				"unique": false
 			}
 		]
@@ -4435,22 +4843,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_quest_square_grade_quest_series_id",
-				"columns": ["grade_quest_series_id"],
+				"columns": [
+					"grade_quest_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_square_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_square_open_grade_quest_square_ids",
-				"columns": ["open_grade_quest_square_ids"],
+				"columns": [
+					"open_grade_quest_square_ids"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_square_square_id",
-				"columns": ["square_id"],
+				"columns": [
+					"square_id"
+				],
 				"unique": false
 			}
 		]
@@ -4492,22 +4908,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_quest_square_datas_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_square_datas_min_action_point",
-				"columns": ["min_action_point"],
+				"columns": [
+					"min_action_point"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_square_datas_square_type",
-				"columns": ["square_type"],
+				"columns": [
+					"square_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_square_datas_target_id",
-				"columns": ["target_id"],
+				"columns": [
+					"target_id"
+				],
 				"unique": false
 			}
 		]
@@ -4549,22 +4973,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_quest_stages_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_stages_live_point",
-				"columns": ["live_point"],
+				"columns": [
+					"live_point"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_stages_quest_musics_detail",
-				"columns": ["quest_musics_detail"],
+				"columns": [
+					"quest_musics_detail"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_quest_stages_quest_musics_type",
-				"columns": ["quest_musics_type"],
+				"columns": [
+					"quest_musics_type"
+				],
 				"unique": false
 			}
 		]
@@ -4599,17 +5031,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_reward_datas_grade_rewards_id",
-				"columns": ["grade_rewards_id"],
+				"columns": [
+					"grade_rewards_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_reward_datas_reward_item_id",
-				"columns": ["reward_item_id"],
+				"columns": [
+					"reward_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_reward_datas_reward_num",
-				"columns": ["reward_num"],
+				"columns": [
+					"reward_num"
+				],
 				"unique": false
 			}
 		]
@@ -4637,12 +5075,16 @@
 		"indexes": [
 			{
 				"name": "idx_master_grade_rewards_grade_num",
-				"columns": ["grade_num"],
+				"columns": [
+					"grade_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grade_rewards_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			}
 		]
@@ -4698,32 +5140,44 @@
 		"indexes": [
 			{
 				"name": "idx_master_grand_prix_description",
-				"columns": ["description"],
+				"columns": [
+					"description"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_grand_prix_type",
-				"columns": ["grand_prix_type"],
+				"columns": [
+					"grand_prix_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -4772,27 +5226,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_grand_prix_point_bonuses_bonus_value",
-				"columns": ["bonus_value"],
+				"columns": [
+					"bonus_value"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_point_bonuses_grand_prixes_id",
-				"columns": ["grand_prixes_id"],
+				"columns": [
+					"grand_prixes_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_point_bonuses_target_detail",
-				"columns": ["target_detail"],
+				"columns": [
+					"target_detail"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_point_bonuses_target_num",
-				"columns": ["target_num"],
+				"columns": [
+					"target_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_point_bonuses_target_type",
-				"columns": ["target_type"],
+				"columns": [
+					"target_type"
+				],
 				"unique": false
 			}
 		]
@@ -4841,27 +5305,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_grand_prix_quest_series_grand_prixes_id",
-				"columns": ["grand_prixes_id"],
+				"columns": [
+					"grand_prixes_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_quest_series_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_quest_series_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_quest_series_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_quest_series_play_limit_count",
-				"columns": ["play_limit_count"],
+				"columns": [
+					"play_limit_count"
+				],
 				"unique": false
 			}
 		]
@@ -4938,47 +5412,65 @@
 		"indexes": [
 			{
 				"name": "idx_master_grand_prix_quest_stages_grand_prix_series_id",
-				"columns": ["grand_prix_series_id"],
+				"columns": [
+					"grand_prix_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_quest_stages_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_quest_stages_live_stages_id",
-				"columns": ["live_stages_id"],
+				"columns": [
+					"live_stages_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_quest_stages_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_quest_stages_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_quest_stages_quest_musics_detail",
-				"columns": ["quest_musics_detail"],
+				"columns": [
+					"quest_musics_detail"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_quest_stages_quest_musics_type",
-				"columns": ["quest_musics_type"],
+				"columns": [
+					"quest_musics_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_quest_stages_quest_rank",
-				"columns": ["quest_rank"],
+				"columns": [
+					"quest_rank"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_quest_stages_stage_type",
-				"columns": ["stage_type"],
+				"columns": [
+					"stage_type"
+				],
 				"unique": false
 			}
 		]
@@ -5027,27 +5519,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_grand_prix_reward_datas_grand_prix_rewards_id",
-				"columns": ["grand_prix_rewards_id"],
+				"columns": [
+					"grand_prix_rewards_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_reward_datas_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_reward_datas_reward_item_id",
-				"columns": ["reward_item_id"],
+				"columns": [
+					"reward_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_reward_datas_reward_num",
-				"columns": ["reward_num"],
+				"columns": [
+					"reward_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_reward_datas_reward_type",
-				"columns": ["reward_type"],
+				"columns": [
+					"reward_type"
+				],
 				"unique": false
 			}
 		]
@@ -5103,32 +5605,44 @@
 		"indexes": [
 			{
 				"name": "idx_master_grand_prix_rewards_grand_prix_reward_type",
-				"columns": ["grand_prix_reward_type"],
+				"columns": [
+					"grand_prix_reward_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_rewards_grand_prixes_id",
-				"columns": ["grand_prixes_id"],
+				"columns": [
+					"grand_prixes_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_rewards_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_rewards_is_display",
-				"columns": ["is_display"],
+				"columns": [
+					"is_display"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_rewards_max_target_num",
-				"columns": ["max_target_num"],
+				"columns": [
+					"max_target_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_rewards_min_target_num",
-				"columns": ["min_target_num"],
+				"columns": [
+					"min_target_num"
+				],
 				"unique": false
 			}
 		]
@@ -5177,27 +5691,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_grand_prix_rhythm_game_series_grand_prixes_id",
-				"columns": ["grand_prixes_id"],
+				"columns": [
+					"grand_prixes_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_rhythm_game_series_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_rhythm_game_series_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_rhythm_game_series_quest_musics_detail",
-				"columns": ["quest_musics_detail"],
+				"columns": [
+					"quest_musics_detail"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_grand_prix_rhythm_game_series_quest_musics_type",
-				"columns": ["quest_musics_type"],
+				"columns": [
+					"quest_musics_type"
+				],
 				"unique": false
 			}
 		]
@@ -5330,87 +5854,121 @@
 		"indexes": [
 			{
 				"name": "idx_master_item_exchanges_category_list_id",
-				"columns": ["category_list_id"],
+				"columns": [
+					"category_list_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_display_condition_value",
-				"columns": ["display_condition_value"],
+				"columns": [
+					"display_condition_value"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_display_conditions",
-				"columns": ["display_conditions"],
+				"columns": [
+					"display_conditions"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_item_exchange_category_id",
-				"columns": ["item_exchange_category_id"],
+				"columns": [
+					"item_exchange_category_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_material_item_id",
-				"columns": ["material_item_id"],
+				"columns": [
+					"material_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_material_item_num",
-				"columns": ["material_item_num"],
+				"columns": [
+					"material_item_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_material_item_type",
-				"columns": ["material_item_type"],
+				"columns": [
+					"material_item_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_product_item_id",
-				"columns": ["product_item_id"],
+				"columns": [
+					"product_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_product_item_num",
-				"columns": ["product_item_num"],
+				"columns": [
+					"product_item_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_product_item_type",
-				"columns": ["product_item_type"],
+				"columns": [
+					"product_item_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_reset_type",
-				"columns": ["reset_type"],
+				"columns": [
+					"reset_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_unlock_condition_value",
-				"columns": ["unlock_condition_value"],
+				"columns": [
+					"unlock_condition_value"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_exchanges_unlock_conditions",
-				"columns": ["unlock_conditions"],
+				"columns": [
+					"unlock_conditions"
+				],
 				"unique": false
 			}
 		]
@@ -5438,12 +5996,16 @@
 		"indexes": [
 			{
 				"name": "idx_master_item_sources_items_id",
-				"columns": ["items_id"],
+				"columns": [
+					"items_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_item_sources_standard_quest_stages_id",
-				"columns": ["standard_quest_stages_id"],
+				"columns": [
+					"standard_quest_stages_id"
+				],
 				"unique": false
 			}
 		]
@@ -5520,47 +6082,65 @@
 		"indexes": [
 			{
 				"name": "idx_master_items_description",
-				"columns": ["description"],
+				"columns": [
+					"description"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_items_effect_value",
-				"columns": ["effect_value"],
+				"columns": [
+					"effect_value"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_items_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_items_item_category",
-				"columns": ["item_category"],
+				"columns": [
+					"item_category"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_items_item_type",
-				"columns": ["item_type"],
+				"columns": [
+					"item_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_items_limit_num",
-				"columns": ["limit_num"],
+				"columns": [
+					"limit_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_items_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_items_rarity",
-				"columns": ["rarity"],
+				"columns": [
+					"rarity"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_items_requestable_num",
-				"columns": ["requestable_num"],
+				"columns": [
+					"requestable_num"
+				],
 				"unique": false
 			}
 		]
@@ -5609,27 +6189,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_limit_break_material_convert_rate_limit_break_material_num",
-				"columns": ["limit_break_material_num"],
+				"columns": [
+					"limit_break_material_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_limit_break_material_convert_rate_limit_break_material_rarity",
-				"columns": ["limit_break_material_rarity"],
+				"columns": [
+					"limit_break_material_rarity"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_limit_break_material_convert_rate_product_item_id",
-				"columns": ["product_item_id"],
+				"columns": [
+					"product_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_limit_break_material_convert_rate_product_item_num",
-				"columns": ["product_item_num"],
+				"columns": [
+					"product_item_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_limit_break_material_convert_rate_product_item_type",
-				"columns": ["product_item_type"],
+				"columns": [
+					"product_item_type"
+				],
 				"unique": false
 			}
 		]
@@ -5664,17 +6254,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_limit_break_material_rate_card_series_id",
-				"columns": ["card_series_id"],
+				"columns": [
+					"card_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_limit_break_material_rate_limit_break_material_id",
-				"columns": ["limit_break_material_id"],
+				"columns": [
+					"limit_break_material_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_limit_break_material_rate_limit_break_material_quantity",
-				"columns": ["limit_break_material_quantity"],
+				"columns": [
+					"limit_break_material_quantity"
+				],
 				"unique": false
 			}
 		]
@@ -5730,32 +6326,44 @@
 		"indexes": [
 			{
 				"name": "idx_master_login_bonus_reward_datas_day_count",
-				"columns": ["day_count"],
+				"columns": [
+					"day_count"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_login_bonus_reward_datas_login_bonus_reward_series_id",
-				"columns": ["login_bonus_reward_series_id"],
+				"columns": [
+					"login_bonus_reward_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_login_bonus_reward_datas_reward_id",
-				"columns": ["reward_id"],
+				"columns": [
+					"reward_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_login_bonus_reward_datas_reward_num",
-				"columns": ["reward_num"],
+				"columns": [
+					"reward_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_login_bonus_reward_datas_reward_text_id",
-				"columns": ["reward_text_id"],
+				"columns": [
+					"reward_text_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_login_bonus_reward_datas_reward_type",
-				"columns": ["reward_type"],
+				"columns": [
+					"reward_type"
+				],
 				"unique": false
 			}
 		]
@@ -5809,32 +6417,44 @@
 		"indexes": [
 			{
 				"name": "idx_master_login_bonuses_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_login_bonuses_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_login_bonuses_login_bonus_reward_series_id",
-				"columns": ["login_bonus_reward_series_id"],
+				"columns": [
+					"login_bonus_reward_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_login_bonuses_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_login_bonuses_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_login_bonuses___row_index",
-				"columns": ["__row_index"],
+				"columns": [
+					"__row_index"
+				],
 				"unique": false
 			}
 		]
@@ -5869,17 +6489,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_member_fan_levels_cumulative_experience",
-				"columns": ["cumulative_experience"],
+				"columns": [
+					"cumulative_experience"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_member_fan_levels_experience",
-				"columns": ["experience"],
+				"columns": [
+					"experience"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_member_fan_levels_member_fan_level",
-				"columns": ["member_fan_level"],
+				"columns": [
+					"member_fan_level"
+				],
 				"unique": false
 			}
 		]
@@ -5942,37 +6568,51 @@
 		"indexes": [
 			{
 				"name": "idx_master_message_cards_back_ground_color_code",
-				"columns": ["back_ground_color_code"],
+				"columns": [
+					"back_ground_color_code"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_message_cards_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_message_cards_is_message_text_bold",
-				"columns": ["is_message_text_bold"],
+				"columns": [
+					"is_message_text_bold"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_message_cards_message_length_limit",
-				"columns": ["message_length_limit"],
+				"columns": [
+					"message_length_limit"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_message_cards_message_text_color_code",
-				"columns": ["message_text_color_code"],
+				"columns": [
+					"message_text_color_code"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_message_cards_message_text_size",
-				"columns": ["message_text_size"],
+				"columns": [
+					"message_text_size"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_message_cards_name_color_code",
-				"columns": ["name_color_code"],
+				"columns": [
+					"name_color_code"
+				],
 				"unique": false
 			}
 		]
@@ -6035,37 +6675,51 @@
 		"indexes": [
 			{
 				"name": "idx_master_mission_achieve_rewards_achieve_mark_num",
-				"columns": ["achieve_mark_num"],
+				"columns": [
+					"achieve_mark_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_mission_achieve_rewards_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_mission_achieve_rewards_items_id",
-				"columns": ["items_id"],
+				"columns": [
+					"items_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_mission_achieve_rewards_mission_type",
-				"columns": ["mission_type"],
+				"columns": [
+					"mission_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_mission_achieve_rewards_reward_num",
-				"columns": ["reward_num"],
+				"columns": [
+					"reward_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_mission_achieve_rewards_reward_type",
-				"columns": ["reward_type"],
+				"columns": [
+					"reward_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_mission_achieve_rewards_sort_order",
-				"columns": ["sort_order"],
+				"columns": [
+					"sort_order"
+				],
 				"unique": false
 			}
 		]
@@ -6121,32 +6775,44 @@
 		"indexes": [
 			{
 				"name": "idx_master_mission_rewards_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_mission_rewards_items_id",
-				"columns": ["items_id"],
+				"columns": [
+					"items_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_mission_rewards_missions_id",
-				"columns": ["missions_id"],
+				"columns": [
+					"missions_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_mission_rewards_reward_category",
-				"columns": ["reward_category"],
+				"columns": [
+					"reward_category"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_mission_rewards_reward_num",
-				"columns": ["reward_num"],
+				"columns": [
+					"reward_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_mission_rewards_reward_type",
-				"columns": ["reward_type"],
+				"columns": [
+					"reward_type"
+				],
 				"unique": false
 			}
 		]
@@ -6244,62 +6910,86 @@
 		"indexes": [
 			{
 				"name": "idx_master_missions_description",
-				"columns": ["description"],
+				"columns": [
+					"description"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_missions_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_missions_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_missions_mission_condition_detail",
-				"columns": ["mission_condition_detail"],
+				"columns": [
+					"mission_condition_detail"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_missions_mission_condition_num",
-				"columns": ["mission_condition_num"],
+				"columns": [
+					"mission_condition_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_missions_mission_condition_type",
-				"columns": ["mission_condition_type"],
+				"columns": [
+					"mission_condition_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_missions_mission_type",
-				"columns": ["mission_type"],
+				"columns": [
+					"mission_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_missions_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_missions_open_type",
-				"columns": ["open_type"],
+				"columns": [
+					"open_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_missions_sort_order",
-				"columns": ["sort_order"],
+				"columns": [
+					"sort_order"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_missions_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_missions_transition_contents_id",
-				"columns": ["transition_contents_id"],
+				"columns": [
+					"transition_contents_id"
+				],
 				"unique": false
 			}
 		]
@@ -6355,32 +7045,44 @@
 		"indexes": [
 			{
 				"name": "idx_master_music_drop_reward_details_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_drop_reward_details_music_drop_rewards_id",
-				"columns": ["music_drop_rewards_id"],
+				"columns": [
+					"music_drop_rewards_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_drop_reward_details_odds",
-				"columns": ["odds"],
+				"columns": [
+					"odds"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_drop_reward_details_reward_item_id",
-				"columns": ["reward_item_id"],
+				"columns": [
+					"reward_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_drop_reward_details_reward_num",
-				"columns": ["reward_num"],
+				"columns": [
+					"reward_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_drop_reward_details_reward_type",
-				"columns": ["reward_type"],
+				"columns": [
+					"reward_type"
+				],
 				"unique": false
 			}
 		]
@@ -6415,17 +7117,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_music_drop_rewards_drop_reward_series_id",
-				"columns": ["drop_reward_series_id"],
+				"columns": [
+					"drop_reward_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_drop_rewards_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_drop_rewards_music_drop_reward_odds",
-				"columns": ["music_drop_reward_odds"],
+				"columns": [
+					"music_drop_reward_odds"
+				],
 				"unique": false
 			}
 		]
@@ -6474,27 +7182,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_music_learning_quest_series_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_learning_quest_series_ex_release_conditions_level",
-				"columns": ["ex_release_conditions_level"],
+				"columns": [
+					"ex_release_conditions_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_learning_quest_series_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_learning_quest_series_musics_id",
-				"columns": ["musics_id"],
+				"columns": [
+					"musics_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_learning_quest_series_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -6571,47 +7289,65 @@
 		"indexes": [
 			{
 				"name": "idx_master_music_learning_quest_stages_gain_music_exp",
-				"columns": ["gain_music_exp"],
+				"columns": [
+					"gain_music_exp"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_learning_quest_stages_gain_style_point",
-				"columns": ["gain_style_point"],
+				"columns": [
+					"gain_style_point"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_learning_quest_stages_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_learning_quest_stages_learning_live_series_id",
-				"columns": ["learning_live_series_id"],
+				"columns": [
+					"learning_live_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_learning_quest_stages_quest_level",
-				"columns": ["quest_level"],
+				"columns": [
+					"quest_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_learning_quest_stages_quest_musics_detail",
-				"columns": ["quest_musics_detail"],
+				"columns": [
+					"quest_musics_detail"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_learning_quest_stages_quest_musics_type",
-				"columns": ["quest_musics_type"],
+				"columns": [
+					"quest_musics_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_learning_quest_stages_quest_rank",
-				"columns": ["quest_rank"],
+				"columns": [
+					"quest_rank"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_learning_quest_stages_use_num",
-				"columns": ["use_num"],
+				"columns": [
+					"use_num"
+				],
 				"unique": false
 			}
 		]
@@ -6653,103 +7389,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_music_levels_cumulative_experience",
-				"columns": ["cumulative_experience"],
+				"columns": [
+					"cumulative_experience"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_levels_experience",
-				"columns": ["experience"],
+				"columns": [
+					"experience"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_levels_experience_type",
-				"columns": ["experience_type"],
+				"columns": [
+					"experience_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_levels_level",
-				"columns": ["level"],
-				"unique": false
-			}
-		]
-	},
-	{
-		"tableLabel": "musicscorerewards.tsv",
-		"databaseTableName": "master_music_score_rewards",
-		"columns": [
-			{
-				"source": "field",
-				"fieldCrc": 3753029304,
-				"columnName": "score_reward_condition_value1",
-				"type": "INTEGER",
-				"binaryTypeCode": 51
-			},
-			{
-				"source": "field",
-				"fieldCrc": 1186725634,
-				"columnName": "score_reward_condition_value2",
-				"type": "INTEGER",
-				"binaryTypeCode": 51
-			},
-			{
-				"source": "field",
-				"fieldCrc": 834457492,
-				"columnName": "score_reward_condition_value3",
-				"type": "INTEGER",
-				"binaryTypeCode": 51
-			},
-			{
-				"source": "field",
-				"fieldCrc": 2950191671,
-				"columnName": "score_reward_condition_value4",
-				"type": "INTEGER",
-				"binaryTypeCode": 51
-			},
-			{
-				"source": "field",
-				"fieldCrc": 3032805824,
-				"columnName": "score_reward_series_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 3330181609,
-				"columnName": "score_reward_type",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			}
-		],
-		"primaryKey": [],
-		"indexes": [
-			{
-				"name": "idx_master_music_score_rewards_score_reward_condition_value1",
-				"columns": ["score_reward_condition_value1"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_music_score_rewards_score_reward_condition_value2",
-				"columns": ["score_reward_condition_value2"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_music_score_rewards_score_reward_condition_value3",
-				"columns": ["score_reward_condition_value3"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_music_score_rewards_score_reward_condition_value4",
-				"columns": ["score_reward_condition_value4"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_music_score_rewards_score_reward_series_id",
-				"columns": ["score_reward_series_id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_music_score_rewards_score_reward_type",
-				"columns": ["score_reward_type"],
+				"columns": [
+					"level"
+				],
 				"unique": false
 			}
 		]
@@ -6876,105 +7539,127 @@
 				"columnName": "normal_max_combo",
 				"type": "INTEGER",
 				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 959636584,
-				"columnName": "score_reward_series_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
 			}
 		],
 		"primaryKey": [],
 		"indexes": [
 			{
 				"name": "idx_master_music_scores_expert_drop_reward_series_id",
-				"columns": ["expert_drop_reward_series_id"],
+				"columns": [
+					"expert_drop_reward_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_expert_gain_music_exp",
-				"columns": ["expert_gain_music_exp"],
+				"columns": [
+					"expert_gain_music_exp"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_expert_level",
-				"columns": ["expert_level"],
+				"columns": [
+					"expert_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_expert_max_combo",
-				"columns": ["expert_max_combo"],
+				"columns": [
+					"expert_max_combo"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_hard_drop_reward_series_id",
-				"columns": ["hard_drop_reward_series_id"],
+				"columns": [
+					"hard_drop_reward_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_hard_gain_music_exp",
-				"columns": ["hard_gain_music_exp"],
+				"columns": [
+					"hard_gain_music_exp"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_hard_level",
-				"columns": ["hard_level"],
+				"columns": [
+					"hard_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_hard_max_combo",
-				"columns": ["hard_max_combo"],
+				"columns": [
+					"hard_max_combo"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_master_drop_reward_series_id",
-				"columns": ["master_drop_reward_series_id"],
+				"columns": [
+					"master_drop_reward_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_master_gain_music_exp",
-				"columns": ["master_gain_music_exp"],
+				"columns": [
+					"master_gain_music_exp"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_master_level",
-				"columns": ["master_level"],
+				"columns": [
+					"master_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_master_max_combo",
-				"columns": ["master_max_combo"],
+				"columns": [
+					"master_max_combo"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_normal_drop_reward_series_id",
-				"columns": ["normal_drop_reward_series_id"],
+				"columns": [
+					"normal_drop_reward_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_normal_gain_music_exp",
-				"columns": ["normal_gain_music_exp"],
+				"columns": [
+					"normal_gain_music_exp"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_normal_level",
-				"columns": ["normal_level"],
+				"columns": [
+					"normal_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_music_scores_normal_max_combo",
-				"columns": ["normal_max_combo"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_music_scores_score_reward_series_id",
-				"columns": ["score_reward_series_id"],
+				"columns": [
+					"normal_max_combo"
+				],
 				"unique": false
 			}
 		]
@@ -6999,13 +7684,6 @@
 			},
 			{
 				"source": "field",
-				"fieldCrc": 818211514,
-				"columnName": "fever_section_no",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
 				"fieldCrc": 2393079868,
 				"columnName": "generations_id",
 				"type": "INTEGER",
@@ -7027,13 +7705,6 @@
 			},
 			{
 				"source": "field",
-				"fieldCrc": 2807556207,
-				"columnName": "music_type",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
 				"fieldCrc": 792519,
 				"columnName": "sound_id",
 				"type": "INTEGER",
@@ -7051,47 +7722,51 @@
 		"indexes": [
 			{
 				"name": "idx_master_musics_center_character_id",
-				"columns": ["center_character_id"],
+				"columns": [
+					"center_character_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_musics_end_time",
-				"columns": ["end_time"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_musics_fever_section_no",
-				"columns": ["fever_section_no"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_musics_generations_id",
-				"columns": ["generations_id"],
+				"columns": [
+					"generations_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_musics_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_musics_music_score_release_time",
-				"columns": ["music_score_release_time"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_musics_music_type",
-				"columns": ["music_type"],
+				"columns": [
+					"music_score_release_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_musics_sound_id",
-				"columns": ["sound_id"],
+				"columns": [
+					"sound_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_musics_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -7119,12 +7794,16 @@
 		"indexes": [
 			{
 				"name": "idx_master_petal_coin_exchange_rate_petal_coin_quantity",
-				"columns": ["petal_coin_quantity"],
+				"columns": [
+					"petal_coin_quantity"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_petal_coin_exchange_rate_rarity",
-				"columns": ["rarity"],
+				"columns": [
+					"rarity"
+				],
 				"unique": false
 			}
 		]
@@ -7166,22 +7845,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_petal_exchange_rates_exchange_limit_lower",
-				"columns": ["exchange_limit_lower"],
+				"columns": [
+					"exchange_limit_lower"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_petal_exchange_rates_exchange_limit_upper",
-				"columns": ["exchange_limit_upper"],
+				"columns": [
+					"exchange_limit_upper"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_petal_exchange_rates_price",
-				"columns": ["price"],
+				"columns": [
+					"price"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_petal_exchange_rates_rarity",
-				"columns": ["rarity"],
+				"columns": [
+					"rarity"
+				],
 				"unique": false
 			}
 		]
@@ -7209,12 +7896,16 @@
 		"indexes": [
 			{
 				"name": "idx_master_present_texts_description",
-				"columns": ["description"],
+				"columns": [
+					"description"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_present_texts_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			}
 		]
@@ -7249,17 +7940,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_quest_sections_quest_stages_id",
-				"columns": ["quest_stages_id"],
+				"columns": [
+					"quest_stages_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_quest_sections_section_no",
-				"columns": ["section_no"],
+				"columns": [
+					"section_no"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_quest_sections_section_skills_id",
-				"columns": ["section_skills_id"],
+				"columns": [
+					"section_skills_id"
+				],
 				"unique": false
 			}
 		]
@@ -7294,17 +7991,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_raid_events_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_raid_events_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_raid_events_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -7346,22 +8049,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_rhythm_game_class_datas_goal_count",
-				"columns": ["goal_count"],
+				"columns": [
+					"goal_count"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_class_datas_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_class_datas_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_class_datas_rhythm_game_condition_type",
-				"columns": ["rhythm_game_condition_type"],
+				"columns": [
+					"rhythm_game_condition_type"
+				],
 				"unique": false
 			}
 		]
@@ -7410,153 +8121,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_rhythm_game_class_mission_rewards_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_class_mission_rewards_reward_item_id",
-				"columns": ["reward_item_id"],
+				"columns": [
+					"reward_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_class_mission_rewards_reward_num",
-				"columns": ["reward_num"],
+				"columns": [
+					"reward_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_class_mission_rewards_reward_type",
-				"columns": ["reward_type"],
+				"columns": [
+					"reward_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_class_mission_rewards_rhythm_game_class_datas_id",
-				"columns": ["rhythm_game_class_datas_id"],
-				"unique": false
-			}
-		]
-	},
-	{
-		"tableLabel": "rhythmgameskillconditions.tsv",
-		"databaseTableName": "master_rhythm_game_skill_conditions",
-		"columns": [
-			{
-				"source": "field",
-				"fieldCrc": 1680422261,
-				"columnName": "id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 3016985190,
-				"columnName": "rhythm_game_skill_condition_type",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 4213901800,
-				"columnName": "rhythm_game_skill_condition_value",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 3036675918,
-				"columnName": "rhythm_game_skill_condition_value2",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			}
-		],
-		"primaryKey": [],
-		"indexes": [
-			{
-				"name": "idx_master_rhythm_game_skill_conditions_id",
-				"columns": ["id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_rhythm_game_skill_conditions_rhythm_game_skill_condition_type",
-				"columns": ["rhythm_game_skill_condition_type"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_rhythm_game_skill_conditions_rhythm_game_skill_condition_value",
-				"columns": ["rhythm_game_skill_condition_value"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_rhythm_game_skill_conditions_rhythm_game_skill_condition_value2",
-				"columns": ["rhythm_game_skill_condition_value2"],
-				"unique": false
-			}
-		]
-	},
-	{
-		"tableLabel": "rhythmgameskilleffects.tsv",
-		"databaseTableName": "master_rhythm_game_skill_effects",
-		"columns": [
-			{
-				"source": "field",
-				"fieldCrc": 2547998303,
-				"columnName": "id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 2495643711,
-				"columnName": "rhythm_game_skill_effect_type",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 3921408946,
-				"columnName": "rhythm_game_skill_effect_value",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 1062459230,
-				"columnName": "rhythm_game_skill_effect_value2",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 746044428,
-				"columnName": "target_ids",
-				"type": "TEXT",
-				"binaryTypeCode": 16
-			}
-		],
-		"primaryKey": [],
-		"indexes": [
-			{
-				"name": "idx_master_rhythm_game_skill_effects_id",
-				"columns": ["id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_rhythm_game_skill_effects_rhythm_game_skill_effect_type",
-				"columns": ["rhythm_game_skill_effect_type"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_rhythm_game_skill_effects_rhythm_game_skill_effect_value",
-				"columns": ["rhythm_game_skill_effect_value"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_rhythm_game_skill_effects_rhythm_game_skill_effect_value2",
-				"columns": ["rhythm_game_skill_effect_value2"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_rhythm_game_skill_effects_target_ids",
-				"columns": ["target_ids"],
+				"columns": [
+					"rhythm_game_class_datas_id"
+				],
 				"unique": false
 			}
 		]
@@ -7598,22 +8193,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_rhythm_game_skill_lv_up_item_details_cost_items_id",
-				"columns": ["cost_items_id"],
+				"columns": [
+					"cost_items_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_skill_lv_up_item_details_cost_num",
-				"columns": ["cost_num"],
+				"columns": [
+					"cost_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_skill_lv_up_item_details_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_skill_lv_up_item_details_item_detail_series_id",
-				"columns": ["item_detail_series_id"],
+				"columns": [
+					"item_detail_series_id"
+				],
 				"unique": false
 			}
 		]
@@ -7648,17 +8251,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_rhythm_game_skill_lv_up_items_item_detail_series_id",
-				"columns": ["item_detail_series_id"],
+				"columns": [
+					"item_detail_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_skill_lv_up_items_item_series_id",
-				"columns": ["item_series_id"],
+				"columns": [
+					"item_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_skill_lv_up_items_skill_level",
-				"columns": ["skill_level"],
+				"columns": [
+					"skill_level"
+				],
 				"unique": false
 			}
 		]
@@ -7667,41 +8276,6 @@
 		"tableLabel": "rhythmgameskills.tsv",
 		"databaseTableName": "master_rhythm_game_skills",
 		"columns": [
-			{
-				"source": "field",
-				"fieldCrc": 375689231,
-				"columnName": "consume_ap",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 3990449066,
-				"columnName": "id",
-				"type": "INTEGER",
-				"binaryTypeCode": 51
-			},
-			{
-				"source": "field",
-				"fieldCrc": 2468244485,
-				"columnName": "order_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 3011682024,
-				"columnName": "rhythm_game_skill_condition_ids",
-				"type": "TEXT",
-				"binaryTypeCode": 16
-			},
-			{
-				"source": "field",
-				"fieldCrc": 2469065242,
-				"columnName": "rhythm_game_skill_effect_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
 			{
 				"source": "field",
 				"fieldCrc": 1703228670,
@@ -7720,38 +8294,17 @@
 		"primaryKey": [],
 		"indexes": [
 			{
-				"name": "idx_master_rhythm_game_skills_consume_ap",
-				"columns": ["consume_ap"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_rhythm_game_skills_id",
-				"columns": ["id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_rhythm_game_skills_order_id",
-				"columns": ["order_id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_rhythm_game_skills_rhythm_game_skill_condition_ids",
-				"columns": ["rhythm_game_skill_condition_ids"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_rhythm_game_skills_rhythm_game_skill_effect_id",
-				"columns": ["rhythm_game_skill_effect_id"],
-				"unique": false
-			},
-			{
 				"name": "idx_master_rhythm_game_skills_rhythm_game_skill_series_id",
-				"columns": ["rhythm_game_skill_series_id"],
+				"columns": [
+					"rhythm_game_skill_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_rhythm_game_skills_skill_level",
-				"columns": ["skill_level"],
+				"columns": [
+					"skill_level"
+				],
 				"unique": false
 			}
 		]
@@ -7793,22 +8346,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_season_fan_levels_cumulative_experience",
-				"columns": ["cumulative_experience"],
+				"columns": [
+					"cumulative_experience"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_season_fan_levels_experience",
-				"columns": ["experience"],
+				"columns": [
+					"experience"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_season_fan_levels_season_fan_level",
-				"columns": ["season_fan_level"],
+				"columns": [
+					"season_fan_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_season_fan_levels_seasons_id",
-				"columns": ["seasons_id"],
+				"columns": [
+					"seasons_id"
+				],
 				"unique": false
 			}
 		]
@@ -7857,27 +8418,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_seasons_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_seasons_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_seasons_is_season_fan_lv",
-				"columns": ["is_season_fan_lv"],
+				"columns": [
+					"is_season_fan_lv"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_seasons_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_seasons_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -7926,27 +8497,37 @@
 		"indexes": [
 			{
 				"name": "idx_master_select_ticket_exchange_rate_exchange_item_id",
-				"columns": ["exchange_item_id"],
+				"columns": [
+					"exchange_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_select_ticket_exchange_rate_exchange_item_quantity",
-				"columns": ["exchange_item_quantity"],
+				"columns": [
+					"exchange_item_quantity"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_select_ticket_exchange_rate_exchange_item_type",
-				"columns": ["exchange_item_type"],
+				"columns": [
+					"exchange_item_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_select_ticket_exchange_rate_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_select_ticket_exchange_rate_select_ticket_series_id",
-				"columns": ["select_ticket_series_id"],
+				"columns": [
+					"select_ticket_series_id"
+				],
 				"unique": false
 			}
 		]
@@ -7955,6 +8536,20 @@
 		"tableLabel": "selectticketseries.tsv",
 		"databaseTableName": "master_select_ticket_series",
 		"columns": [
+			{
+				"source": "field",
+				"fieldCrc": 1252312373,
+				"columnName": "bg_type",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 797415893,
+				"columnName": "description",
+				"type": "TEXT",
+				"binaryTypeCode": 16
+			},
 			{
 				"source": "field",
 				"fieldCrc": 1943840872,
@@ -7971,8 +8566,22 @@
 			},
 			{
 				"source": "field",
+				"fieldCrc": 1891817610,
+				"columnName": "exchange_ticket_name",
+				"type": "TEXT",
+				"binaryTypeCode": 16
+			},
+			{
+				"source": "field",
 				"fieldCrc": 3516945460,
 				"columnName": "id",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 3162985121,
+				"columnName": "is_visible_end_time",
 				"type": "INTEGER",
 				"binaryTypeCode": 32
 			},
@@ -7987,23 +8596,59 @@
 		"primaryKey": [],
 		"indexes": [
 			{
+				"name": "idx_master_select_ticket_series_bg_type",
+				"columns": [
+					"bg_type"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_select_ticket_series_description",
+				"columns": [
+					"description"
+				],
+				"unique": false
+			},
+			{
 				"name": "idx_master_select_ticket_series_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_select_ticket_series_exchange_ticket_id",
-				"columns": ["exchange_ticket_id"],
+				"columns": [
+					"exchange_ticket_id"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_select_ticket_series_exchange_ticket_name",
+				"columns": [
+					"exchange_ticket_name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_select_ticket_series_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_select_ticket_series_is_visible_end_time",
+				"columns": [
+					"is_visible_end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_select_ticket_series_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -8045,22 +8690,30 @@
 		"indexes": [
 			{
 				"name": "idx_master_shops_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_shops_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_shops_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_shops_shop_type",
-				"columns": ["shop_type"],
+				"columns": [
+					"shop_type"
+				],
 				"unique": false
 			}
 		]
@@ -8144,52 +8797,72 @@
 		"indexes": [
 			{
 				"name": "idx_master_sis_ca_store_datas_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sis_ca_store_datas_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sis_ca_store_datas_is_paid_sis_ca_only",
-				"columns": ["is_paid_sis_ca_only"],
+				"columns": [
+					"is_paid_sis_ca_only"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sis_ca_store_datas_item_id",
-				"columns": ["item_id"],
+				"columns": [
+					"item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sis_ca_store_datas_item_num",
-				"columns": ["item_num"],
+				"columns": [
+					"item_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sis_ca_store_datas_item_type",
-				"columns": ["item_type"],
+				"columns": [
+					"item_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sis_ca_store_datas_limit_num",
-				"columns": ["limit_num"],
+				"columns": [
+					"limit_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sis_ca_store_datas_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sis_ca_store_datas_price",
-				"columns": ["price"],
+				"columns": [
+					"price"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sis_ca_store_datas_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -8259,42 +8932,58 @@
 		"indexes": [
 			{
 				"name": "idx_master_standard_quest_areas_description",
-				"columns": ["description"],
+				"columns": [
+					"description"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_areas_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_areas_generations_id",
-				"columns": ["generations_id"],
+				"columns": [
+					"generations_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_areas_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_areas_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_areas_number",
-				"columns": ["number"],
+				"columns": [
+					"number"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_areas_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_areas_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -8420,82 +9109,114 @@
 		"indexes": [
 			{
 				"name": "idx_master_standard_quest_stages_description",
-				"columns": ["description"],
+				"columns": [
+					"description"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_gain_style_point",
-				"columns": ["gain_style_point"],
+				"columns": [
+					"gain_style_point"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_live_stages_id",
-				"columns": ["live_stages_id"],
+				"columns": [
+					"live_stages_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_quest_level",
-				"columns": ["quest_level"],
+				"columns": [
+					"quest_level"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_quest_musics_detail",
-				"columns": ["quest_musics_detail"],
+				"columns": [
+					"quest_musics_detail"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_quest_musics_type",
-				"columns": ["quest_musics_type"],
+				"columns": [
+					"quest_musics_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_score1",
-				"columns": ["score1"],
+				"columns": [
+					"score1"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_score2",
-				"columns": ["score2"],
+				"columns": [
+					"score2"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_score3",
-				"columns": ["score3"],
+				"columns": [
+					"score3"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_stage_type",
-				"columns": ["stage_type"],
+				"columns": [
+					"stage_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_standard_quest_areas_id",
-				"columns": ["standard_quest_areas_id"],
+				"columns": [
+					"standard_quest_areas_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_use_item",
-				"columns": ["use_item"],
+				"columns": [
+					"use_item"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_use_num",
-				"columns": ["use_num"],
+				"columns": [
+					"use_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_standard_quest_stages_use_type",
-				"columns": ["use_type"],
+				"columns": [
+					"use_type"
+				],
 				"unique": false
 			}
 		]
@@ -8565,42 +9286,58 @@
 		"indexes": [
 			{
 				"name": "idx_master_sticker_exchanges_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sticker_exchanges_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sticker_exchanges_material_item_id",
-				"columns": ["material_item_id"],
+				"columns": [
+					"material_item_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sticker_exchanges_material_item_num",
-				"columns": ["material_item_num"],
+				"columns": [
+					"material_item_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sticker_exchanges_order_id",
-				"columns": ["order_id"],
+				"columns": [
+					"order_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sticker_exchanges_product_sticker_id",
-				"columns": ["product_sticker_id"],
+				"columns": [
+					"product_sticker_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sticker_exchanges_product_sticker_num",
-				"columns": ["product_sticker_num"],
+				"columns": [
+					"product_sticker_num"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_sticker_exchanges_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			}
 		]
@@ -8712,72 +9449,100 @@
 		"indexes": [
 			{
 				"name": "idx_master_stickers_category_name",
-				"columns": ["category_name"],
+				"columns": [
+					"category_name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_category_type",
-				"columns": ["category_type"],
+				"columns": [
+					"category_type"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_characters_id",
-				"columns": ["characters_id"],
+				"columns": [
+					"characters_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_edit_requirement_text",
-				"columns": ["edit_requirement_text"],
+				"columns": [
+					"edit_requirement_text"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_edit_requirement_value",
-				"columns": ["edit_requirement_value"],
+				"columns": [
+					"edit_requirement_value"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_end_time",
-				"columns": ["end_time"],
+				"columns": [
+					"end_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_is_variant",
-				"columns": ["is_variant"],
+				"columns": [
+					"is_variant"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_name",
-				"columns": ["name"],
+				"columns": [
+					"name"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_requirement_text",
-				"columns": ["requirement_text"],
+				"columns": [
+					"requirement_text"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_requirement_value",
-				"columns": ["requirement_value"],
+				"columns": [
+					"requirement_value"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_season_id",
-				"columns": ["season_id"],
+				"columns": [
+					"season_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_start_time",
-				"columns": ["start_time"],
+				"columns": [
+					"start_time"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_stickers_text",
-				"columns": ["text"],
+				"columns": [
+					"text"
+				],
 				"unique": false
 			}
 		]
@@ -8812,17 +9577,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_style_movies_card_series_id",
-				"columns": ["card_series_id"],
+				"columns": [
+					"card_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_style_movies_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_style_movies_movie_type",
-				"columns": ["movie_type"],
+				"columns": [
+					"movie_type"
+				],
 				"unique": false
 			}
 		]
@@ -8857,140 +9628,23 @@
 		"indexes": [
 			{
 				"name": "idx_master_style_voices_card_series_id",
-				"columns": ["card_series_id"],
+				"columns": [
+					"card_series_id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_style_voices_id",
-				"columns": ["id"],
+				"columns": [
+					"id"
+				],
 				"unique": false
 			},
 			{
 				"name": "idx_master_style_voices_priority",
-				"columns": ["priority"],
-				"unique": false
-			}
-		]
-	},
-	{
-		"tableLabel": "targets.tsv",
-		"databaseTableName": "master_targets",
-		"columns": [
-			{
-				"source": "field",
-				"fieldCrc": 2367237403,
-				"columnName": "id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 3864451396,
-				"columnName": "target_type",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 773770591,
-				"columnName": "target_value",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			}
-		],
-		"primaryKey": [],
-		"indexes": [
-			{
-				"name": "idx_master_targets_id",
-				"columns": ["id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_targets_target_type",
-				"columns": ["target_type"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_targets_target_value",
-				"columns": ["target_value"],
-				"unique": false
-			}
-		]
-	},
-	{
-		"tableLabel": "unitcharacters.tsv",
-		"databaseTableName": "master_unit_characters",
-		"columns": [
-			{
-				"source": "field",
-				"fieldCrc": 3253770965,
-				"columnName": "characters_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 2158669862,
-				"columnName": "id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 2428095725,
-				"columnName": "order_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			},
-			{
-				"source": "field",
-				"fieldCrc": 921981937,
-				"columnName": "units_id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			}
-		],
-		"primaryKey": [],
-		"indexes": [
-			{
-				"name": "idx_master_unit_characters_characters_id",
-				"columns": ["characters_id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_unit_characters_id",
-				"columns": ["id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_unit_characters_order_id",
-				"columns": ["order_id"],
-				"unique": false
-			},
-			{
-				"name": "idx_master_unit_characters_units_id",
-				"columns": ["units_id"],
-				"unique": false
-			}
-		]
-	},
-	{
-		"tableLabel": "units.tsv",
-		"databaseTableName": "master_units",
-		"columns": [
-			{
-				"source": "field",
-				"fieldCrc": 3366639492,
-				"columnName": "id",
-				"type": "INTEGER",
-				"binaryTypeCode": 32
-			}
-		],
-		"primaryKey": [],
-		"indexes": [
-			{
-				"name": "idx_master_units_id",
-				"columns": ["id"],
+				"columns": [
+					"priority"
+				],
 				"unique": false
 			}
 		]
