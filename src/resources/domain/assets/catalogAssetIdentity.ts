@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { crc64 } from './crc64.ts';
+import { crc64 } from '@akaakuhub/link-like-asset-core/crc64.ts';
 
 const base32Alphabet = 'abcdefghijklmnopqrstuvwxyz234567';
 const maximumUint64 = 0xffffffffffffffffn;

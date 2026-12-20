@@ -1,10 +1,8 @@
 import { createCipheriv, createDecipheriv, createHash } from 'node:crypto';
-import {
-	decodeLz4Frame,
-	encodeUncompressedLz4Frame,
-} from '../music/chartOuterPayload.ts';
-import { crc64 } from './crc64.ts';
-import { hailstormSecret } from './hailstormSecret.ts';
+import { crc64 } from '@akaakuhub/link-like-asset-core/crc64.ts';
+import { hailstormSecret } from '@akaakuhub/link-like-asset-core/hailstormSecret.ts';
+import { decodeLz4Frame } from '@akaakuhub/link-like-asset-core/lz4Frame.ts';
+import { encodeUncompressedLz4Frame } from '../music/chartOuterPayload.ts';
 import type { ResourceVersion } from './resourceVersion.ts';
 
 const platformCrc32 = {

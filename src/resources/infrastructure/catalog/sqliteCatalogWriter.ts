@@ -1,6 +1,6 @@
 import { Database } from 'bun:sqlite';
+import { crc64 } from '@akaakuhub/link-like-asset-core/crc64.ts';
 import type { BinaryCatalogEntry } from '../../domain/assets/catalogBinary.ts';
-import { crc64 } from '../../domain/assets/crc64.ts';
 
 export type SqliteCatalogMetadata = Readonly<{
 	clientVersion: string;
