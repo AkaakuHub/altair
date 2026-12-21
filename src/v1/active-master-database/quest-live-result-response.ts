@@ -1,6 +1,7 @@
 import type { Database } from 'bun:sqlite';
 import { getQuestStageIdentityFingerprint } from '../../master-data/quest-stage-identity.ts';
 import type { UserCurrentQuestLiveState } from '../../state/user-current-quest-live-state.ts';
+import { isUserDeckDataState } from '../../state/user-deck-validator.ts';
 import type { UserLiveState } from '../../state/user-live-state.ts';
 import {
 	findUserQuestStageProgress,
@@ -28,6 +29,15 @@ export function getQuestResult(
 		currentQuestLive.stageId,
 		identityFingerprint,
 	);
+	const { deckData } = currentQuestLive;
+	const deck = {
+		deckDataId: deckData.d_deck_datas_id,
+		deckName: deckData.deck_name,
+		deckNo: deckData.deck_no,
+		generationsId: deckData.generations_id,
+		aceCard: deckData.ace_card ?? '',
+		deckCardsList: deckData.deck_cards_list,
+	};
 	recordUserQuestStageResult(
 		userLive,
 		currentQuestLive.questLiveType,
@@ -37,6 +47,7 @@ export function getQuestResult(
 		identityFingerprint === undefined || sourceMasterReleaseId === undefined
 			? undefined
 			: { sourceMasterReleaseId, identityFingerprint },
+		isUserDeckDataState(deck) ? deck : undefined,
 	);
 	return {
 		body: {

@@ -139,3 +139,52 @@ test('固定楽曲ステージで設定の任意項目を省略しても契約�
 		deck_data: {},
 	});
 });
+
+test('最高LOVEの編成はライブ開始後にデッキを変更しても維持される', async () => {
+	const { request, stage } = await prepare();
+	const query = { quest_live_type: 1, stage_id: stage.id };
+	const deck = z.object({
+		d_deck_datas_id: z.string(),
+		deck_no: z.number(),
+		generations_id: z.number(),
+		deck_cards_list: z.array(
+			z.object({ slot_no: z.number(), d_card_datas_id: z.string().optional() }),
+		),
+	});
+	const settings = z.object({
+		deck_data: z.array(deck),
+		best_love_deck: z.record(z.string(), z.unknown()),
+		best_love_musics_id: z.number(),
+	});
+	const get = async () =>
+		settings.parse(
+			await request('post', '/v1/out_quest_live/get_live_setting', query),
+		);
+	const before = await get();
+	const first = before.deck_data[0];
+	if (!first) throw new Error('Missing quest deck');
+	expect(Object.keys(before.best_love_deck)).toHaveLength(0);
+	const selected = z.object({ music_id: z.number() }).parse(
+		await request('post', '/v1/out_quest_live/set_live_setting', {
+			...query,
+			deck_id: first.d_deck_datas_id,
+		}),
+	);
+	await request('post', '/v1/in_quest_live/set_start');
+	await request('post', '/v1/user/deck/modify_deck_list', {
+		modify_deck_list: [
+			{ ...first, deck_name: '変更後', deck_cards_list: [{ slot_no: 1 }] },
+		],
+	});
+	await request('post', '/v1/in_quest_live/set_finish', {
+		score: 12345,
+		play_report: '{}',
+	});
+	await request('post', '/v1/out_quest_live/get_result');
+	const after = await get();
+	expect(after.best_love_musics_id).toBe(selected.music_id);
+	expect(after.best_love_deck).toMatchObject(first);
+	expect(
+		after.deck_data[0]?.deck_cards_list[0]?.d_card_datas_id,
+	).toBeUndefined();
+});

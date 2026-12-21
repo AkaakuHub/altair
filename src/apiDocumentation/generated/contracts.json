@@ -8004,7 +8004,45 @@
           }
         },
         "best_love_deck": {
-          "$ref": "#/components/schemas/Record_string_never_"
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Record_string_never_"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "d_deck_datas_id": {
+                  "type": "string"
+                },
+                "deck_name": {
+                  "type": "string"
+                },
+                "deck_no": {
+                  "type": "number"
+                },
+                "generations_id": {
+                  "type": "number"
+                },
+                "deck_cards_list": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UserDeckCardState"
+                  }
+                },
+                "is_change_deck_cards": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "d_deck_datas_id",
+                "deck_cards_list",
+                "deck_name",
+                "deck_no",
+                "generations_id",
+                "is_change_deck_cards"
+              ]
+            }
+          ]
         },
         "best_love_musics_id": {
           "type": "number"

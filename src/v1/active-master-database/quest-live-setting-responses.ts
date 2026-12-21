@@ -50,7 +50,11 @@ export function getQuestLiveSetting(
 		stageId,
 		getQuestStageIdentityFingerprint(database, questLiveType, stageId),
 	);
-	const bestLoveDeck: Record<string, never> = {};
+	const bestLoveDeck:
+		| ReturnType<typeof createDeckResponse>
+		| Record<string, never> = progress.bestLoveDeck
+		? createDeckResponse(progress.bestLoveDeck)
+		: {};
 	return {
 		body: {
 			quest_live_type: questLiveType,

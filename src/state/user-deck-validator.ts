@@ -14,7 +14,9 @@ export function isUserDeckState(value: unknown): value is UserDeckState {
 	);
 }
 
-function isUserDeckDataState(value: unknown): value is UserDeckDataState {
+export function isUserDeckDataState(
+	value: unknown,
+): value is UserDeckDataState {
 	return (
 		isRecord(value) &&
 		typeof value.deckDataId === 'string' &&

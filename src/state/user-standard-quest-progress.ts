@@ -58,6 +58,7 @@ export function recordUserQuestStageResult(
 	musicId: number,
 	score: number,
 	provenance?: EntityProvenance,
+	deck?: UserQuestStageProgressState['bestLoveDeck'],
 ): UserQuestStageProgressState {
 	const before = findUserQuestStageProgress(
 		userLive,
@@ -65,7 +66,9 @@ export function recordUserQuestStageResult(
 		stageId,
 		provenance?.identityFingerprint,
 	);
+	const bestLoveDeck = score > before.highScore ? deck : before.bestLoveDeck;
 	const next = {
+		...(bestLoveDeck ? { bestLoveDeck: structuredClone(bestLoveDeck) } : {}),
 		questLiveType,
 		stageId,
 		highScore: Math.max(before.highScore, score),

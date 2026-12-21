@@ -1,10 +1,12 @@
 import type { EntityIdentityFingerprint } from './entity-provenance.ts';
 
+import type { UserDeckDataState } from './user-deck-definition.ts';
 export type UserQuestStageProgressState = {
 	questLiveType: number;
 	stageId: number;
 	highScore: number;
 	bestLoveMusicId?: number;
+	bestLoveDeck?: UserDeckDataState;
 	playCount: number;
 	sourceMasterReleaseId?: string;
 	identityFingerprint?: EntityIdentityFingerprint;

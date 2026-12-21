@@ -1,4 +1,5 @@
 import { isRecord } from './json-state-utils.ts';
+import { isUserDeckDataState } from './user-deck-validator.ts';
 import type {
 	UserDreamLiveProgressState,
 	UserQuestStageProgressState,
@@ -27,6 +28,8 @@ export function isUserQuestStageProgressState(
 		typeof value.highScore === 'number' &&
 		(value.bestLoveMusicId === undefined ||
 			typeof value.bestLoveMusicId === 'number') &&
+		(value.bestLoveDeck === undefined ||
+			isUserDeckDataState(value.bestLoveDeck)) &&
 		typeof value.playCount === 'number' &&
 		isOptionalQuestStageProvenance(value)
 	);
