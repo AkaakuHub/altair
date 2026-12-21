@@ -42,6 +42,21 @@ describe('rhythm game rewards', () => {
 		]);
 	});
 
+	test('zero stamina produces no zero-quantity reward claims', () => {
+		database = createRhythmRewardDatabase();
+		const input = {
+			database,
+			musicId: 1,
+			difficulty: 3,
+			magnification: 0,
+			now: '2026-01-01T00:00:00.000Z',
+		};
+		expect(createRhythmGameDropRewards({ ...input, random: () => 0 })).toEqual(
+			[],
+		);
+		expect(calculateRhythmGameMusicMasteryExperience(input)).toBe(0);
+	});
+
 	test('uses the supplied random source for drop and detail selection', () => {
 		database = createRhythmRewardDatabase();
 		const randomValues = [0, 0.75];

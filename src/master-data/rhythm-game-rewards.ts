@@ -63,6 +63,7 @@ export function createRhythmGameDropRewards(input: {
 	random: () => number;
 }): RhythmGameReward[] {
 	const series = requireSeries(input.database, input.musicId, input.difficulty);
+	if (input.magnification === 0) return [];
 	const campaigns = getActiveRhythmGameCampaigns(input.database, input.now);
 	const itemMultiplier =
 		input.magnification *
