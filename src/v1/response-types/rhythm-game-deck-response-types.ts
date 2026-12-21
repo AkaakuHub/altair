@@ -12,3 +12,5 @@ export type RhythmGameDeckModifyRequest = {
 		deck_card_list?: JsonValue[];
 	}[];
 };
+
+export type RhythmGameDeckSetResetRequest = { deck_no: number };

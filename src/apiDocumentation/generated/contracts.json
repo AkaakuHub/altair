@@ -12120,6 +12120,17 @@
         "modify_deck_list"
       ]
     },
+    "RhythmGameDeckSetResetRequest.7a3ab5a5": {
+      "type": "object",
+      "properties": {
+        "deck_no": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "deck_no"
+      ]
+    },
     "RhythmGameDeckSetDeckNameRequest.7aee0068": {
       "type": "object",
       "properties": {
@@ -18502,6 +18513,13 @@
       "method": "post",
       "path": "/v1/rhythm_game_deck/modify_deck_list",
       "requestSchema": "RhythmGameDeckModifyRequest.c2577e03",
+      "responseSchema": "NullResponse.12f953f3",
+      "requiresSession": true
+    },
+    {
+      "method": "post",
+      "path": "/v1/rhythm_game_deck/set_reset_deck",
+      "requestSchema": "RhythmGameDeckSetResetRequest.7a3ab5a5",
       "responseSchema": "NullResponse.12f953f3",
       "requiresSession": true
     },

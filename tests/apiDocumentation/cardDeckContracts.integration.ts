@@ -119,3 +119,44 @@ test('リズムゲームのデッキ更新と名前変更はnullを返し、変�
 		name: 'Updated deck',
 	});
 });
+
+test('スクショウのリセットは指定したデッキのカードだけを外す', async () => {
+	const app = createTestApp({ requestLogEnabled: false });
+	await registerNewUser(app);
+	const request = createDocumentedRequest(app);
+	const card = cardsSchema.parse(
+		await request('post', '/v1/user/card/get_list'),
+	).user_card_data_list[0];
+	if (!card) throw Error('Missing card');
+	await request('post', '/v1/rhythm_game_deck/modify_deck_list', {
+		modify_deck_list: [1, 2].map((deck_no) => ({
+			deck_no,
+			name: String(deck_no),
+			deck_card_list: [{ slot_no: 1, d_card_datas_id: card.d_card_datas_id }],
+		})),
+	});
+	const decks = async () =>
+		z
+			.object({
+				rhythm_game_deck_list: z.array(
+					z.object({
+						name: z.string(),
+						deck_no: z.int(),
+						deck_card_list: z.array(z.unknown()),
+					}),
+				),
+			})
+			.parse(await request('post', '/v1/rhythm_game/home'))
+			.rhythm_game_deck_list;
+	const before = await decks();
+	if (!before[0]) throw Error('Missing deck');
+	expect(before[0]?.deck_card_list.length).toBe(1);
+	expect(
+		await request('post', '/v1/rhythm_game_deck/set_reset_deck', {
+			deck_no: 1,
+		}),
+	).toBeNull();
+	const after = await decks();
+	expect(after[0]).toEqual({ ...before[0], deck_card_list: [] });
+	expect(after[1]).toEqual(before[1]);
+});

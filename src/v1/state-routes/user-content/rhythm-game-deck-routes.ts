@@ -1,9 +1,10 @@
-import { Hono } from 'hono';
+import { type Context, Hono } from 'hono';
 import { projectUserCards } from '../../../application/user-owned-master-projection.ts';
 import { createUserOwnedMasterSupport } from '../../../master-data/user-owned-master-support.ts';
 import { ensureUserCards } from '../../../state/user-card-aggregate-state.ts';
 import {
 	modifyRhythmGameDeckList,
+	resetRhythmGameDeck,
 	setRhythmGameDeckName,
 } from '../../active-master-database/rhythm-game-deck-responses.ts';
 import { readJson } from '../../http/read-json.ts';
@@ -11,6 +12,7 @@ import type { NullResponse } from '../../response-types/common-response-types.ts
 import type {
 	RhythmGameDeckModifyRequest,
 	RhythmGameDeckSetDeckNameRequest,
+	RhythmGameDeckSetResetRequest,
 } from '../../response-types/rhythm-game-deck-response-types.ts';
 import {
 	apkDumpTypedEndpoint,
@@ -27,40 +29,59 @@ export function createRhythmGameDeckRoutes(
 ): Hono {
 	const app = new Hono();
 	const { defaultHeaders, respondStored } = routeContext;
+	function updateDeck(change: typeof modifyRhythmGameDeckList) {
+		return async (c: Context) => {
+			const body = await readJson(c.req.raw);
+			const user = getRequestUser(c, routeContext);
+			if (user instanceof Response) {
+				return user;
+			}
+			const live = ensureRouteUserLiveState(routeContext, user.playerId).value;
+			const userLive = { ...live };
+			const response = change(
+				body,
+				userLive,
+				new Set(
+					projectUserCards(
+						ensureUserCards(
+							routeContext.state,
+							user.playerId,
+							routeContext.userCardGetList,
+						).value,
+						createUserOwnedMasterSupport(
+							routeContext.resolveMasterDatabase(c, user),
+						),
+					).userCardDataList.map((card) => card.d_card_datas_id),
+				),
+			);
+			if (!response) {
+				return routeContext.respondError(c, 'rhythmGameDeckRequired');
+			}
+			const userLives = routeContext.state.userLives.map((row) =>
+				row === live ? userLive : row,
+			);
+			persistRouteState({
+				config: routeContext.config,
+				state: { ...routeContext.state, userLives },
+			});
+			routeContext.state.userLives = userLives;
+			return respondStored(c, defaultHeaders, response);
+		};
+	}
 	typedEndpoint<RhythmGameDeckModifyRequest, NullResponse>({
 		requiresSession: true,
 	});
-	app.post('/v1/rhythm_game_deck/modify_deck_list', async (c) => {
-		const user = getRequestUser(c, routeContext);
-		if (user instanceof Response) {
-			return user;
-		}
-		const userLive = ensureRouteUserLiveState(
-			routeContext,
-			user.playerId,
-		).value;
-		const response = modifyRhythmGameDeckList(
-			await readJson(c.req.raw),
-			userLive,
-			new Set(
-				projectUserCards(
-					ensureUserCards(
-						routeContext.state,
-						user.playerId,
-						routeContext.userCardGetList,
-					).value,
-					createUserOwnedMasterSupport(
-						routeContext.resolveMasterDatabase(c, user),
-					),
-				).userCardDataList.map((card) => card.d_card_datas_id),
-			),
-		);
-		if (!response) {
-			return routeContext.respondError(c, 'rhythmGameDeckRequired');
-		}
-		persistRouteState(routeContext);
-		return respondStored(c, defaultHeaders, response);
+	app.post(
+		'/v1/rhythm_game_deck/modify_deck_list',
+		updateDeck(modifyRhythmGameDeckList),
+	);
+	apkDumpTypedEndpoint<RhythmGameDeckSetResetRequest, NullResponse>({
+		requiresSession: true,
 	});
+	app.post(
+		'/v1/rhythm_game_deck/set_reset_deck',
+		updateDeck(resetRhythmGameDeck),
+	);
 
 	apkDumpTypedEndpoint<RhythmGameDeckSetDeckNameRequest, NullResponse>({
 		requiresSession: true,

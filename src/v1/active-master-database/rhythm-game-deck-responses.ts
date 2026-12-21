@@ -70,6 +70,34 @@ export function setRhythmGameDeckName(
 	return { body: null, statusCode: 200 };
 }
 
+export function resetRhythmGameDeck(
+	body: unknown,
+	userLive: UserLiveState,
+	visibleCardDataIds: ReadonlySet<string>,
+): EmptyStoredResponse | undefined {
+	if (
+		!isJsonRecord(body) ||
+		typeof body.deck_no !== 'number' ||
+		!Number.isSafeInteger(body.deck_no) ||
+		body.deck_no < 1 ||
+		body.deck_no > 10
+	)
+		return;
+	const deck = userLive.rhythmGameDecks.find(
+		(row) => row.deckNo === body.deck_no,
+	);
+	if (!deck) return { body: null, statusCode: 200 };
+	return modifyRhythmGameDeckList(
+		{
+			modify_deck_list: [
+				{ deck_no: deck.deckNo, name: deck.name, deck_card_list: [] },
+			],
+		},
+		userLive,
+		visibleCardDataIds,
+	);
+}
+
 function readRhythmGameDeckCardList(value: unknown): JsonValue[] {
 	if (!Array.isArray(value)) {
 		return [];
