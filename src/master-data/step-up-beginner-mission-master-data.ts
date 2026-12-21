@@ -3,7 +3,9 @@ import type { StepUpBeginnerMissionMaster } from '../state/step-up-beginner-miss
 
 type StepUpBeginnerMissionRow = {
 	id: number;
-	sort_order: number;
+	mission_condition_type: number;
+	mission_condition_detail: number;
+	mission_condition_num: number;
 };
 
 export function getStepUpBeginnerMissionsFromDatabase(
@@ -12,7 +14,7 @@ export function getStepUpBeginnerMissionsFromDatabase(
 	return database
 		.query<StepUpBeginnerMissionRow, []>(
 			[
-				'SELECT id, sort_order',
+				'SELECT id, mission_condition_type, mission_condition_detail, mission_condition_num',
 				'FROM master_missions',
 				'WHERE mission_type = 94',
 				'ORDER BY sort_order, id',
@@ -21,6 +23,9 @@ export function getStepUpBeginnerMissionsFromDatabase(
 		.all()
 		.map((row) => ({
 			missionId: row.id,
+			conditionType: row.mission_condition_type,
+			conditionDetail: row.mission_condition_detail,
+			target: row.mission_condition_num,
 		}));
 }
 

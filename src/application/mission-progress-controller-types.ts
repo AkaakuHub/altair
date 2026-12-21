@@ -3,11 +3,12 @@ import type { UserBeginnerMissionState } from '../state/beginner-mission-types.t
 import type { BeginnerMissionUserContentSource } from '../state/beginner-mission-user-content-sync.ts';
 import type { MissionGroupMaster } from '../state/mission-master.ts';
 import type { UserMissionState } from '../state/mission-types.ts';
+import type { StepUpBeginnerMissionMaster } from '../state/step-up-beginner-mission-master.ts';
 import type { UserLiveState } from '../state/user-live-state.ts';
 import type { UserQuestStageProgressState } from '../state/user-quest-progress-types.ts';
 import type { MissionProgressEvent } from './mission-progress-plan.ts';
-
 export type MissionProgressMasterSource = {
+	getStepUpMissions: () => readonly StepUpBeginnerMissionMaster[];
 	sourceMasterReleaseId?: string;
 	getMissionGroups: () => readonly MissionGroupMaster[];
 	getBeginnerMissionCategories: () => readonly BeginnerMissionCategoryMaster[];

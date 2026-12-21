@@ -42,6 +42,7 @@ export type MissionProgressPlan = {
 	beginnerTransitionId?: number | undefined;
 	dailyMissionGameDate?: string | undefined;
 	schoolStageStarTotal?: number | undefined;
+	rhythmScores?: UserLiveState['rhythmMusicScores'] | undefined;
 	rhythmGameStarTotal?: number | undefined;
 };
 
@@ -61,6 +62,7 @@ export function createMissionProgressPlan(
 			return {
 				playerId: event.playerId,
 				commonTransitionId: rhythmGameClearTransitionId,
+				rhythmScores: event.userLive?.rhythmMusicScores,
 				rhythmGameStarTotal: event.userLive
 					? calculateRhythmGameStarTotal(event.userLive)
 					: undefined,

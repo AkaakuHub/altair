@@ -8,6 +8,8 @@ import {
 	setSchoolStageStarMissionProgress,
 } from '../state/mission-star-progress-sync.ts';
 import { incrementMissionProgressByTransition } from '../state/mission-transition-progress.ts';
+import { ensureUserStepUpBeginnerMissionState } from '../state/step-up-beginner-mission-state.ts';
+import { syncStepUpRhythmProgress } from '../state/step-up-rhythm-progress.ts';
 import type { MissionProgressMasterSource } from './mission-progress-controller-types.ts';
 import type { MissionProgressPlan } from './mission-progress-plan.ts';
 
@@ -16,6 +18,15 @@ export function applyMissionProgressPlan(
 	plan: MissionProgressPlan,
 	masterSource: MissionProgressMasterSource,
 ): void {
+	if (plan.rhythmScores) {
+		const steps = masterSource.getStepUpMissions();
+		const { value } = ensureUserStepUpBeginnerMissionState(
+			state,
+			plan.playerId,
+			steps,
+		);
+		syncStepUpRhythmProgress(value, steps, plan.rhythmScores);
+	}
 	const needsCommonMission =
 		plan.dailyMissionGameDate !== undefined ||
 		plan.commonTransitionId !== undefined ||

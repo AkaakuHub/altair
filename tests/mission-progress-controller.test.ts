@@ -74,6 +74,7 @@ describe('mission progress controller', () => {
 		);
 		const controller = createMissionProgressController(state, {
 			getMissionGroups: () => missionGroups,
+			getStepUpMissions: () => [],
 			getBeginnerMissionCategories: () => beginnerMissionCategories,
 		});
 
@@ -114,6 +115,7 @@ describe('mission progress controller', () => {
 				missionGroupReadCount += 1;
 				return missionGroups;
 			},
+			getStepUpMissions: () => [],
 			getBeginnerMissionCategories: () => {
 				beginnerMissionReadCount += 1;
 				return beginnerMissionCategories;
@@ -143,6 +145,7 @@ describe('mission progress controller', () => {
 		);
 		const controller = createMissionProgressController(state, {
 			getMissionGroups: () => missionGroups,
+			getStepUpMissions: () => [],
 			getBeginnerMissionCategories: () => viewedArchiveMissionCategories,
 		});
 
