@@ -29,6 +29,7 @@ describe('rhythm game live result', () => {
 			difficulty: 2,
 			score: 500000,
 			technicalScore: 90,
+			totalNoteCount: 29,
 			judgementResults: [2, 2, 1, ...Array.from({ length: 26 }, () => 2)],
 			earnedMusicMasteryExperience: 7,
 		});
@@ -70,6 +71,7 @@ describe('rhythm game live result', () => {
 			difficulty: 4,
 			score: 0,
 			technicalScore: 12,
+			totalNoteCount: 3,
 			judgementResults: [],
 			earnedMusicMasteryExperience: 0,
 		});
@@ -85,3 +87,41 @@ describe('rhythm game live result', () => {
 		]);
 	});
 });
+
+test.each([
+	{ previous: 0, notes: [4, 5, 4], expected: 3 },
+	{ previous: 1, notes: [4, 2, 3], expected: 2 },
+	{ previous: 3, notes: [0, 1, 0], expected: 3 },
+	{ previous: 0, notes: [5, 5], expected: 1 },
+	{ previous: 0, notes: [4, 1, 4], expected: 1 },
+])(
+	'clear lamp $previous with $notes gives $expected',
+	({ previous, notes, expected }) => {
+		const result = calculateRhythmGameFinish({
+			scoreBefore: {
+				highScore: 0,
+				highScoreAchievementStatus: 0,
+				musicMasteryExperience: 0,
+				clearCount: 0,
+				totalScoreAccumulated: 0,
+				difficultyScores: [
+					{
+						difficulty: 2,
+						clear_lamp: previous,
+						best_combo: 0,
+						combo_achievement_status: 0,
+						technical_score: 0,
+					},
+				],
+			},
+			totalsBefore: { clearCount: 0, scoreAccumulated: 0, highScoreTotal: 0 },
+			difficulty: 2,
+			score: 0,
+			technicalScore: 0,
+			totalNoteCount: 3,
+			judgementResults: [...notes],
+			earnedMusicMasteryExperience: 0,
+		});
+		expect(result.difficultyScores[0]?.clear_lamp).toBe(expected);
+	},
+);

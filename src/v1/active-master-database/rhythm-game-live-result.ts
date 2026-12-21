@@ -35,6 +35,7 @@ export function calculateRhythmGameFinish(input: {
 	difficulty: number;
 	score: number;
 	technicalScore: number;
+	totalNoteCount: number;
 	judgementResults: number[];
 	earnedMusicMasteryExperience: number;
 }): RhythmGameFinishCalculation {
@@ -60,10 +61,8 @@ export function calculateRhythmGameFinish(input: {
 	);
 	const technicalScoreBefore = numericValue(difficultyEntry.technical_score);
 	const highScoreAfter = Math.max(input.scoreBefore.highScore, input.score);
-	const maxComboAfter = Math.max(
-		maxComboBefore,
-		calculateMaxCombo(input.judgementResults),
-	);
+	const combo = calculateMaxCombo(input.judgementResults);
+	const maxComboAfter = Math.max(maxComboBefore, combo);
 	const technicalScoreAfter = Math.max(
 		technicalScoreBefore,
 		input.technicalScore,
@@ -72,7 +71,20 @@ export function calculateRhythmGameFinish(input: {
 	const comboStatusAfter = comboStatus(maxComboAfter);
 	difficultyEntry.best_combo = maxComboAfter;
 	difficultyEntry.combo_achievement_status = comboStatusAfter;
-	difficultyEntry.clear_lamp = 1;
+	// APK 5.1.0 ScoreResolver.GetComboFlags / MusicScoreClearLamp
+	const full =
+		input.totalNoteCount > 0 &&
+		input.judgementResults.length === input.totalNoteCount &&
+		combo === input.totalNoteCount;
+	const lamp = full
+		? input.judgementResults.every((value) => value === 4 || value === 5)
+			? 3
+			: 2
+		: 1;
+	difficultyEntry.clear_lamp = Math.max(
+		numericValue(difficultyEntry.clear_lamp),
+		lamp,
+	);
 	difficultyEntry.technical_score = technicalScoreAfter;
 	return {
 		highScoreAfter,
