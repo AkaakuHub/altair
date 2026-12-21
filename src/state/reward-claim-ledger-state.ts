@@ -4,6 +4,7 @@ const rewardClaimKinds = [
 	'common-mission',
 	'chapter-point',
 	'beginner-mission',
+	'step-up-beginner-mission',
 	'beginner-mission-banner',
 ] as const;
 

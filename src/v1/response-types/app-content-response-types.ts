@@ -70,3 +70,12 @@ export type StepUpBeginnerMissionListResponse = {
 };
 
 export type ContentReleaseEffectResponse = { contents_id: number; status: 1 };
+
+export type StepUpBeginnerMissionSetRewardRequest = { mission_id: number };
+export type StepUpBeginnerMissionSetRewardResponse = {
+	received_reward_list: {
+		reward_type: number;
+		reward_item_id: number;
+		reward_num: number;
+	}[];
+};

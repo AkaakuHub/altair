@@ -12729,6 +12729,47 @@
         "rhythm_game_star_total_count"
       ]
     },
+    "StepUpBeginnerMissionSetRewardRequest.27fb8547": {
+      "type": "object",
+      "properties": {
+        "mission_id": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "mission_id"
+      ]
+    },
+    "StepUpBeginnerMissionSetRewardResponse.a267bb1d": {
+      "type": "object",
+      "properties": {
+        "received_reward_list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "reward_type": {
+                "type": "number"
+              },
+              "reward_item_id": {
+                "type": "number"
+              },
+              "reward_num": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "reward_item_id",
+              "reward_num",
+              "reward_type"
+            ]
+          }
+        }
+      },
+      "required": [
+        "received_reward_list"
+      ]
+    },
     "DeckListResponse.88550a51": {
       "type": "object",
       "properties": {
@@ -18497,6 +18538,13 @@
       "path": "/v1/rhythm_game_live/set_finish",
       "requestSchema": "RhythmGameFinishRequest.0481d784",
       "responseSchema": "RhythmGameFinishResponse.5ab03690",
+      "requiresSession": true
+    },
+    {
+      "method": "post",
+      "path": "/v1/step_up_beginner_mission/set_reward",
+      "requestSchema": "StepUpBeginnerMissionSetRewardRequest.27fb8547",
+      "responseSchema": "StepUpBeginnerMissionSetRewardResponse.a267bb1d",
       "requiresSession": true
     },
     {

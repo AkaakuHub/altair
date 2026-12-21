@@ -47,6 +47,7 @@ export type RouteErrorCode =
 	| 'questLiveNotStarted'
 	| 'questLiveSettingInvalid'
 	| 'rhythmGameClassMissionInvalid'
+	| 'stepUpBeginnerMissionInvalid'
 	| 'rhythmGameDeckRequired'
 	| 'rhythmGameNotStarted'
 	| 'selectTicketExchangeRateIdRequired'
@@ -265,6 +266,10 @@ const routeErrors: Record<RouteErrorCode, RouteErrorDefinition> = {
 	},
 	questLiveSettingInvalid: {
 		error: 'localify_quest_live_setting_invalid',
+		status: 400,
+	},
+	stepUpBeginnerMissionInvalid: {
+		error: 'localify_step_up_beginner_mission_invalid',
 		status: 400,
 	},
 	rhythmGameClassMissionInvalid: {

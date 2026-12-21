@@ -10,6 +10,7 @@ import { createItemRoutes } from './user-content/item-routes.ts';
 import { createRhythmGameDeckRoutes } from './user-content/rhythm-game-deck-routes.ts';
 import { createRhythmGameHomeRoutes } from './user-content/rhythm-game-home-routes.ts';
 import { createRhythmGameLiveRoutes } from './user-content/rhythm-game-live-routes.ts';
+import { createStepUpMissionRoutes } from './user-content/step-up-mission-routes.ts';
 import { createUserDeckRoutes } from './user-content/user-deck-routes.ts';
 
 export function createUserContentRoutes(routeContext: StateRouteContext): Hono {
@@ -22,6 +23,7 @@ export function createUserContentRoutes(routeContext: StateRouteContext): Hono {
 	app.route('/', createContentReleaseRoutes(routeContext));
 	app.route('/', createUserDeckRoutes(routeContext));
 	app.route('/', createRhythmGameHomeRoutes(routeContext));
+	app.route('/', createStepUpMissionRoutes(routeContext));
 	app.route('/', createRhythmGameLiveRoutes(routeContext));
 	app.route('/', createRhythmGameDeckRoutes(routeContext));
 	app.route('/', createRhythmGameGrandPrixRoutes(routeContext));
