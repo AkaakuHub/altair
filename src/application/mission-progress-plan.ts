@@ -14,6 +14,7 @@ const profileCardSettingTransitionId = 305;
 const rhythmGameClearTransitionId = 800;
 
 export type MissionProgressEvent =
+	| { type: 'autoDeck'; playerId: string }
 	| {
 			type: 'questClear';
 			playerId: string;
@@ -37,6 +38,7 @@ export type MissionProgressEvent =
 	  };
 
 export type MissionProgressPlan = {
+	autoDeck?: boolean;
 	playerId: string;
 	commonTransitionId?: number | undefined;
 	beginnerTransitionId?: number | undefined;
@@ -58,6 +60,8 @@ export function createMissionProgressPlan(
 				event,
 				isStandardQuestProgressCompatible,
 			);
+		case 'autoDeck':
+			return { playerId: event.playerId, autoDeck: true };
 		case 'rhythmGameClear':
 			return {
 				playerId: event.playerId,

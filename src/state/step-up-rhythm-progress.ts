@@ -53,3 +53,18 @@ export function syncStepUpRhythmProgress(
 		progress.isAchieved = progress.achievedNum >= mission.target;
 	}
 }
+
+export function recordStepUpAutoDeck(
+	state: UserStepUpBeginnerMissionState,
+	masters: readonly StepUpBeginnerMissionMaster[],
+) {
+	for (const mission of masters) {
+		if (mission.conditionType !== 113) continue;
+		const progress = state.stepUpMissionList.find(
+			(row) => row.missionId === mission.missionId,
+		);
+		if (!progress || progress.isAchieved || progress.isReceived) continue;
+		progress.achievedNum = Math.min(progress.achievedNum + 1, mission.target);
+		progress.isAchieved = progress.achievedNum >= mission.target;
+	}
+}

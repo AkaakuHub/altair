@@ -34,6 +34,9 @@ export function createNotificationRoutes(
 		return withRequestUser(c, routeContext, async (user) => {
 			const missionProgress = routeContext.resolveMissionProgress(c, user);
 			const body = await readJson(c.req.raw);
+			if (path === '/v1/user/deck/notify_auto_deck') {
+				missionProgress.apply({ type: 'autoDeck', playerId: user.playerId });
+			}
 			if (path === '/v1/rhythm_game_live/set_retire') {
 				retireCurrentRhythmGame(state, user.playerId);
 			}

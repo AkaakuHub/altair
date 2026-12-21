@@ -92,3 +92,37 @@ test('スクショウの初心者ミッションは達成済みの先頭を一�
 	expect((await postJson(app, path, body)).status).toBe(400);
 	expect(saved.getState().userInventories).toEqual(inventory);
 });
+
+test('おすすめ編成の通知で初心者ミッションの進捗を一度だけ達成する', async () => {
+	const app = createTestApp({ requestLogEnabled: false });
+	await registerNewUser(app);
+	const request = createDocumentedRequest(app);
+	const progress = async () =>
+		z
+			.object({
+				step_up_mission_list: z.array(
+					z.object({
+						mission_id: z.int(),
+						achieved_num: z.int(),
+						is_achieved: z.boolean(),
+						is_received: z.boolean(),
+					}),
+				),
+			})
+			.parse(await request('post', '/v1/step_up_beginner_mission/get_list'))
+			.step_up_mission_list;
+	const before = await progress();
+	await request('post', '/v1/user/deck/notify_auto_deck');
+	const after = await progress();
+	const changed = after.filter(
+		(row, i) => row.achieved_num !== before[i]?.achieved_num,
+	);
+	expect(changed).toHaveLength(1);
+	expect(changed[0]).toMatchObject({
+		achieved_num: 1,
+		is_achieved: true,
+		is_received: false,
+	});
+	await request('post', '/v1/user/deck/notify_auto_deck');
+	expect(await progress()).toEqual(after);
+});
