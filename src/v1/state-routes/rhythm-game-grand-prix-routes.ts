@@ -1,5 +1,6 @@
 import type { Database } from 'bun:sqlite';
 import { Hono } from 'hono';
+import { runRewardClaimMutation } from '../../application/reward-claim-service.ts';
 import {
 	getProjectedUserCardDataIds,
 	projectUserCards,
@@ -43,6 +44,7 @@ import {
 	getRequestUserLiveSession,
 	getRequestUserLiveState,
 } from '../route-support/request-user-state.ts';
+import { grantRhythmGameRewards } from '../route-support/rhythm-game-rewards.ts';
 import {
 	getRequestUser,
 	persistRouteState,
@@ -287,21 +289,44 @@ export function createRhythmGameGrandPrixRoutes(
 			return database;
 		}
 		ensureUserCards(state, user.playerId, userCardGetList);
-		const response = setRhythmGameGrandPrixFinishLive(
-			database,
-			await readJson(c.req.raw),
-			user,
-			state,
-			userLive,
-		);
-		if (response === undefined) {
-			return routeContext.respondError(c, 'rhythmGameNotStarted');
+		const releaseId = current.masterReleaseId;
+		if (releaseId === undefined)
+			return routeContext.respondError(c, 'sessionMasterReleaseUnavailable');
+		const body = await readJson(c.req.raw);
+		const invalid = Symbol('invalidFinish');
+		let response: ReturnType<typeof setRhythmGameGrandPrixFinishLive>;
+		try {
+			response = runRewardClaimMutation(state, () => {
+				if (userLive.currentRhythmGameGrandPrix !== current) throw invalid;
+				const result = setRhythmGameGrandPrixFinishLive(
+					database,
+					body,
+					user,
+					state,
+					userLive,
+				);
+				if (!result) throw invalid;
+				grantRhythmGameRewards(
+					c,
+					routeContext,
+					user,
+					database,
+					releaseId,
+					result.body.music_score_mission_result.reward_list,
+					'rhythm_game_grand_prix_set_finish_live',
+				);
+				routeContext.resolveMissionProgress(c, user).apply({
+					type: 'rhythmGameClear',
+					playerId: user.playerId,
+					userLive,
+				});
+				return result;
+			});
+		} catch (error) {
+			if (error === invalid)
+				return routeContext.respondError(c, 'rhythmGameNotStarted');
+			throw error;
 		}
-		routeContext.resolveMissionProgress(c, user).apply({
-			type: 'rhythmGameClear',
-			playerId: user.playerId,
-			userLive,
-		});
 		persistRouteState(routeContext);
 		return respondStored(c, defaultHeaders, response);
 	});

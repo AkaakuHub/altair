@@ -10753,7 +10753,7 @@
         "music_score_difficulty"
       ]
     },
-    "RhythmGameGrandPrixSetRetireLiveRequest.dea34f3a": {
+    "RhythmGameGrandPrixSetRetireLiveRequest.99bffd01": {
       "$ref": "#/components/schemas/RhythmGameGrandPrixSetRetireLiveRequest"
     },
     "RhythmGameGrandPrixSetFinishLiveRequest.ecc39f58": {
@@ -12654,8 +12654,25 @@
             },
             "reward_list": {
               "type": "array",
-              "minItems": 0,
-              "maxItems": 0
+              "items": {
+                "type": "object",
+                "properties": {
+                  "reward_type": {
+                    "type": "number"
+                  },
+                  "reward_item_id": {
+                    "type": "number"
+                  },
+                  "reward_num": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "reward_item_id",
+                  "reward_num",
+                  "reward_type"
+                ]
+              }
             }
           },
           "required": [
@@ -18281,7 +18298,7 @@
     {
       "method": "post",
       "path": "/v1/rhythm_game_grand_prix/set_retire_live",
-      "requestSchema": "RhythmGameGrandPrixSetRetireLiveRequest.dea34f3a",
+      "requestSchema": "RhythmGameGrandPrixSetRetireLiveRequest.99bffd01",
       "responseSchema": "RhythmGameGrandPrixEmptyResponse.637035d1",
       "requiresSession": false
     },

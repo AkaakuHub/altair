@@ -2,6 +2,7 @@ import type { Database } from 'bun:sqlite';
 import { projectCompatibleMusicProgresses } from '../../application/music-progress-projection.ts';
 import { getMusicIdentityFingerprints } from '../../master-data/entity-identity-fingerprints.ts';
 import { getMissionConditions } from '../../master-data/rhythm-game-mission-conditions.ts';
+import { getMissionRewards } from '../../master-data/rhythm-game-mission-rewards.ts';
 import { getMusicScoreDifficultyMetadata } from '../../master-data/rhythm-game-reward-data.ts';
 import { getRhythmGameMusicMasteryLevel } from '../../master-data/rhythm-game-rewards.ts';
 import { calculateRhythmGameStarTotal } from '../../state/mission-star-progress.ts';
@@ -60,6 +61,7 @@ export function setRhythmGameFinish(
 	if (result === undefined) {
 		return undefined;
 	}
+	userLive.currentRhythmGame = null;
 	return {
 		body: {
 			music_mastery_level_result: result.musicMasteryLevelResult,
@@ -113,6 +115,16 @@ export function recordRhythmGameFinishResult(
 		judgementResults: readRhythmGameNotes(body.notes_result_list),
 		earnedMusicMasteryExperience,
 	});
+	const missionRewards = getMissionRewards(
+		database,
+		musicId,
+		difficulty,
+		{
+			before: before.highScoreAchievementStatus,
+			after: finish.highScoreStatusAfter,
+		},
+		{ before: finish.comboStatusBefore, after: finish.comboStatusAfter },
+	);
 	applyRhythmGameFinish(userLive, database, masterReleaseId, {
 		musicId,
 		musicMasteryLevel: getRhythmGameMusicMasteryLevel(
@@ -141,7 +153,7 @@ export function recordRhythmGameFinishResult(
 			combo_achievement_status_after: finish.comboStatusAfter,
 			technical_score_before: finish.technicalScoreBefore,
 			technical_score_after: finish.technicalScoreAfter,
-			reward_list: [] satisfies [],
+			reward_list: missionRewards,
 		},
 		clearStatus: before.clearCount === 0 ? 1 : 0,
 		classMissionProgressList: [

@@ -89,7 +89,7 @@ export function setRhythmGameGrandPrixFinishLive(
 	user: RegisteredUserState,
 	state: RhythmGameGrandPrixMutationSource,
 	userLive: UserLiveState,
-): StoredResponse | undefined {
+) {
 	const current = userLive.currentRhythmGameGrandPrix;
 	if (!isJsonRecord(body) || current === null) {
 		return undefined;

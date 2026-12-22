@@ -8,10 +8,6 @@ import {
 	getActiveRhythmGameCampaignTypes,
 	getRhythmGameStaminaCost,
 } from '../../../master-data/rhythm-game-rewards.ts';
-import {
-	applyUserReward,
-	canApplyUserRewards,
-} from '../../../state/reward-state.ts';
 import { consumeUserStamina } from '../../../state/user-status-stamina.ts';
 import {
 	setRhythmGameFinish,
@@ -28,7 +24,7 @@ import { typedEndpoint } from '../../route-support/endpoint-source.ts';
 import { resolveMasterReleaseBoundSessionDatabase } from '../../route-support/master-release-bound-session.ts';
 import { isJsonRecord } from '../../route-support/request-fields.ts';
 import { ensureRouteUserLiveState } from '../../route-support/request-user-state.ts';
-import { createRewardMasterData } from '../../route-support/reward-master-data.ts';
+import { grantRhythmGameRewards } from '../../route-support/rhythm-game-rewards.ts';
 import {
 	getRequestUser,
 	persistRouteState,
@@ -76,6 +72,7 @@ export function createRhythmGameLiveRoutes(
 		const body = await readJson(c.req.raw);
 		if (
 			!isJsonRecord(body) ||
+			userLive.currentRhythmGame !== currentRhythmGame ||
 			currentRhythmGame === null ||
 			currentRhythmGame.consumeStaminaMagnification === undefined
 		) {
@@ -108,18 +105,6 @@ export function createRhythmGameLiveRoutes(
 			reward_item_id: reward.rewardItemId,
 			reward_num: reward.rewardNum,
 		}));
-		const rewardMasterData = createRewardMasterData(
-			{ database, masterReleaseId: sourceMasterReleaseId },
-			routeContext,
-		);
-		const rewards = dropRewards.map((reward) => ({
-			itemId: reward.reward_item_id,
-			itemType: reward.reward_type,
-			amount: reward.reward_num,
-		}));
-		if (!canApplyUserRewards(state, user, rewards, rewardMasterData)) {
-			throw new Error('rhythm game finish rewards are incompatible');
-		}
 		const insufficientStamina = Symbol('insufficientStamina');
 		const invalidFinish = Symbol('invalidFinish');
 		let response: ReturnType<typeof setRhythmGameFinish>;
@@ -160,16 +145,18 @@ export function createRhythmGameLiveRoutes(
 						),
 					},
 				});
-				for (const reward of rewards) {
-					applyUserReward(
-						state,
-						user,
-						reward,
-						rewardMasterData,
-						routeContext.resolveUserStatus(c, user),
-						'rhythm_game_live_set_finish',
-					);
-				}
+				grantRhythmGameRewards(
+					c,
+					routeContext,
+					user,
+					database,
+					sourceMasterReleaseId,
+					[
+						...dropRewards,
+						...finishResponse.body.music_score_mission_result.reward_list,
+					],
+					'rhythm_game_live_set_finish',
+				);
 				return finishResponse;
 			});
 		} catch (error) {

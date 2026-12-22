@@ -7678,6 +7678,71 @@
 		]
 	},
 	{
+		"tableLabel": "musicscorerewarddatas.tsv",
+		"databaseTableName": "master_music_score_reward_datas",
+		"columns": [
+			{
+				"source": "field",
+				"fieldCrc": 2260246510,
+				"columnName": "id",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 1087093322,
+				"columnName": "reward_item_id",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 3993436575,
+				"columnName": "reward_num",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 1180094733,
+				"columnName": "reward_type",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			}
+		],
+		"primaryKey": [],
+		"indexes": [
+			{
+				"name": "idx_master_music_score_reward_datas_id",
+				"columns": [
+					"id"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_music_score_reward_datas_reward_item_id",
+				"columns": [
+					"reward_item_id"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_music_score_reward_datas_reward_num",
+				"columns": [
+					"reward_num"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_music_score_reward_datas_reward_type",
+				"columns": [
+					"reward_type"
+				],
+				"unique": false
+			}
+		]
+	},
+	{
 		"tableLabel": "musicscorerewards.tsv",
 		"databaseTableName": "master_music_score_rewards",
 		"columns": [
@@ -7708,6 +7773,34 @@
 				"columnName": "score_reward_condition_value4",
 				"type": "INTEGER",
 				"binaryTypeCode": 51
+			},
+			{
+				"source": "field",
+				"fieldCrc": 3078214316,
+				"columnName": "score_reward_datas_id1",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 779125526,
+				"columnName": "score_reward_datas_id2",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 1501016960,
+				"columnName": "score_reward_datas_id3",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 3339920931,
+				"columnName": "score_reward_datas_id4",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
 			},
 			{
 				"source": "field",
@@ -7751,6 +7844,34 @@
 				"name": "idx_master_music_score_rewards_score_reward_condition_value4",
 				"columns": [
 					"score_reward_condition_value4"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_music_score_rewards_score_reward_datas_id1",
+				"columns": [
+					"score_reward_datas_id1"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_music_score_rewards_score_reward_datas_id2",
+				"columns": [
+					"score_reward_datas_id2"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_music_score_rewards_score_reward_datas_id3",
+				"columns": [
+					"score_reward_datas_id3"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_music_score_rewards_score_reward_datas_id4",
+				"columns": [
+					"score_reward_datas_id4"
 				],
 				"unique": false
 			},
