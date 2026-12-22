@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { takeComparisonRhythmReplay } from '../../../application/comparison-rhythm-replay.ts';
 import { projectCompatibleMusicProgresses } from '../../../application/music-progress-projection.ts';
 import { runRewardClaimMutation } from '../../../application/reward-claim-service.ts';
 import { getMusicIdentityFingerprints } from '../../../master-data/entity-identity-fingerprints.ts';
@@ -128,10 +129,18 @@ export function createRhythmGameLiveRoutes(
 					routeContext.date.currentDate(),
 				);
 				if (!consumed) throw insufficientStamina;
+				const recorded = Array.isArray(body.notes_result_list)
+					? takeComparisonRhythmReplay(
+							routeContext.config.stateDbPath,
+							user.playerId,
+							currentRhythmGame,
+							body.notes_result_list.length,
+						)
+					: undefined;
 				const finishResponse = setRhythmGameFinish(
 					database,
 					sourceMasterReleaseId,
-					body,
+					recorded ?? body,
 					userLive,
 					routeContext.date.nextGameDateBoundaryIsoDateTime(),
 					dropRewards,
