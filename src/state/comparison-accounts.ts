@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import type { ServerState } from '../server-state-schema.ts';
+import { UNSET_BIRTHDAY } from '../v1/route-support/user-login-account-state.ts';
 import { findGameAccount, saveAccountLink } from './game-account.ts';
 import {
 	createRegisteredUser,
@@ -72,11 +73,12 @@ export function prepareComparisonAccounts(
 			if (!user || link?.idToken !== password)
 				throw Error('unmanaged comparison account');
 			user.playerLevel = owner.playerLevel;
+			user.birthday = UNSET_BIRTHDAY;
 		} else {
 			const created = createRegisteredUser(
 				`比較${playerId.slice(-4)}`,
 				owner.playerLevel,
-				'0101',
+				UNSET_BIRTHDAY,
 			);
 			next.registeredUsers.push({ ...created, playerId });
 			saveAccountLink(next, {
