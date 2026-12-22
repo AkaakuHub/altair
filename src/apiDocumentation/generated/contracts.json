@@ -12146,7 +12146,7 @@
         "name"
       ]
     },
-    "RhythmGameHomeResponse.5c274cc7": {
+    "RhythmGameHomeResponse.b68a30a2": {
       "type": "object",
       "properties": {
         "music_list": {
@@ -12528,7 +12528,7 @@
         "received_class_data_ids"
       ]
     },
-    "RhythmGameStartRequest.d4d2edb0": {
+    "RhythmGameStartRequest.9cfa64ad": {
       "type": "object",
       "properties": {
         "music_id": {
@@ -12545,7 +12545,7 @@
     "RhythmGameStartResponse.2798dade": {
       "type": "null"
     },
-    "RhythmGameFinishRequest.0481d784": {
+    "RhythmGameFinishRequest.4e9d0536": {
       "type": "object",
       "properties": {
         "score": {
@@ -12570,7 +12570,7 @@
         }
       }
     },
-    "RhythmGameFinishResponse.5ab03690": {
+    "RhythmGameFinishResponse.c44da83f": {
       "type": "object",
       "properties": {
         "music_mastery_level_result": {
@@ -18551,7 +18551,7 @@
       "method": "post",
       "path": "/v1/rhythm_game/home",
       "requestSchema": "EmptyRequest.2b810c0d",
-      "responseSchema": "RhythmGameHomeResponse.5c274cc7",
+      "responseSchema": "RhythmGameHomeResponse.b68a30a2",
       "requiresSession": true
     },
     {
@@ -18564,15 +18564,15 @@
     {
       "method": "post",
       "path": "/v1/rhythm_game_live/set_start",
-      "requestSchema": "RhythmGameStartRequest.d4d2edb0",
+      "requestSchema": "RhythmGameStartRequest.9cfa64ad",
       "responseSchema": "RhythmGameStartResponse.2798dade",
       "requiresSession": true
     },
     {
       "method": "post",
       "path": "/v1/rhythm_game_live/set_finish",
-      "requestSchema": "RhythmGameFinishRequest.0481d784",
-      "responseSchema": "RhythmGameFinishResponse.5ab03690",
+      "requestSchema": "RhythmGameFinishRequest.4e9d0536",
+      "responseSchema": "RhythmGameFinishResponse.c44da83f",
       "requiresSession": true
     },
     {

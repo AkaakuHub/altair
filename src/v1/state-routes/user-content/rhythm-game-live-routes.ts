@@ -8,7 +8,10 @@ import {
 	getActiveRhythmGameCampaignTypes,
 	getRhythmGameStaminaCost,
 } from '../../../master-data/rhythm-game-rewards.ts';
-import { consumeUserStamina } from '../../../state/user-status-stamina.ts';
+import {
+	calculateCurrentUserStamina,
+	consumeUserStamina,
+} from '../../../state/user-status-stamina.ts';
 import {
 	setRhythmGameFinish,
 	setRhythmGameStart,
@@ -48,11 +51,18 @@ export function createRhythmGameLiveRoutes(
 			user.playerId,
 		).value;
 		const masterRelease = routeContext.resolveRequestMasterRelease(c, user);
+		const body = await readJson(c.req.raw);
+		const status = routeContext
+			.resolveUserStatus(c, user)
+			.ensure(state, user.playerId).value;
 		const response = setRhythmGameStart(
-			await readJson(c.req.raw),
+			body,
 			userLive,
 			masterRelease.masterReleaseId,
+			calculateCurrentUserStamina(status, routeContext.date.currentDate())
+				.staminaNow,
 		);
+		if (!response) return routeContext.respondError(c, 'playPointInsufficient');
 		persistRouteState(routeContext);
 		return respondStored(c, defaultHeaders, response);
 	});

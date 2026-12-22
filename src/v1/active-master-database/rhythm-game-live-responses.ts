@@ -4,7 +4,10 @@ import { getMusicIdentityFingerprints } from '../../master-data/entity-identity-
 import { getMissionConditions } from '../../master-data/rhythm-game-mission-conditions.ts';
 import { getMissionRewards } from '../../master-data/rhythm-game-mission-rewards.ts';
 import { getMusicScoreDifficultyMetadata } from '../../master-data/rhythm-game-reward-data.ts';
-import { getRhythmGameMusicMasteryLevel } from '../../master-data/rhythm-game-rewards.ts';
+import {
+	getRhythmGameMusicMasteryLevel,
+	getRhythmGameStaminaCost,
+} from '../../master-data/rhythm-game-rewards.ts';
 import { calculateRhythmGameStarTotal } from '../../state/mission-star-progress.ts';
 import type { UserLiveState } from '../../state/user-live-state.ts';
 import type { UserCurrentRhythmGameState } from '../../state/user-rhythm-game-types.ts';
@@ -25,17 +28,22 @@ type RhythmGameRewardResponse = {
 
 export function setRhythmGameStart(
 	body: unknown,
-	userLive: UserLiveState,
+	userLive: Pick<UserLiveState, 'currentRhythmGame'>,
 	masterReleaseId: string,
+	availableStamina: number,
 ) {
+	const consumeStaminaMagnification = numberField(
+		body,
+		'consume_stamina_magnification',
+	);
+	const cost = getRhythmGameStaminaCost(consumeStaminaMagnification);
+	if (!Number.isSafeInteger(cost) || cost < 0 || cost > availableStamina)
+		return null;
 	userLive.currentRhythmGame = {
 		masterReleaseId,
 		musicId: numberField(body, 'music_id'),
 		difficulty: numberField(body, 'music_score_difficulty') || 1,
-		consumeStaminaMagnification: numberField(
-			body,
-			'consume_stamina_magnification',
-		),
+		consumeStaminaMagnification,
 	};
 	return { body: null, statusCode: 200 };
 }

@@ -3,8 +3,8 @@ import type {
 	setRhythmGameFinish,
 	setRhythmGameStart,
 } from '../active-master-database/rhythm-game-live-responses.ts';
-export type RhythmGameStartResponse = ReturnType<
-	typeof setRhythmGameStart
+export type RhythmGameStartResponse = NonNullable<
+	ReturnType<typeof setRhythmGameStart>
 >['body'];
 export type RhythmGameFinishResponse = NonNullable<
 	ReturnType<typeof setRhythmGameFinish>
