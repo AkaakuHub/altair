@@ -1,6 +1,7 @@
 import type { Database } from 'bun:sqlite';
 import { projectCompatibleMusicProgresses } from '../../application/music-progress-projection.ts';
 import { getMusicIdentityFingerprints } from '../../master-data/entity-identity-fingerprints.ts';
+import { getMissionConditions } from '../../master-data/rhythm-game-mission-conditions.ts';
 import { getMusicScoreDifficultyMetadata } from '../../master-data/rhythm-game-reward-data.ts';
 import { getRhythmGameMusicMasteryLevel } from '../../master-data/rhythm-game-rewards.ts';
 import { calculateRhythmGameStarTotal } from '../../state/mission-star-progress.ts';
@@ -102,6 +103,7 @@ export function recordRhythmGameFinishResult(
 	const before = getRhythmGameScoreBefore(database, userLive, musicId);
 	const totalBefore = getRhythmGameTotals(database, userLive);
 	const finish = calculateRhythmGameFinish({
+		conditions: getMissionConditions(database, musicId, difficulty),
 		scoreBefore: before,
 		totalsBefore: totalBefore,
 		difficulty,

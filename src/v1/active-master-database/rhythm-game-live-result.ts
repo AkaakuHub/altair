@@ -1,3 +1,4 @@
+import type { MissionConditions } from '../../master-data/rhythm-game-mission-conditions.ts';
 import type { JsonRecord } from './types.ts';
 
 export type RhythmGameScoreBefore = {
@@ -30,6 +31,7 @@ export type RhythmGameFinishCalculation = {
 };
 
 export function calculateRhythmGameFinish(input: {
+	conditions: MissionConditions;
 	scoreBefore: RhythmGameScoreBefore;
 	totalsBefore: RhythmGameTotals;
 	difficulty: number;
@@ -67,8 +69,20 @@ export function calculateRhythmGameFinish(input: {
 		technicalScoreBefore,
 		input.technicalScore,
 	);
-	const highScoreStatusAfter = highScoreStatus(highScoreAfter);
-	const comboStatusAfter = comboStatus(maxComboAfter);
+	const highScoreStatusAfter = Math.max(
+		input.scoreBefore.highScoreAchievementStatus,
+		input.conditions.score.filter((value) => highScoreAfter >= value).length,
+	);
+	const comboStatusAfter = Math.max(
+		comboStatusBefore,
+		input.conditions.comboPercent.filter(
+			(percent) =>
+				maxComboAfter > 0 &&
+				input.totalNoteCount > 0 &&
+				maxComboAfter >=
+					Math.trunc(Math.fround((input.totalNoteCount * percent) / 100)),
+		).length,
+	);
 	difficultyEntry.best_combo = maxComboAfter;
 	difficultyEntry.combo_achievement_status = comboStatusAfter;
 	// APK 5.1.0 ScoreResolver.GetComboFlags / MusicScoreClearLamp
@@ -126,20 +140,4 @@ function calculateMaxCombo(judgementResults: number[]): number {
 		}
 	}
 	return bestCombo;
-}
-
-function highScoreStatus(score: number): number {
-	if (score >= 10000000) return 4;
-	if (score >= 3000000) return 3;
-	if (score >= 1500000) return 2;
-	if (score >= 500000) return 1;
-	return 0;
-}
-
-function comboStatus(combo: number): number {
-	if (combo >= 131) return 4;
-	if (combo >= 78) return 3;
-	if (combo >= 52) return 2;
-	if (combo >= 26) return 1;
-	return 0;
 }
