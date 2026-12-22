@@ -62,7 +62,8 @@ export function createRhythmGameLiveRoutes(
 			calculateCurrentUserStamina(status, routeContext.date.currentDate())
 				.staminaNow,
 		);
-		if (!response) return routeContext.respondError(c, 'playPointInsufficient');
+		if (!response)
+			return routeContext.respondError(c, 'rhythmGamePlayPointInsufficient');
 		persistRouteState(routeContext);
 		return respondStored(c, defaultHeaders, response);
 	});
@@ -171,7 +172,7 @@ export function createRhythmGameLiveRoutes(
 			});
 		} catch (error) {
 			if (error === insufficientStamina) {
-				return routeContext.respondError(c, 'playPointInsufficient');
+				return routeContext.respondError(c, 'rhythmGamePlayPointInsufficient');
 			}
 			if (error === invalidFinish) {
 				return routeContext.respondError(c, 'rhythmGameNotStarted');

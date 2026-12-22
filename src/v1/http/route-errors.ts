@@ -44,6 +44,7 @@ export type RouteErrorCode =
 	| 'profileTargetNotFound'
 	| 'presentBoxItemNotFound'
 	| 'playPointInsufficient'
+	| 'rhythmGamePlayPointInsufficient'
 	| 'questLiveNotStarted'
 	| 'questLiveSettingInvalid'
 	| 'rhythmGameClassMissionInvalid'
@@ -255,6 +256,16 @@ const routeErrors: Record<RouteErrorCode, RouteErrorDefinition> = {
 	presentBoxItemNotFound: {
 		error: 'localify_present_box_item_not_found',
 		status: 404,
+	},
+	rhythmGamePlayPointInsufficient: {
+		error: 'localify_play_point_insufficient',
+		status: 400,
+		body: {
+			error_code: 'localify_play_point_insufficient',
+			title: 'プレイPt.不足',
+			message:
+				'プレイPt.が不足しています。消費プレイPt.を変更するか、プレイPt.を回復してください。',
+		},
 	},
 	playPointInsufficient: {
 		error: 'localify_play_point_insufficient',
