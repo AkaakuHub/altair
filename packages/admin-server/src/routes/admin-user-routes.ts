@@ -18,6 +18,7 @@ import {
 	applyWithAdminFormPlayerDependency,
 	registerAdminFormRoute,
 } from '../route-support/admin-route-helpers.ts';
+import { registerComparisonRoutes } from './admin-comparison-routes.ts';
 
 export function registerAdminUserRoutes(
 	app: Hono,
@@ -27,6 +28,7 @@ export function registerAdminUserRoutes(
 	resolveUserStatus: (playerId: string) => UserStatusController,
 	resolveNewUserStatus: UserStatusControllerProvider,
 ): void {
+	registerComparisonRoutes(app, config, state);
 	registerAdminFormRoute(
 		app,
 		'/user-status',
