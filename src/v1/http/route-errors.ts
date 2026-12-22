@@ -261,7 +261,7 @@ const routeErrors: Record<RouteErrorCode, RouteErrorDefinition> = {
 		error: 'localify_play_point_insufficient',
 		status: 400,
 		body: {
-			error_code: 'localify_play_point_insufficient',
+			error_code: '00020_000000',
 			title: 'プレイPt.不足',
 			message:
 				'プレイPt.が不足しています。消費プレイPt.を変更するか、プレイPt.を回復してください。',
