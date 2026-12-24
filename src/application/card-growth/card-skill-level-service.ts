@@ -3,6 +3,7 @@ import {
 	findUserCard,
 	type UserCardCollectionState,
 } from '../../state/user-card-aggregate-state.ts';
+import { unlockedSkillLevelCap } from '../../state/user-card-training-state.ts';
 import type {
 	UserCardDataState,
 	UserCardSkillState,
@@ -38,8 +39,8 @@ export function createCheckSkillLevelUpResponse(
 		return undefined;
 	}
 	const currentSkillLevel = getCardGrowthNumberField(skill, 'skill_level');
-	const selectableMaxLevel = getCardGrowthNumberField(skill, 'max_skill_level');
-	if (currentSkillLevel === undefined || selectableMaxLevel === undefined) {
+	const selectableMaxLevel = unlockedSkillLevelCap(card, skill);
+	if (currentSkillLevel === undefined) {
 		return undefined;
 	}
 	const requirements =
@@ -108,12 +109,8 @@ export function applySkillLevelUp(
 		return 'cardNotFound';
 	}
 	const currentSkillLevel = getCardGrowthNumberField(skill, 'skill_level');
-	const maxSkillLevel = getCardGrowthNumberField(skill, 'max_skill_level');
-	if (
-		currentSkillLevel === undefined ||
-		maxSkillLevel === undefined ||
-		targetSkillLevel > maxSkillLevel
-	) {
+	const maxSkillLevel = unlockedSkillLevelCap(card, skill);
+	if (currentSkillLevel === undefined || targetSkillLevel > maxSkillLevel) {
 		return 'cardNotFound';
 	}
 	if (targetSkillLevel <= currentSkillLevel) {

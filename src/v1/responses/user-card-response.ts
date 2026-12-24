@@ -1,6 +1,7 @@
 import type { CardMemberFanLevelState } from '../../state/card-member-fan-level-state.ts';
-import { readNumber } from '../../state/json-state-utils.ts';
+import { isRecord, readNumber } from '../../state/json-state-utils.ts';
 import type { UserCardCollectionState } from '../../state/user-card-aggregate-state.ts';
+import { unlockedSkillLevelCap } from '../../state/user-card-training-state.ts';
 import type { UserCardDataState } from '../../state/user-card-types.ts';
 import type {
 	UserCardDataResponse,
@@ -115,6 +116,12 @@ export function createOfficialUserCardData(
 	card: UserCardDataState,
 ): UserCardDataResponse {
 	const response = structuredClone(card);
+	if (Array.isArray(response.skill_list)) {
+		for (const skill of response.skill_list) {
+			if (isRecord(skill))
+				skill.max_skill_level = unlockedSkillLevelCap(card, skill);
+		}
+	}
 	delete response.source_master_release_id;
 	delete response.identity_fingerprint;
 	return response;

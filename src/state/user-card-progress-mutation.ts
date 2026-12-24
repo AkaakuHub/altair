@@ -3,7 +3,10 @@ import {
 	findUserCards,
 	type UserCardCollectionState,
 } from './user-card-aggregate-state.ts';
-import { applyUserCardLimitBreakAvailability } from './user-card-training-state.ts';
+import {
+	applyUserCardLimitBreakAvailability,
+	unlockedSkillLevelCap,
+} from './user-card-training-state.ts';
 import type {
 	UserCardDataState,
 	UserCardSkillState,
@@ -70,10 +73,7 @@ export function updateUserCardSkillLevel(
 			typeof value.max_skill_level === 'number',
 	);
 	if (!isRecord(skill)) return false;
-	const maxSkillLevel = readNumber(
-		skill.max_skill_level,
-		'user card max_skill_level',
-	);
+	const maxSkillLevel = unlockedSkillLevelCap(card, skill);
 	if (skillLevel < 1 || skillLevel > maxSkillLevel) return false;
 	skill.skill_level = skillLevel;
 	return true;
