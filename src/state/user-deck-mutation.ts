@@ -12,6 +12,18 @@ import {
 	type UserDeckState,
 } from './user-deck-definition.ts';
 
+export function deleteUserDeck(
+	userDeck: UserDeckState,
+	body: unknown,
+): UserDeckState | undefined {
+	if (!isRecord(body)) return undefined;
+	const id = body.d_deck_datas_id;
+	if (typeof id !== 'string' || !id) return undefined;
+	const decks = userDeck.decks.filter((deck) => deck.deckDataId !== id);
+	if (decks.length !== userDeck.decks.length - 1) return undefined;
+	return { ...userDeck, decks };
+}
+
 export function copyUserDeck(
 	userDeck: UserDeckState,
 	body: unknown,

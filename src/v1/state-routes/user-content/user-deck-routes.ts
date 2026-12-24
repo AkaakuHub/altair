@@ -13,17 +13,20 @@ import { ensureUserDecks } from '../../../state/user-deck-aggregate.ts';
 import { getDefaultDecks } from '../../../state/user-deck-defaults.ts';
 import {
 	copyUserDeck,
+	deleteUserDeck,
 	modifyUserDeckList,
 } from '../../../state/user-deck-mutation.ts';
 import { readJson } from '../../http/read-json.ts';
 import type { EmptyRequest } from '../../response-types/empty-request.ts';
 import type {
 	DeckSetCopyDeckRequest,
+	DeckSetDeleteRequest,
 	UserDeckModifyRequest,
 } from '../../response-types/user-card-deck-request-types.ts';
 import type {
 	DeckListResponse,
 	DeckSetCopyDeckResponse,
+	DeckSetDeleteResponse,
 	ModifiedDeckListResponse,
 } from '../../response-types/user-card-deck-response-types.ts';
 import { createCardMemberFanLevelsForResponse } from '../../responses/card-member-fan-levels.ts';
@@ -115,6 +118,33 @@ export function createUserDeckRoutes(routeContext: StateRouteContext): Hono {
 		);
 	});
 
+	type Decks = (typeof state.userDecks)[number];
+	function saveDecks(current: Decks, candidate: Decks) {
+		const userDecks = state.userDecks.map((entry) =>
+			entry === current ? candidate : entry,
+		);
+		persistRouteState({
+			config: routeContext.config,
+			state: { ...state, userDecks },
+		});
+		state.userDecks = userDecks;
+	}
+	apkDumpTypedEndpoint<DeckSetDeleteRequest, DeckSetDeleteResponse>({
+		requiresSession: true,
+	});
+	app.post('/v1/user/deck/set_delete_deck', async (c) => {
+		const user = getRequestUser(c, routeContext);
+		if (user instanceof Response) return user;
+		const body = await readJson(c.req.raw);
+		const current = state.userDecks.find(
+			(entry) => entry.playerId === user.playerId,
+		);
+		if (!current) return routeContext.respondError(c, 'deckModifyRequired');
+		const candidate = deleteUserDeck(current, body);
+		if (!candidate) return routeContext.respondError(c, 'deckModifyRequired');
+		saveDecks(current, candidate);
+		return c.json({ result: true });
+	});
 	apkDumpTypedEndpoint<DeckSetCopyDeckRequest, DeckSetCopyDeckResponse>({
 		requiresSession: true,
 	});
@@ -136,14 +166,7 @@ export function createUserDeckRoutes(routeContext: StateRouteContext): Hono {
 			getProjectedUserCardDataIds(cards),
 		);
 		if (!candidate) return routeContext.respondError(c, 'deckModifyRequired');
-		const userDecks = state.userDecks.map((entry) =>
-			entry === current ? candidate : entry,
-		);
-		persistRouteState({
-			config: routeContext.config,
-			state: { ...state, userDecks },
-		});
-		state.userDecks = userDecks;
+		saveDecks(current, candidate);
 		return c.json({ result: true });
 	});
 	return app;

@@ -16,3 +16,4 @@ export type DeckSetCopyDeckRequest = {
 	d_deck_datas_id: string;
 	deck_no: number;
 };
+export type DeckSetDeleteRequest = { d_deck_datas_id: string };

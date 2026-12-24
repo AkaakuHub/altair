@@ -12885,6 +12885,28 @@
         "deck_list"
       ]
     },
+    "DeckSetDeleteRequest.97b76059": {
+      "type": "object",
+      "properties": {
+        "d_deck_datas_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "d_deck_datas_id"
+      ]
+    },
+    "DeckSetDeleteResponse.487e172e": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "result"
+      ]
+    },
     "DeckSetCopyDeckRequest.16768f5c": {
       "type": "object",
       "properties": {
@@ -18620,6 +18642,13 @@
       "path": "/v1/user/deck/modify_deck_list",
       "requestSchema": "UserDeckModifyRequest.525326aa",
       "responseSchema": "ModifiedDeckListResponse.ffae42de",
+      "requiresSession": true
+    },
+    {
+      "method": "post",
+      "path": "/v1/user/deck/set_delete_deck",
+      "requestSchema": "DeckSetDeleteRequest.97b76059",
+      "responseSchema": "DeckSetDeleteResponse.487e172e",
       "requiresSession": true
     },
     {
