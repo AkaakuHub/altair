@@ -7,7 +7,7 @@ import type {
 	DailyQuestStageListResponse,
 } from '../response-types/daily-quest-response-types.ts';
 import { numberField } from './json-utils.ts';
-import { musicListWithScoreFromDatabase } from './music-list-data.ts';
+import { musicListForQuestFromDatabase } from './music-list-data.ts';
 import {
 	questClearStatus,
 	sequentialStageStates,
@@ -53,7 +53,7 @@ export function getDailyQuestStageData(
 	if (stageId === 0) {
 		return undefined;
 	}
-	const musicList = musicListWithScoreFromDatabase(database);
+	const musicList = musicListForQuestFromDatabase(database, 0, 0);
 	const progress = findUserQuestStageProgress(userLive, 2, stageId);
 	return {
 		body: {
