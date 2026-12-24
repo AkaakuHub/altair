@@ -12,3 +12,7 @@ export type UserDeckModification = {
 export type UserDeckModifyRequest = {
 	modify_deck_list: UserDeckModification[];
 };
+export type DeckSetCopyDeckRequest = {
+	d_deck_datas_id: string;
+	deck_no: number;
+};

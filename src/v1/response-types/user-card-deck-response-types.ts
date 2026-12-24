@@ -40,3 +40,4 @@ export type DeckListResponse = {
 export type ModifiedDeckListResponse = {
 	deck_list: DeckResponse[];
 };
+export type DeckSetCopyDeckResponse = { result: boolean };

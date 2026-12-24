@@ -12,6 +12,49 @@ import {
 	type UserDeckState,
 } from './user-deck-definition.ts';
 
+export function copyUserDeck(
+	userDeck: UserDeckState,
+	body: unknown,
+	visibleCardDataIds: ReadonlySet<string>,
+): UserDeckState | undefined {
+	if (!isRecord(body)) return undefined;
+	const number = body.deck_no;
+	if (
+		typeof number !== 'number' ||
+		!Number.isInteger(number) ||
+		number < 1 ||
+		number > 10
+	)
+		return undefined;
+	const source = userDeck.decks.find(
+		(deck) => deck.deckDataId === body.d_deck_datas_id,
+	);
+	if (!source || source.deckNo === number) return undefined;
+	const target = userDeck.decks.find(
+		(deck) =>
+			deck.generationsId === source.generationsId && deck.deckNo === number,
+	);
+	const candidate = { ...userDeck };
+	const changed = modifyUserDeckList(
+		candidate,
+		{
+			modify_deck_list: [
+				{
+					deck_no: number,
+					generations_id: source.generationsId,
+					deck_name: target?.deckName ?? `デッキ ${number}`,
+					ace_card: source.aceCard,
+					deck_cards_list: source.deckCardsList.map(
+						({ d_deck_cards_id: _, ...slot }) => slot,
+					),
+				},
+			],
+		},
+		visibleCardDataIds,
+	);
+	return changed?.length === 1 ? candidate : undefined;
+}
+
 export function modifyUserDeckList(
 	userDeck: UserDeckState,
 	body: unknown,

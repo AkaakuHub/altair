@@ -11,12 +11,19 @@ import { createUserOwnedMasterSupport } from '../../../master-data/user-owned-ma
 import { ensureUserCards } from '../../../state/user-card-aggregate-state.ts';
 import { ensureUserDecks } from '../../../state/user-deck-aggregate.ts';
 import { getDefaultDecks } from '../../../state/user-deck-defaults.ts';
-import { modifyUserDeckList } from '../../../state/user-deck-mutation.ts';
+import {
+	copyUserDeck,
+	modifyUserDeckList,
+} from '../../../state/user-deck-mutation.ts';
 import { readJson } from '../../http/read-json.ts';
 import type { EmptyRequest } from '../../response-types/empty-request.ts';
-import type { UserDeckModifyRequest } from '../../response-types/user-card-deck-request-types.ts';
+import type {
+	DeckSetCopyDeckRequest,
+	UserDeckModifyRequest,
+} from '../../response-types/user-card-deck-request-types.ts';
 import type {
 	DeckListResponse,
+	DeckSetCopyDeckResponse,
 	ModifiedDeckListResponse,
 } from '../../response-types/user-card-deck-response-types.ts';
 import { createCardMemberFanLevelsForResponse } from '../../responses/card-member-fan-levels.ts';
@@ -25,7 +32,10 @@ import {
 	createModifiedDeckListResponse,
 } from '../../responses/deck-response.ts';
 import { createUserCardDataListWithMemberFanLevels } from '../../responses/user-card-response.ts';
-import { typedEndpoint } from '../../route-support/endpoint-source.ts';
+import {
+	apkDumpTypedEndpoint,
+	typedEndpoint,
+} from '../../route-support/endpoint-source.ts';
 import {
 	getRequestUser,
 	persistRouteState,
@@ -105,5 +115,36 @@ export function createUserDeckRoutes(routeContext: StateRouteContext): Hono {
 		);
 	});
 
+	apkDumpTypedEndpoint<DeckSetCopyDeckRequest, DeckSetCopyDeckResponse>({
+		requiresSession: true,
+	});
+	app.post('/v1/user/deck/set_copy_deck', async (c) => {
+		const user = getRequestUser(c, routeContext);
+		if (user instanceof Response) return user;
+		const body = await readJson(c.req.raw);
+		const current = state.userDecks.find(
+			(entry) => entry.playerId === user.playerId,
+		);
+		if (!current) return routeContext.respondError(c, 'deckModifyRequired');
+		const cards = projectUserCards(
+			ensureUserCards(state, user.playerId, userCardGetList).value,
+			createUserOwnedMasterSupport(routeContext.resolveMasterDatabase(c, user)),
+		);
+		const candidate = copyUserDeck(
+			current,
+			body,
+			getProjectedUserCardDataIds(cards),
+		);
+		if (!candidate) return routeContext.respondError(c, 'deckModifyRequired');
+		const userDecks = state.userDecks.map((entry) =>
+			entry === current ? candidate : entry,
+		);
+		persistRouteState({
+			config: routeContext.config,
+			state: { ...state, userDecks },
+		});
+		state.userDecks = userDecks;
+		return c.json({ result: true });
+	});
 	return app;
 }

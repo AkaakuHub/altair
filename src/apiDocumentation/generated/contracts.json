@@ -12885,6 +12885,32 @@
         "deck_list"
       ]
     },
+    "DeckSetCopyDeckRequest.16768f5c": {
+      "type": "object",
+      "properties": {
+        "d_deck_datas_id": {
+          "type": "string"
+        },
+        "deck_no": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "d_deck_datas_id",
+        "deck_no"
+      ]
+    },
+    "DeckSetCopyDeckResponse.49bcebbf": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "result"
+      ]
+    },
     "WithliveCommentRequest.bfc31970": {
       "type": "object",
       "properties": {
@@ -18594,6 +18620,13 @@
       "path": "/v1/user/deck/modify_deck_list",
       "requestSchema": "UserDeckModifyRequest.525326aa",
       "responseSchema": "ModifiedDeckListResponse.ffae42de",
+      "requiresSession": true
+    },
+    {
+      "method": "post",
+      "path": "/v1/user/deck/set_copy_deck",
+      "requestSchema": "DeckSetCopyDeckRequest.16768f5c",
+      "responseSchema": "DeckSetCopyDeckResponse.49bcebbf",
       "requiresSession": true
     },
     {
