@@ -12,19 +12,29 @@ export function createArchiveListResponse(
 	request: unknown = {},
 ) {
 	const catalog = readArchiveListCatalog(database);
-	const projected = projectArchiveGiftProgress(
-		database,
-		catalog.archives,
-		archiveGiftPoints,
-		playerId,
-		catalog.findPrizeMaster,
-	);
+	const options = parseArchiveListRequest(request);
+	const select = (rows: typeof catalog.archives) =>
+		applyArchiveListRequest(rows, options, {
+			time: 'live_start_time',
+			findPrizeMaster: catalog.findPrizeMaster,
+		});
+	const progress = (rows: typeof catalog.archives) =>
+		projectArchiveGiftProgress(
+			database,
+			rows,
+			archiveGiftPoints,
+			playerId,
+			catalog.findPrizeMaster,
+		);
+	const needsProgress =
+		options.sort === 'star_count' ||
+		(options.hasWithliveExtra === 1 &&
+			(options.hasWithliveExtraAdmission === 1 ||
+				options.hasWithliveExtraAdmission === 2));
 	return {
-		archive_list: applyArchiveListRequest(
-			projected,
-			parseArchiveListRequest(request),
-			{ time: 'live_start_time', findPrizeMaster: catalog.findPrizeMaster },
-		),
+		archive_list: needsProgress
+			? select(progress(catalog.archives))
+			: progress(select(catalog.archives)),
 		filterable_characters: catalog.filterableCharacters,
 		sortable_fields: catalog.sortableFields,
 	};
