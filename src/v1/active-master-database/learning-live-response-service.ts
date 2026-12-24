@@ -77,29 +77,37 @@ export function setMusicLearningMusic(
 	if (!row) {
 		return undefined;
 	}
-	const provenance = createMasterReleaseItemProvenance(
-		database,
-		masterReleaseId,
-		musicPointItemId,
-	);
-	if (
-		provenance === undefined ||
-		!consumeUserItem(inventory, '', musicPointItemId, 1, provenance)
-	) {
-		return undefined;
-	}
-	const mastery = {
-		musicId,
-		musicExpLevel: 1,
-		earnedMusicExp: 0,
-		isMastery: true,
-	};
-	saveMasterReleaseLearningMusicMastery(
+	let mastery = getUserLearningMusicMastery(
 		database,
 		masterReleaseId,
 		userLive,
-		mastery,
+		musicId,
 	);
+	if (!mastery.isMastery) {
+		const provenance = createMasterReleaseItemProvenance(
+			database,
+			masterReleaseId,
+			musicPointItemId,
+		);
+		if (
+			provenance === undefined ||
+			!consumeUserItem(inventory, '', musicPointItemId, 1, provenance)
+		) {
+			return undefined;
+		}
+		mastery = {
+			musicId,
+			musicExpLevel: 1,
+			earnedMusicExp: 0,
+			isMastery: true,
+		};
+		saveMasterReleaseLearningMusicMastery(
+			database,
+			masterReleaseId,
+			userLive,
+			mastery,
+		);
+	}
 	return {
 		body: {
 			music_info: {
