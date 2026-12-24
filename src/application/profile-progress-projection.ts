@@ -13,9 +13,11 @@ export function projectProfileUserProgressStats(
 	},
 ): ProfileUserProgressStats {
 	return {
-		musicNum: live.learningMusicMasteries.filter((mastery) =>
-			support.musicIds.has(mastery.musicId),
-		).length,
+		musicNum: new Set(
+			live.learningMusicMasteries
+				.filter((mastery) => support.musicIds.has(mastery.musicId))
+				.map((mastery) => mastery.musicId),
+		).size,
 		standardLiveClearNum: live.questStageProgressList.filter(
 			(progress) =>
 				progress.questLiveType === 1 &&

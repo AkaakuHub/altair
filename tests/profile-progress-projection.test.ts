@@ -7,6 +7,13 @@ describe('profile progress projection', () => {
 		const live = ensureUserLiveState({ userLives: [] }, 'player-1').value;
 		live.learningMusicMasteries = [
 			{ musicId: 10, musicExpLevel: 1, earnedMusicExp: 0, isMastery: false },
+			{
+				musicId: 10,
+				musicExpLevel: 2,
+				earnedMusicExp: 5,
+				isMastery: true,
+				identityFingerprint: { domain: 'music', value: '[10,100]' },
+			},
 			{ musicId: 20, musicExpLevel: 1, earnedMusicExp: 0, isMastery: false },
 		];
 		live.questStageProgressList = [
