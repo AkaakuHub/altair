@@ -2,7 +2,6 @@ import { Hono } from 'hono';
 import { projectUserCards } from '../../application/user-owned-master-projection.ts';
 import { getCardIdentityFingerprint } from '../../master-data/entity-identity-fingerprints.ts';
 import { createUserOwnedMasterSupport } from '../../master-data/user-owned-master-support.ts';
-import { isSameEntityIdentity } from '../../state/entity-provenance.ts';
 import {
 	ensureUserProfileSettings,
 	setSimpleTutorialFinished,
@@ -11,7 +10,8 @@ import { saveRegisteredUser } from '../../state/registered-user-state.ts';
 import {
 	cardDatasIdToSeriesId,
 	ensureUserCards,
-	hasUserCardSeries,
+	findUserCard,
+	findUserCardIndexBySeries,
 } from '../../state/user-card-aggregate-state.ts';
 import { readJson } from '../http/read-json.ts';
 import type {
@@ -84,34 +84,25 @@ export function createProfileSettingsRoutes(
 			database,
 			displayCardId,
 		);
+		const owned = ensureUserCards(state, user.playerId, userCardGetList).value;
 		const cards = projectUserCards(
-			ensureUserCards(state, user.playerId, userCardGetList).value,
+			owned,
 			createUserOwnedMasterSupport(database),
 		);
+		const visible =
+			cards.userCardDataList[
+				findUserCardIndexBySeries(cards, baseCardSeriesId)
+			];
 		if (
-			identityFingerprint === undefined ||
-			!hasUserCardSeries(cards, baseCardSeriesId)
+			!identityFingerprint ||
+			!visible ||
+			displayCardId > visible.card_datas_id
 		)
 			return routeContext.respondError(c, 'userCardNotFound');
-		const settings = ensureUserProfileSettings(state, user.playerId).value;
-		const beforeIdentityFingerprint =
-			settings.displayCardDatasId === null
-				? undefined
-				: getCardIdentityFingerprint(database, settings.displayCardDatasId);
-		const beforeDisplayCardId =
-			settings.displayCardDatasId !== null &&
-			beforeIdentityFingerprint !== undefined &&
-			(settings.displayCardIdentityFingerprint === undefined ||
-				isSameEntityIdentity(
-					settings.displayCardIdentityFingerprint,
-					beforeIdentityFingerprint,
-				))
-				? settings.displayCardDatasId
-				: 0;
-		settings.displayCardDatasId = displayCardId;
-		settings.displayCardDataId = '';
-		settings.displayCardSourceMasterReleaseId = masterRelease.masterReleaseId;
-		settings.displayCardIdentityFingerprint = identityFingerprint;
+		const card = findUserCard(owned, visible.d_card_datas_id);
+		if (!card) return routeContext.respondError(c, 'userCardNotFound');
+		const beforeDisplayCardId = card.display_card_id ?? 0;
+		card.display_card_id = displayCardId;
 		persistRouteState(routeContext);
 		return c.json({
 			base_card_series_id: baseCardSeriesId,

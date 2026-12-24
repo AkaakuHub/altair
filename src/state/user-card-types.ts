@@ -32,6 +32,7 @@ export type UserCardCharacterBonusState = {
 export type UserCardDataState = JsonObject & {
 	source_master_release_id?: string;
 	identity_fingerprint?: EntityIdentityFingerprint;
+	display_card_id?: number;
 	d_card_datas_id: string;
 	card_datas_id: number;
 };
