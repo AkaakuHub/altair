@@ -8,6 +8,7 @@ export type CardLimitBreakRequirement = {
 
 export type CardSkillLevelUpRequirement = {
 	skillLevel: number;
+	items: { itemId: number; costNum: number }[];
 	costItemId1: number;
 	costNum1: number;
 	costItemId2: number;

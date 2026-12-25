@@ -23,7 +23,7 @@ export function getSkillLevelUpRequirements(
 	const rows = database
 		.query(
 			[
-				'SELECT skill_level, cost_items_id1, cost_num1, cost_items_id2, cost_num2, cost_items_id3, cost_num3',
+				'SELECT skill_level, cost_items_id1, cost_num1, cost_items_id2, cost_num2, cost_items_id3, cost_num3, cost_items_ids, cost_nums',
 				'FROM master_card_skill_level_up_materials',
 				'WHERE card_series_id = ? AND skill_type = ? AND skill_level >= ? AND skill_level < ?',
 				'ORDER BY skill_level',

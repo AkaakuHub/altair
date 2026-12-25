@@ -56,7 +56,7 @@ export function createCheckSkillLevelUpResponse(
 		return 'masterDataNotFound';
 	}
 	const requiredItemIds = uniqueNumbers(
-		requirements.flatMap(skillRequirementItemIds),
+		requirements.flatMap((r) => r.items.map((item) => item.itemId)),
 	);
 	const itemLookup = createUserItemLookup(inventory);
 	return {
@@ -127,7 +127,7 @@ export function applySkillLevelUp(
 	}
 	const totalCostByItemId = new Map<number, number>();
 	for (const requirement of requirements) {
-		for (const item of skillRequirementItems(requirement)) {
+		for (const item of requirement.items) {
 			totalCostByItemId.set(
 				item.itemId,
 				(totalCostByItemId.get(item.itemId) ?? 0) + item.costNum,
@@ -175,27 +175,4 @@ function findCardSkill(
 			typeof skill.skill_level === 'number' &&
 			typeof skill.max_skill_level === 'number',
 	);
-}
-
-function skillRequirementItemIds(requirement: SkillRequirement): number[] {
-	return skillRequirementItems(requirement).map((item) => item.itemId);
-}
-
-type SkillRequirement = {
-	costItemId1: number;
-	costNum1: number;
-	costItemId2: number;
-	costNum2: number;
-	costItemId3: number;
-	costNum3: number;
-};
-
-function skillRequirementItems(
-	requirement: SkillRequirement,
-): Array<{ itemId: number; costNum: number }> {
-	return [
-		{ itemId: requirement.costItemId1, costNum: requirement.costNum1 },
-		{ itemId: requirement.costItemId2, costNum: requirement.costNum2 },
-		{ itemId: requirement.costItemId3, costNum: requirement.costNum3 },
-	].filter((item) => item.itemId > 0 && item.costNum > 0);
 }

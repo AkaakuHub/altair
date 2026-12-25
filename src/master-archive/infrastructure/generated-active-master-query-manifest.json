@@ -1285,6 +1285,13 @@
 			},
 			{
 				"source": "field",
+				"fieldCrc": 2712329539,
+				"columnName": "cost_items_ids",
+				"type": "TEXT",
+				"binaryTypeCode": 16
+			},
+			{
+				"source": "field",
 				"fieldCrc": 3152894766,
 				"columnName": "cost_num1",
 				"type": "INTEGER",
@@ -1303,6 +1310,13 @@
 				"columnName": "cost_num3",
 				"type": "INTEGER",
 				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 591362962,
+				"columnName": "cost_nums",
+				"type": "TEXT",
+				"binaryTypeCode": 16
 			},
 			{
 				"source": "field",
@@ -1350,6 +1364,13 @@
 				"unique": false
 			},
 			{
+				"name": "idx_master_card_skill_level_up_materials_cost_items_ids",
+				"columns": [
+					"cost_items_ids"
+				],
+				"unique": false
+			},
+			{
 				"name": "idx_master_card_skill_level_up_materials_cost_num1",
 				"columns": [
 					"cost_num1"
@@ -1367,6 +1388,13 @@
 				"name": "idx_master_card_skill_level_up_materials_cost_num3",
 				"columns": [
 					"cost_num3"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_card_skill_level_up_materials_cost_nums",
+				"columns": [
+					"cost_nums"
 				],
 				"unique": false
 			},
