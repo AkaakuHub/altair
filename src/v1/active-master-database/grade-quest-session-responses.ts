@@ -1,5 +1,6 @@
 import type { Database } from 'bun:sqlite';
 import type { UserLiveState } from '../../state/user-live-state.ts';
+import { gradeQuestAccess } from './grade-quest-list-response.ts';
 import { getGradeQuestAddSkillIds } from './grade-quest-master.ts';
 import {
 	createGradeQuestStateBody,
@@ -21,7 +22,12 @@ export function setGradeQuestStart(
 	userLive: UserLiveState,
 ) {
 	const seriesId = parseGradeQuestStartRequest(body);
-	if (seriesId === 0) {
+	if (
+		seriesId === 0 ||
+		!gradeQuestAccess(database, userLive).some(
+			(row) => row.seriesId === seriesId && !row.locked,
+		)
+	) {
 		return undefined;
 	}
 	let gradeQuest = projectGradeQuest(database, userLive.currentGradeQuest);

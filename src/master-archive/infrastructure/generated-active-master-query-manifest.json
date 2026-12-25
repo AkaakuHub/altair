@@ -5016,6 +5016,85 @@
 		]
 	},
 	{
+		"tableLabel": "gradequestseasonreleasecond.tsv",
+		"databaseTableName": "master_grade_quest_season_release_cond",
+		"columns": [
+			{
+				"source": "field",
+				"fieldCrc": 189236109,
+				"columnName": "conditions_type",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 3427509777,
+				"columnName": "conditions_value",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 3890739503,
+				"columnName": "end_time",
+				"type": "TEXT",
+				"binaryTypeCode": 16
+			},
+			{
+				"source": "field",
+				"fieldCrc": 1804760148,
+				"columnName": "grade_quest_season_id",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 3607807256,
+				"columnName": "start_time",
+				"type": "TEXT",
+				"binaryTypeCode": 16
+			}
+		],
+		"primaryKey": [],
+		"indexes": [
+			{
+				"name": "idx_master_grade_quest_season_release_cond_conditions_type",
+				"columns": [
+					"conditions_type"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_grade_quest_season_release_cond_conditions_value",
+				"columns": [
+					"conditions_value"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_grade_quest_season_release_cond_end_time",
+				"columns": [
+					"end_time"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_grade_quest_season_release_cond_grade_quest_season_id",
+				"columns": [
+					"grade_quest_season_id"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_grade_quest_season_release_cond_start_time",
+				"columns": [
+					"start_time"
+				],
+				"unique": false
+			}
+		]
+	},
+	{
 		"tableLabel": "gradequestseries.tsv",
 		"databaseTableName": "master_grade_quest_series",
 		"columns": [
@@ -5025,6 +5104,13 @@
 				"columnName": "default_action_point",
 				"type": "INTEGER",
 				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 3921088773,
+				"columnName": "end_time",
+				"type": "TEXT",
+				"binaryTypeCode": 16
 			},
 			{
 				"source": "field",
@@ -5053,6 +5139,13 @@
 				"columnName": "sound_id",
 				"type": "INTEGER",
 				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 380661034,
+				"columnName": "start_time",
+				"type": "TEXT",
+				"binaryTypeCode": 16
 			}
 		],
 		"primaryKey": [],
@@ -5061,6 +5154,13 @@
 				"name": "idx_master_grade_quest_series_default_action_point",
 				"columns": [
 					"default_action_point"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_grade_quest_series_end_time",
+				"columns": [
+					"end_time"
 				],
 				"unique": false
 			},
@@ -5089,6 +5189,92 @@
 				"name": "idx_master_grade_quest_series_sound_id",
 				"columns": [
 					"sound_id"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_grade_quest_series_start_time",
+				"columns": [
+					"start_time"
+				],
+				"unique": false
+			}
+		]
+	},
+	{
+		"tableLabel": "gradequestseriesreleasecond.tsv",
+		"databaseTableName": "master_grade_quest_series_release_cond",
+		"columns": [
+			{
+				"source": "field",
+				"fieldCrc": 3205207110,
+				"columnName": "conditions_type",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 3226071358,
+				"columnName": "conditions_value",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 1491683974,
+				"columnName": "end_time",
+				"type": "TEXT",
+				"binaryTypeCode": 16
+			},
+			{
+				"source": "field",
+				"fieldCrc": 2535911531,
+				"columnName": "grade_quest_series_id",
+				"type": "INTEGER",
+				"binaryTypeCode": 32
+			},
+			{
+				"source": "field",
+				"fieldCrc": 4205289344,
+				"columnName": "start_time",
+				"type": "TEXT",
+				"binaryTypeCode": 16
+			}
+		],
+		"primaryKey": [],
+		"indexes": [
+			{
+				"name": "idx_master_grade_quest_series_release_cond_conditions_type",
+				"columns": [
+					"conditions_type"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_grade_quest_series_release_cond_conditions_value",
+				"columns": [
+					"conditions_value"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_grade_quest_series_release_cond_end_time",
+				"columns": [
+					"end_time"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_grade_quest_series_release_cond_grade_quest_series_id",
+				"columns": [
+					"grade_quest_series_id"
+				],
+				"unique": false
+			},
+			{
+				"name": "idx_master_grade_quest_series_release_cond_start_time",
+				"columns": [
+					"start_time"
 				],
 				"unique": false
 			}

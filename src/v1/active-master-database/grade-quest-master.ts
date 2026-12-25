@@ -3,7 +3,11 @@ import { musicListByColumnFromDatabase } from './music-list-data.ts';
 
 type GradeQuestSeriesRow = {
 	id: number;
-	order_id: number;
+	season_id: number;
+	season_type: number;
+	season_value: number;
+	series_type: number;
+	series_value: number;
 };
 
 export type GradeQuestRewardRow = {
@@ -18,27 +22,35 @@ type GradeQuestSquareRow = {
 	open_grade_quest_square_ids: string | null;
 };
 
-export function getGradeQuestSeasonIds(database: Database): number[] {
-	const rows = database
-		.query('SELECT id FROM master_grade_quest_season ORDER BY order_id')
-		.all() as Array<{ id: number }>;
-	return rows.map((row) => row.id);
-}
-
 export function getGradeQuestSeriesRows(
 	database: Database,
-	seasonId: number,
+	now: string,
 ): GradeQuestSeriesRow[] {
 	return database
-		.query(
+		.query<GradeQuestSeriesRow, [string]>(
 			[
-				'SELECT id, order_id',
-				'FROM master_grade_quest_series',
-				'WHERE grade_quest_season_id = ?',
-				'ORDER BY order_id',
+				'SELECT series.id, season.id AS season_id, sc.conditions_type AS season_type, sc.conditions_value AS season_value,',
+				'rc.conditions_type AS series_type, rc.conditions_value AS series_value',
+				'FROM master_grade_quest_season AS season',
+				'JOIN master_grade_quest_series AS series ON series.grade_quest_season_id=season.id',
+				'JOIN master_grade_quest_season_release_cond AS sc ON sc.grade_quest_season_id=season.id',
+				'JOIN master_grade_quest_series_release_cond AS rc ON rc.grade_quest_series_id=series.id',
+				'CROSS JOIN (SELECT datetime(?) AS at_time)',
+				'WHERE datetime(season.start_time)<=at_time AND at_time<datetime(season.end_time)',
+				'AND datetime(series.start_time)<=at_time AND at_time<datetime(series.end_time)',
+				'AND datetime(sc.start_time)<=at_time AND at_time<datetime(sc.end_time)',
+				'AND datetime(rc.start_time)<=at_time AND at_time<datetime(rc.end_time)',
+				'ORDER BY season.order_id, series.order_id',
 			].join(' '),
 		)
-		.all(seasonId) as GradeQuestSeriesRow[];
+		.all(now);
+}
+export function getGradeQuestRewardRows(database: Database) {
+	return database
+		.query<{ id: number; grade_quest_series_id: number }, []>(
+			'SELECT id, grade_quest_series_id FROM master_grade_quest_rewards ORDER BY grade_quest_series_id, order_id',
+		)
+		.all();
 }
 
 export function findGradeQuestDefaultActionPoint(
