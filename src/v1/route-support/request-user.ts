@@ -19,18 +19,20 @@ export function resolveRequestUser(
 	}
 	const user = getUsersBySessionToken(state.registeredUsers).get(token);
 	if (!user) return;
-	const device = detectResourceVersionPlatform(headers, undefined);
+	const platform = headers.get('x-platform-type');
+	const device = detectResourceVersionPlatform(
+		headers,
+		platform === '1' ? 1 : platform === '2' ? 2 : undefined,
+	);
 	const platformType =
-		headers.get('x-platform-type') === '3'
+		platform === '3'
 			? 3
 			: device === 'ios'
 				? 2
 				: device === 'android'
 					? 1
-					: user.platformType;
-	return platformType === undefined || platformType === user.platformType
-		? user
-		: { ...user, platformType };
+					: undefined;
+	return platformType === user.platformType ? user : { ...user, platformType };
 }
 
 function getUsersBySessionToken(

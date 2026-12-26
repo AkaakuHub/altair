@@ -68,7 +68,6 @@ const purchase = check.extend({
 		.pipe(testReceipt),
 });
 type Confirmation = {
-	platformType: number | undefined;
 	receipt: string;
 	productId: string;
 	expires: number;
@@ -90,19 +89,19 @@ export function createJewelShopRoutes(context: StateRouteContext) {
 	app.post('/v1/shop/check_purchase', async (c) => {
 		const user = getRequestUser(c, context);
 		if (user instanceof Response) return user;
+		if (!user.platformType) return c.json({ error: 'missingPlatform' }, 400);
+		const key = `${user.playerId}:${user.platformType}`;
 		const input = check.safeParse(await readJson(c.req.raw));
 		if (!input.success) return c.json({ error: 'invalidJewelOrder' }, 400);
 		const receipt = crypto.randomUUID();
 		const expires = Date.now() + 60000;
-		pending.set(user.playerId, {
-			platformType: user.platformType,
+		pending.set(key, {
 			productId: input.data.product_id,
 			receipt,
 			expires,
 		});
 		setTimeout(() => {
-			if (pending.get(user.playerId)?.receipt === receipt)
-				pending.delete(user.playerId);
+			if (pending.get(key)?.receipt === receipt) pending.delete(key);
 		}, 60000).unref();
 		c.header('cache-control', 'private, no-store');
 		return c.json({ receipt });
@@ -116,13 +115,14 @@ export function createJewelShopRoutes(context: StateRouteContext) {
 	app.post('/v1/jewel_shop/set_purchase', async (c) => {
 		const user = getRequestUser(c, context);
 		if (user instanceof Response) return user;
+		if (!user.platformType) return c.json({ error: 'missingPlatform' }, 400);
+		const key = `${user.playerId}:${user.platformType}`;
 		const input = purchase.safeParse(await readJson(c.req.raw));
 		if (!input.success) return c.json({ error: 'invalidJewelOrder' }, 400);
-		const confirmation = pending.get(user.playerId);
+		const confirmation = pending.get(key);
 		const { paid_jewel, free_jewel, confirmation: token } = input.data.receipt;
 		if (
 			!confirmation ||
-			confirmation.platformType !== user.platformType ||
 			confirmation.expires <= Date.now() ||
 			confirmation.productId !== product.product_id ||
 			confirmation.receipt !== token
@@ -136,7 +136,7 @@ export function createJewelShopRoutes(context: StateRouteContext) {
 			)
 		)
 			return c.json({ error: 'invalidJewelOrder' }, 400);
-		pending.delete(user.playerId);
+		pending.delete(key);
 		const { payment_items_id, name, product_id, tier } = product;
 		if (paid_jewel) addPaidSisca(context.state, user, paid_jewel, status);
 		if (free_jewel)

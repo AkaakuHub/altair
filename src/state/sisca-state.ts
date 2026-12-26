@@ -118,13 +118,16 @@ function createSiscaBalance(
 
 function paidSiscaField(user: RegisteredUserState) {
 	if (user.platformType === 3) return 'jewelPaidWeb';
-	return user.platformType === 2 ? 'jewelPaidApple' : 'jewelPaidGoogle';
+	if (user.platformType === 2) return 'jewelPaidApple';
+	if (user.platformType === 1) return 'jewelPaidGoogle';
+	return undefined;
 }
 export function getPlatformPaidSisca(
 	status: UserStatusState,
 	user: RegisteredUserState,
 ): number {
-	return status[paidSiscaField(user)] ?? 0;
+	const field = paidSiscaField(user);
+	return field ? (status[field] ?? 0) : 0;
 }
 function addPlatformPaidSisca(
 	status: UserStatusState,
@@ -132,5 +135,6 @@ function addPlatformPaidSisca(
 	amount: number,
 ): void {
 	const field = paidSiscaField(user);
+	if (!field) throw new Error('Missing paid SIsCa platform');
 	status[field] = (status[field] ?? 0) + amount;
 }
