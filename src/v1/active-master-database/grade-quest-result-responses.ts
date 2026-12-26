@@ -14,11 +14,24 @@ import {
 import { numberValue } from './json-utils.ts';
 
 export function getGradeResult(database: Database, userLive: UserLiveState) {
-	const gradeQuest = projectGradeQuest(database, userLive.currentGradeQuest);
 	const currentQuestLive = userLive.currentQuestLive;
-	if (gradeQuest === undefined || !currentQuestLive) {
+	if (
+		!currentQuestLive?.gradeResultPending ||
+		currentQuestLive.questLiveType !== 4 ||
+		!currentQuestLive.masterReleaseId ||
+		currentQuestLive.masterReleaseId !==
+			userLive.currentGradeQuest?.masterReleaseId
+	)
 		return undefined;
-	}
+	const gradeQuest = projectGradeQuest(database, userLive.currentGradeQuest);
+	if (!gradeQuest) return undefined;
+	const square = gradeQuest.squares.find(
+		(value) =>
+			value.targetId === currentQuestLive.stageId &&
+			(value.squareType === 3 || value.squareType === 7) &&
+			value.status === 1,
+	);
+	if (!square) return undefined;
 	const score = currentQuestLive.score;
 	const livePoint = Math.floor(score / 1000);
 	const requiredLivePoint = getGradeQuestRequiredLivePoint(
@@ -30,21 +43,17 @@ export function getGradeResult(database: Database, userLive: UserLiveState) {
 		gradeQuest.state.actionPoint - gradeQuest.state.resourceValue,
 	);
 	gradeQuest.state.resourceValue = 0;
-	const square = gradeQuest.squares.find(
-		(value) => value.targetId === currentQuestLive.stageId,
-	);
-	const beforeLivePoint = square?.livePoint ?? 0;
+	const beforeLivePoint = square.livePoint;
 	const totalLivePoint = beforeLivePoint + livePoint;
 	const questResult = totalLivePoint >= requiredLivePoint;
-	if (square) {
-		square.livePoint = totalLivePoint;
-		if (questResult) {
-			square.status = 2;
-			gradeQuest.state.currentSquareId = square.squareId;
-			openGradeQuestSquares(gradeQuest);
-		}
+	square.livePoint = totalLivePoint;
+	if (questResult) {
+		square.status = 2;
+		gradeQuest.state.currentSquareId = square.squareId;
+		openGradeQuestSquares(gradeQuest);
+	} else {
+		syncProjectedGradeQuestSquareProgress(gradeQuest);
 	}
-	syncProjectedGradeQuestSquareProgress(gradeQuest);
 	const allCleared = gradeQuest.squares
 		.filter((value) => value.squareType === 7)
 		.every((value) => value.status === 2);
@@ -91,6 +100,7 @@ export function getGradeResult(database: Database, userLive: UserLiveState) {
 		body.goal_clear_data = createGradeGoalClearData(gradeQuest);
 		userLive.currentGradeQuest = null;
 	}
+	userLive.currentQuestLive = null;
 	return { body, statusCode: 200 };
 }
 

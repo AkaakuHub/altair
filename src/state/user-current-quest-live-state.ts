@@ -13,6 +13,7 @@ export type UserCurrentQuestLiveState = {
 	startTime: string;
 	score: number;
 	playReport: string;
+	gradeResultPending?: true;
 };
 
 export function isUserCurrentQuestLiveState(
@@ -33,6 +34,8 @@ export function isUserCurrentQuestLiveState(
 		isJsonObject(value.characterBonus) &&
 		typeof value.startTime === 'string' &&
 		typeof value.score === 'number' &&
-		typeof value.playReport === 'string'
+		typeof value.playReport === 'string' &&
+		(value.gradeResultPending === undefined ||
+			value.gradeResultPending === true)
 	);
 }

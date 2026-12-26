@@ -5,7 +5,8 @@ import { numberField } from './json-utils.ts';
 
 export function setQuestStart(body: unknown, userLive: UserLiveState) {
 	const currentQuestLive = userLive.currentQuestLive;
-	if (!currentQuestLive) return undefined;
+	if (!currentQuestLive || currentQuestLive.gradeResultPending)
+		return undefined;
 	const questLiveId = getStringField(body, 'quest_live_id');
 	if (questLiveId.length > 0) {
 		currentQuestLive.questLiveId = questLiveId;
@@ -20,6 +21,11 @@ export function setQuestStart(body: unknown, userLive: UserLiveState) {
 export function setQuestFinish(body: unknown, userLive: UserLiveState) {
 	const currentQuestLive = userLive.currentQuestLive;
 	if (!currentQuestLive) return undefined;
+	if (currentQuestLive.questLiveType === 4) {
+		if (!currentQuestLive.startTime || currentQuestLive.gradeResultPending)
+			return undefined;
+		currentQuestLive.gradeResultPending = true;
+	}
 	currentQuestLive.score = numberField(body, 'score');
 	currentQuestLive.playReport = getStringField(body, 'play_report');
 	return {

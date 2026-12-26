@@ -26,7 +26,10 @@ export function registerGradeQuestResultRoutes(
 		const userLiveResult = getRequestUserLiveState(c, routeContext);
 		if (userLiveResult instanceof Response) return userLiveResult;
 		const userLive = userLiveResult.value;
-		if (userLive.currentGradeQuest === null) {
+		if (
+			userLive.currentGradeQuest === null ||
+			!userLive.currentQuestLive?.gradeResultPending
+		) {
 			return routeContext.respondError(c, 'questLiveNotStarted');
 		}
 		const currentGradeQuest = userLive.currentGradeQuest;
@@ -42,16 +45,19 @@ export function registerGradeQuestResultRoutes(
 		if (database instanceof Response) return database;
 		const response = runRewardClaimMutation(routeContext.state, () => {
 			const result = getGradeResult(database, userLive);
+			if (!result) return undefined;
 			applyGradeQuestRewards(
 				c,
 				routeContext,
 				user,
-				result?.body,
+				result.body,
 				database,
 				sourceMasterReleaseId,
 			);
 			return result;
 		});
+		if (!response)
+			return routeContext.respondError(c, 'questLiveSettingInvalid');
 		persistRouteState(routeContext);
 		return routeContext.respondStored(c, routeContext.defaultHeaders, response);
 	});
