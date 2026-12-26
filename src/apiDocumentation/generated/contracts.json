@@ -9001,8 +9001,7 @@
                 "type": "number"
               },
               "play_status": {
-                "type": "number",
-                "default": 0
+                "type": "number"
               },
               "is_lock": {
                 "type": "boolean"
@@ -9019,8 +9018,7 @@
                       "type": "number"
                     },
                     "play_status": {
-                      "type": "number",
-                      "default": 0
+                      "type": "number"
                     },
                     "is_lock": {
                       "type": "boolean"

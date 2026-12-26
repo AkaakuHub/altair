@@ -23,7 +23,10 @@ import {
 	resolveMasterReleaseBoundSessionDatabase,
 } from '../route-support/master-release-bound-session.ts';
 import { getRequestUserLiveSession } from '../route-support/request-user-state.ts';
-import { persistRouteState } from '../route-support/route-state.ts';
+import {
+	persistRouteState,
+	persistRouteStateIfChanged,
+} from '../route-support/route-state.ts';
 import type { StateRouteContext } from '../route-support/state-route-context.ts';
 
 export function registerGradeQuestSessionRoutes(
@@ -51,15 +54,20 @@ export function registerGradeQuestSessionRoutes(
 			c,
 			session.user,
 		);
+		const body = await readJson(c.req.raw);
+		const previous = session.userLive.currentGradeQuest;
 		const response = setGradeQuestStart(
 			masterRelease.database,
 			masterRelease.masterReleaseId,
-			await readJson(c.req.raw),
+			body,
 			session.userLive,
 		);
 		if (!response)
 			return routeContext.respondError(c, 'questLiveSettingInvalid');
-		persistRouteState(routeContext);
+		persistRouteStateIfChanged(
+			routeContext,
+			previous !== session.userLive.currentGradeQuest,
+		);
 		return routeContext.respondStored(c, routeContext.defaultHeaders, response);
 	});
 

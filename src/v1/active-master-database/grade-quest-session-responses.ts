@@ -21,6 +21,13 @@ export function setGradeQuestStart(
 	userLive: UserLiveState,
 ) {
 	const seriesId = parseGradeQuestStartRequest(body);
+	const current = userLive.currentGradeQuest;
+	if (
+		current &&
+		(current.seriesId !== seriesId ||
+			current.masterReleaseId !== masterReleaseId)
+	)
+		return undefined;
 	if (
 		seriesId === 0 ||
 		!gradeQuestAccess(database, userLive).some(
@@ -29,19 +36,19 @@ export function setGradeQuestStart(
 	) {
 		return undefined;
 	}
-	let gradeQuest = projectGradeQuest(database, userLive.currentGradeQuest);
-	if (gradeQuest?.state.seriesId !== seriesId) {
-		const initialized = initializeGradeQuest(database, seriesId);
-		if (initialized === undefined) return undefined;
-		initialized.masterReleaseId = masterReleaseId;
-		userLive.currentGradeQuest = initialized;
-		gradeQuest = projectGradeQuest(database, initialized);
-	}
+	const state = current ?? initializeGradeQuest(database, seriesId);
+	if (!state) return undefined;
+	const gradeQuest = projectGradeQuest(database, state);
 	if (gradeQuest === undefined) {
 		return undefined;
 	}
+	const response = createGradeQuestStateBody(database, gradeQuest, userLive);
+	if (!current) {
+		state.masterReleaseId = masterReleaseId;
+		userLive.currentGradeQuest = state;
+	}
 	return {
-		body: createGradeQuestStateBody(database, gradeQuest, userLive),
+		body: response,
 		statusCode: 200,
 	};
 }

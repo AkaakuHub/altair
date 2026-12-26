@@ -47,6 +47,7 @@ function groupById<T>(rows: readonly T[], id: (row: T) => number) {
 	return result;
 }
 export function getGradeQuestList(database: Database, userLive: UserLiveState) {
+	const playing = userLive.currentGradeQuest?.seriesId;
 	const seasons = groupById(
 		gradeQuestAccess(database, userLive),
 		(row) => row.seasonId,
@@ -59,12 +60,12 @@ export function getGradeQuestList(database: Database, userLive: UserLiveState) {
 		body: {
 			quest_season_list: Array.from(seasons, ([id, rows]) => ({
 				grade_quest_season_id: id,
-				play_status: 0,
+				play_status: rows.some((row) => row.seriesId === playing) ? 1 : 0,
 				is_lock: rows[0]?.seasonLocked !== false,
 				clear_num: rows.filter((row) => row.clearStatus > 0).length,
 				quest_series_list: rows.map((row) => ({
 					grade_quest_series_id: row.seriesId,
-					play_status: 0,
+					play_status: row.seriesId === playing ? 1 : 0,
 					is_lock: row.locked,
 					clear_status: row.clearStatus,
 					reward_list: (rewards.get(row.seriesId) ?? []).map((reward) => ({
