@@ -57,6 +57,8 @@ export function registerGradeQuestSessionRoutes(
 			await readJson(c.req.raw),
 			session.userLive,
 		);
+		if (!response)
+			return routeContext.respondError(c, 'questLiveSettingInvalid');
 		persistRouteState(routeContext);
 		return routeContext.respondStored(c, routeContext.defaultHeaders, response);
 	});
@@ -82,6 +84,8 @@ export function registerGradeQuestSessionRoutes(
 			await readJson(c.req.raw),
 			session.userLive,
 		);
+		if (!response)
+			return routeContext.respondError(c, 'questLiveSettingInvalid');
 		persistRouteState(routeContext);
 		return routeContext.respondStored(c, routeContext.defaultHeaders, response);
 	});
@@ -107,6 +111,8 @@ export function registerGradeQuestSessionRoutes(
 			await readJson(c.req.raw),
 			session.userLive,
 		);
+		if (!response)
+			return routeContext.respondError(c, 'questLiveSettingInvalid');
 		persistRouteState(routeContext);
 		return routeContext.respondStored(c, routeContext.defaultHeaders, response);
 	});

@@ -7,7 +7,6 @@ import {
 	initializeGradeQuest,
 	openGradeQuestSquares,
 	projectGradeQuest,
-	syncProjectedGradeQuestSquareProgress,
 } from './grade-quest-projection.ts';
 import {
 	parseGradeQuestActionRequest,
@@ -60,23 +59,28 @@ export function setGradeQuestAction(
 	const square = gradeQuest.squares.find(
 		(value) => value.squareId === squareId,
 	);
-	const squareType = square?.squareType ?? 2;
-	const targetId = square?.targetId ?? 0;
-	if (square) {
-		square.status = 2;
-		gradeQuest.state.currentSquareId = squareId;
-		gradeQuest.state.actionPoint = Math.max(
-			0,
-			gradeQuest.state.actionPoint - square.actionPointCost,
-		);
-		openGradeQuestSquares(gradeQuest);
-	}
+	if (
+		!square ||
+		square.status !== 1 ||
+		square.squareType === 3 ||
+		square.squareType === 7 ||
+		square.actionPointCost > gradeQuest.state.actionPoint
+	)
+		return undefined;
+	const { squareType, targetId } = square;
+	const offered =
+		squareType === 4 ? getGradeQuestAddSkillIds(database, targetId) : null;
+	if (offered?.length) gradeQuest.state.pendingSkillIds = offered;
+	else delete gradeQuest.state.pendingSkillIds;
+	square.status = 2;
+	gradeQuest.state.currentSquareId = squareId;
+	gradeQuest.state.actionPoint -= square.actionPointCost;
+	openGradeQuestSquares(gradeQuest);
 	return {
 		body: {
 			action_point: gradeQuest.state.actionPoint,
 			square_type: squareType,
-			add_skill_id_list:
-				squareType === 4 ? getGradeQuestAddSkillIds(database, targetId) : null,
+			add_skill_id_list: offered,
 		},
 		statusCode: 200,
 	};
@@ -92,17 +96,24 @@ export function setGradeQuestAddSkill(
 		return undefined;
 	}
 	const request = parseGradeQuestAddSkillRequest(body);
-	if (request.gradeAddSkillsId > 0) {
+	const square = gradeQuest.squares.find(
+		(value) => value.squareId === request.gradeQuestSquareId,
+	);
+	if (
+		!square ||
+		square.status !== 2 ||
+		square.squareId !== gradeQuest.state.currentSquareId
+	)
+		return undefined;
+	if (request.gradeAddSkillsId !== 0) {
+		if (
+			square.squareType !== 4 ||
+			!gradeQuest.state.pendingSkillIds?.includes(request.gradeAddSkillsId)
+		)
+			return undefined;
 		gradeQuest.state.activeAddSkillIds.push(request.gradeAddSkillsId);
 	}
-	const squareId = request.gradeQuestSquareId;
-	const square = gradeQuest.squares.find(
-		(value) => value.squareId === squareId,
-	);
-	if (square) {
-		square.status = 2;
-		syncProjectedGradeQuestSquareProgress(gradeQuest);
-	}
+	delete gradeQuest.state.pendingSkillIds;
 	return {
 		body: { action_point: gradeQuest.state.actionPoint },
 		statusCode: 200,

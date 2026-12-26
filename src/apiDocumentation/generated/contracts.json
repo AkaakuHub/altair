@@ -9305,8 +9305,9 @@
         },
         "lot_add_skill_id_list": {
           "type": "array",
-          "minItems": 0,
-          "maxItems": 0
+          "items": {
+            "type": "number"
+          }
         },
         "reward_list": {
           "type": "array",

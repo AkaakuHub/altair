@@ -157,7 +157,7 @@ export function createGradeQuestStateBody(
 		action_point: gradeQuest.state.actionPoint,
 		quest_square_list: createGradeQuestSquareList(gradeQuest),
 		active_add_skill_id_list: gradeQuest.state.activeAddSkillIds,
-		lot_add_skill_id_list: [] satisfies [],
+		lot_add_skill_id_list: gradeQuest.state.pendingSkillIds ?? [],
 		reward_list: createGradeQuestRewardList(gradeQuest, false),
 		point_bonus_list: [
 			{

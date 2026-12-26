@@ -19,6 +19,7 @@ export type UserGradeQuestState = {
 	resourceValue: number;
 	squares: UserGradeQuestSquareState[];
 	activeAddSkillIds: number[];
+	pendingSkillIds?: number[];
 };
 
 export type UserGradeQuestProgressState = {
@@ -73,6 +74,9 @@ export function isUserGradeQuestState(
 		typeof value.currentSquareId === 'number' &&
 		typeof value.resourceValue === 'number' &&
 		isArrayOf(value.squares, isUserGradeQuestSquareState) &&
+		(value.pendingSkillIds === undefined ||
+			(Array.isArray(value.pendingSkillIds) &&
+				value.pendingSkillIds.every(Number.isSafeInteger))) &&
 		Array.isArray(value.activeAddSkillIds) &&
 		value.activeAddSkillIds.every((skillId) => typeof skillId === 'number')
 	);
