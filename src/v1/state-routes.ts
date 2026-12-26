@@ -7,7 +7,6 @@ import {
 	type StateRouteDependencies,
 	type StateRouteProjection,
 } from './route-support/state-route-context.ts';
-import { webArchiveCatalog } from './route-support/web-archive-catalog.ts';
 import { webPlayerProgress } from './route-support/web-player-progress.ts';
 import { createAccountRoutes } from './state-routes/account-routes.ts';
 import { createAppContentRoutes } from './state-routes/app-content-routes.ts';
@@ -44,10 +43,6 @@ export function createStateRoutes(
 	);
 	const app = new Hono();
 
-	app.post('/v1/web/archives', (c) => webArchiveCatalog(c, routeContext));
-	app.post('/v1/web/archives/:id', (c) =>
-		webArchiveCatalog(c, routeContext, c.req.param('id')),
-	);
 	app.post('/v1/web/player_progress', (c) =>
 		webPlayerProgress(c, routeContext),
 	);
