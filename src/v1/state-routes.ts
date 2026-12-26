@@ -7,6 +7,7 @@ import {
 	type StateRouteDependencies,
 	type StateRouteProjection,
 } from './route-support/state-route-context.ts';
+import { webPlayerProgress } from './route-support/web-player-progress.ts';
 import { createAccountRoutes } from './state-routes/account-routes.ts';
 import { createAppContentRoutes } from './state-routes/app-content-routes.ts';
 import { createArchiveRoutes } from './state-routes/archive-routes.ts';
@@ -42,6 +43,9 @@ export function createStateRoutes(
 	);
 	const app = new Hono();
 
+	app.post('/v1/web/player_progress', (c) =>
+		webPlayerProgress(c, routeContext),
+	);
 	app.route('/', createAccountRoutes(routeContext));
 	app.route('/', createArchiveRoutes(routeContext));
 	app.route('/', createChapterRoutes(routeContext));
