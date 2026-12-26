@@ -22,23 +22,49 @@ test('自己ホストの購入確認は本人の商品に限り一度だけ反�
 			),
 		})
 		.parse(await (await postJson(app, list, {})).json());
-	const paid = data.jewel_shop_item_info.find((p) => p.paid_jewel === 100);
-	const free = data.jewel_shop_item_info.find((p) => p.free_jewel === 10);
-	if (!paid || !free) throw Error();
-	const order = { shop_type: 1, product_id: paid.product_id };
+	const [item] = data.jewel_shop_item_info;
+	expect(data.jewel_shop_item_info).toHaveLength(1);
+	if (!item) throw Error();
+	const order = { shop_type: 1, product_id: item.product_id };
 	const before = getState().userStatuses[0];
 	if (!before) throw Error();
 	const { jewelPaidGoogle, jewelFree } = before;
 	const confirmation = z.object({ receipt: z.uuid() });
-	const ticket = confirmation.parse(
+	const { receipt: token } = confirmation.parse(
 		await (await postJson(app, check, order)).json(),
 	);
+	const ticket = {
+		receipt: JSON.stringify({
+			confirmation: token,
+			paid_jewel: 137,
+			free_jewel: 52,
+		}),
+	};
+	for (const [paid_jewel, free_jewel] of [
+		[0, 0],
+		[0, -1],
+		[1.5, 1],
+		[Number.MAX_SAFE_INTEGER, 2],
+	]) {
+		expect(
+			(
+				await postJson(app, buy, {
+					...order,
+					receipt: JSON.stringify({
+						confirmation: token,
+						paid_jewel,
+						free_jewel,
+					}),
+				})
+			).ok,
+		).toBe(false);
+	}
 	expect(
 		(
 			await postJson(app, buy, {
 				...order,
 				...ticket,
-				product_id: free.product_id,
+				product_id: 0,
 			})
 		).ok,
 	).toBe(false);
@@ -50,14 +76,9 @@ test('自己ホストの購入確認は本人の商品に限り一度だけ反�
 		postJson(app, buy, { ...order, ...ticket }),
 	]);
 	expect(attempts.filter((r) => r.ok)).toHaveLength(1);
-	const next = { shop_type: 1, product_id: free.product_id };
-	const second = confirmation.parse(
-		await (await postJson(app, check, next)).json(),
-	);
-	expect((await postJson(app, buy, { ...next, ...second })).ok).toBe(true);
 	expect(getState().userStatuses[0]).toMatchObject({
-		jewelPaidGoogle: jewelPaidGoogle + 100,
-		jewelFree: jewelFree + 10,
+		jewelPaidGoogle: jewelPaidGoogle + 137,
+		jewelFree: jewelFree + 52,
 		jewelPaidApple: 0,
 	});
 });
