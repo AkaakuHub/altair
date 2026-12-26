@@ -7929,13 +7929,8 @@
     "ProfileReportRequest.1998ffcc": {
       "$ref": "#/components/schemas/ProfileReportRequest"
     },
-    "QuestLiveStartRequest.c9b58060": {
-      "type": "object",
-      "properties": {
-        "quest_live_id": {
-          "type": "string"
-        }
-      }
+    "QuestLiveStartRequest.0db71c79": {
+      "$ref": "#/components/schemas/QuestLiveStartRequest"
     },
     "QuestLiveStartResponse.835a557e": {
       "type": "object",
@@ -7946,6 +7941,17 @@
       },
       "required": [
         "quest_start_time"
+      ]
+    },
+    "QuestLiveIdRequest.2b55b262": {
+      "type": "object",
+      "properties": {
+        "quest_live_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "quest_live_id"
       ]
     },
     "QuestLiveInfoResponse.5b19db62": {
@@ -8097,16 +8103,8 @@
         "section_skill_list"
       ]
     },
-    "QuestLiveFinishRequest.37f09d80": {
-      "type": "object",
-      "properties": {
-        "score": {
-          "type": "number"
-        },
-        "play_report": {
-          "type": "string"
-        }
-      }
+    "QuestLiveFinishRequest.d24fb513": {
+      "$ref": "#/components/schemas/QuestLiveFinishRequest"
     },
     "QuestLiveFinishResponse.d0d33d68": {
       "type": "object",
@@ -8134,6 +8132,9 @@
         "quest_result",
         "return_resource"
       ]
+    },
+    "QuestLiveRetireRequest.12643ead": {
+      "$ref": "#/components/schemas/QuestLiveRetireRequest"
     },
     "QuestLiveRetireResponse.fe46aedf": {
       "type": "object",
@@ -9616,6 +9617,17 @@
         "music_list"
       ]
     },
+    "GrandPrixScopeRequest.e71b11a5": {
+      "type": "object",
+      "properties": {
+        "grand_prix_id": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "grand_prix_id"
+      ]
+    },
     "GrandPrixTopInfoResponse.7bf45d8e": {
       "type": "object",
       "properties": {
@@ -9772,17 +9784,6 @@
         "status",
         "within_guild_ranking"
       ]
-    },
-    "GrandPrixScopeRequest.e71b11a5": {
-      "type": "object",
-      "properties": {
-        "quest_id": {
-          "type": "number"
-        },
-        "stage_id": {
-          "type": "number"
-        }
-      }
     },
     "GrandPrixStageSelectResponse.2b47f8b1": {
       "type": "object",
@@ -10010,13 +10011,28 @@
         "stage_reward_list"
       ]
     },
-    "GrandPrixRankingRequest.6f093a5f": {
+    "GrandPrixRankingRequest.ad8e0121": {
       "type": "object",
       "properties": {
+        "grand_prix_id": {
+          "type": "number"
+        },
         "ranking_type": {
           "type": "number"
+        },
+        "get_rank_type": {
+          "type": "number"
+        },
+        "target_rank": {
+          "type": "number"
         }
-      }
+      },
+      "required": [
+        "get_rank_type",
+        "grand_prix_id",
+        "ranking_type",
+        "target_rank"
+      ]
     },
     "GrandPrixRankingResponse.4d80096d": {
       "type": "object",
@@ -15427,6 +15443,113 @@
         }
       ]
     },
+    "QuestLiveStartRequest": {
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "quest_live_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "quest_live_id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "init_hand_data": {
+              "type": "string"
+            },
+            "is_video_mode": {
+              "type": "boolean"
+            },
+            "character_voices_id": {
+              "type": "number"
+            },
+            "friend_card_player_id": {
+              "type": "string"
+            },
+            "friend_card_id": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "QuestLiveFinishRequest": {
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "quest_live_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "quest_live_id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "character_voices_id_list": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "character_voices_id_list"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "number"
+            },
+            "score2": {
+              "type": "string"
+            },
+            "play_report": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "QuestLiveRetireRequest": {
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "quest_live_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "quest_live_id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "character_voices_id_list": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "character_voices_id_list"
+          ]
+        }
+      ]
+    },
     "QuestLiveSettingRequest": {
       "allOf": [
         {
@@ -16053,6 +16176,21 @@
             },
             "is_rehearsal": {
               "type": "boolean"
+            },
+            "character_voices_id": {
+              "type": "number"
+            },
+            "resource_value": {
+              "type": "number"
+            },
+            "rental_deck_id": {
+              "type": "number"
+            },
+            "friend_card_player_id": {
+              "type": "string"
+            },
+            "friend_card_id": {
+              "type": "string"
             }
           }
         }
@@ -18210,28 +18348,28 @@
     {
       "method": "post",
       "path": "/v1/in_quest_live/set_start",
-      "requestSchema": "QuestLiveStartRequest.c9b58060",
+      "requestSchema": "QuestLiveStartRequest.0db71c79",
       "responseSchema": "QuestLiveStartResponse.835a557e",
       "requiresSession": true
     },
     {
       "method": "post",
       "path": "/v1/in_quest_live/get_live_info",
-      "requestSchema": "EmptyRequest.2b810c0d",
+      "requestSchema": "QuestLiveIdRequest.2b55b262",
       "responseSchema": "QuestLiveInfoResponse.5b19db62",
       "requiresSession": true
     },
     {
       "method": "post",
       "path": "/v1/in_quest_live/set_finish",
-      "requestSchema": "QuestLiveFinishRequest.37f09d80",
+      "requestSchema": "QuestLiveFinishRequest.d24fb513",
       "responseSchema": "QuestLiveFinishResponse.d0d33d68",
       "requiresSession": true
     },
     {
       "method": "post",
       "path": "/v1/in_quest_live/set_retire",
-      "requestSchema": "EmptyRequest.2b810c0d",
+      "requestSchema": "QuestLiveRetireRequest.12643ead",
       "responseSchema": "QuestLiveRetireResponse.fe46aedf",
       "requiresSession": true
     },
@@ -18252,7 +18390,7 @@
     {
       "method": "post",
       "path": "/v1/out_quest_live/get_result",
-      "requestSchema": "EmptyRequest.2b810c0d",
+      "requestSchema": "QuestLiveIdRequest.2b55b262",
       "responseSchema": "QuestResultResponse.bc6cbb73",
       "requiresSession": true
     },
@@ -18364,7 +18502,7 @@
     {
       "method": "post",
       "path": "/v1/out_quest_live/grade/get_result",
-      "requestSchema": "EmptyRequest.2b810c0d",
+      "requestSchema": "QuestLiveIdRequest.2b55b262",
       "responseSchema": "GradeQuestResultResponse.59d9f353",
       "requiresSession": true
     },
@@ -18406,7 +18544,7 @@
     {
       "method": "post",
       "path": "/v1/out_quest_live/grand_prix/get_top_info",
-      "requestSchema": "EmptyRequest.2b810c0d",
+      "requestSchema": "GrandPrixScopeRequest.e71b11a5",
       "responseSchema": "GrandPrixTopInfoResponse.7bf45d8e",
       "requiresSession": true
     },
@@ -18434,7 +18572,7 @@
     {
       "method": "post",
       "path": "/v1/out_quest_live/grand_prix/get_ranking_list",
-      "requestSchema": "GrandPrixRankingRequest.6f093a5f",
+      "requestSchema": "GrandPrixRankingRequest.ad8e0121",
       "responseSchema": "GrandPrixRankingResponse.4d80096d",
       "requiresSession": true
     },
@@ -18448,7 +18586,7 @@
     {
       "method": "post",
       "path": "/v1/out_quest_live/grand_prix/get_result",
-      "requestSchema": "EmptyRequest.2b810c0d",
+      "requestSchema": "QuestLiveIdRequest.2b55b262",
       "responseSchema": "GrandPrixResultResponse.7d6231f2",
       "requiresSession": true
     },
@@ -18469,7 +18607,7 @@
     {
       "method": "post",
       "path": "/v1/out_quest_live/music_learning/get_result",
-      "requestSchema": "EmptyRequest.2b810c0d",
+      "requestSchema": "QuestLiveIdRequest.2b55b262",
       "responseSchema": "MusicLearningResultResponse.b3f98592",
       "requiresSession": true
     },

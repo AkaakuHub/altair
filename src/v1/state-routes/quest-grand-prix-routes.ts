@@ -12,7 +12,6 @@ import {
 	getGrandPrixTopInfo,
 } from '../active-master-database/grand-prix-top-ranking-response-service.ts';
 import { readJson } from '../http/read-json.ts';
-import type { EmptyRequest } from '../response-types/empty-request.ts';
 import type {
 	GrandPrixRankingRequest,
 	GrandPrixScopeRequest,
@@ -27,6 +26,7 @@ import type {
 } from '../response-types/quest-extended-response-types.ts';
 import type {
 	QuestIdRequest,
+	QuestLiveIdRequest,
 	QuestStageIdRequest,
 } from '../response-types/quest-request-types.ts';
 import type { GrandPrixResultResponse } from '../response-types/quest-result-response-types.ts';
@@ -50,7 +50,7 @@ export function createGrandPrixQuestRoutes(
 	const app = new Hono();
 	const { defaultHeaders, respondStored, state } = routeContext;
 
-	typedEndpoint<EmptyRequest, GrandPrixTopInfoResponse>({
+	typedEndpoint<GrandPrixScopeRequest, GrandPrixTopInfoResponse>({
 		requiresSession: true,
 	});
 	app.post('/v1/out_quest_live/grand_prix/get_top_info', async (c) => {
@@ -180,7 +180,7 @@ export function createGrandPrixQuestRoutes(
 			),
 		);
 	});
-	typedEndpoint<EmptyRequest, GrandPrixResultResponse>({
+	typedEndpoint<QuestLiveIdRequest, GrandPrixResultResponse>({
 		requiresSession: true,
 	});
 	app.post('/v1/out_quest_live/grand_prix/get_result', (c) => {

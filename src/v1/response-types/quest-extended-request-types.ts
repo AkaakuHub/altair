@@ -4,5 +4,10 @@ export type GradeQuestAddSkillRequest = GradeQuestSquareRequest & {
 	grade_add_skills_id: number;
 };
 export type MusicLearningMusicRequest = { music_id: number };
-export type GrandPrixScopeRequest = { quest_id?: number; stage_id?: number };
-export type GrandPrixRankingRequest = { ranking_type?: number };
+export type GrandPrixScopeRequest = { grand_prix_id: number };
+export type GrandPrixRankingRequest = {
+	grand_prix_id: number;
+	ranking_type: number;
+	get_rank_type: number;
+	target_rank: number;
+};

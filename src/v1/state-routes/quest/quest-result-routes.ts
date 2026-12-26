@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { consumeDailyQuestTicket } from '../../../state/daily-quest-state.ts';
 import { getQuestResult } from '../../active-master-database/quest-live-result-response.ts';
-import type { EmptyRequest } from '../../response-types/empty-request.ts';
+import type { QuestLiveIdRequest } from '../../response-types/quest-request-types.ts';
 import type { QuestResultResponse } from '../../response-types/quest-result-response-types.ts';
 import { getCurrentQuestLiveState } from '../../route-support/current-quest-live-state.ts';
 import { typedEndpoint } from '../../route-support/endpoint-source.ts';
@@ -19,7 +19,9 @@ import type { StateRouteContext } from '../../route-support/state-route-context.
 export function createQuestResultRoutes(routeContext: StateRouteContext): Hono {
 	const app = new Hono();
 	const { defaultHeaders, respondStored } = routeContext;
-	typedEndpoint<EmptyRequest, QuestResultResponse>({ requiresSession: true });
+	typedEndpoint<QuestLiveIdRequest, QuestResultResponse>({
+		requiresSession: true,
+	});
 	app.post('/v1/out_quest_live/get_result', (c) => {
 		const currentQuestLive = getCurrentQuestLiveState(c, routeContext);
 		if (currentQuestLive instanceof Response) return currentQuestLive;

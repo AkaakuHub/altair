@@ -1,7 +1,7 @@
 import type { Hono } from 'hono';
 import { runRewardClaimMutation } from '../../application/reward-claim-service.ts';
 import { getGradeResult } from '../active-master-database/grade-quest-result-responses.ts';
-import type { EmptyRequest } from '../response-types/empty-request.ts';
+import type { QuestLiveIdRequest } from '../response-types/quest-request-types.ts';
 import type { GradeQuestResultResponse } from '../response-types/quest-result-response-types.ts';
 import { typedEndpoint } from '../route-support/endpoint-source.ts';
 import { applyGradeQuestRewards } from '../route-support/grade-quest-rewards.ts';
@@ -17,7 +17,7 @@ export function registerGradeQuestResultRoutes(
 	app: Hono,
 	routeContext: StateRouteContext,
 ): void {
-	typedEndpoint<EmptyRequest, GradeQuestResultResponse>({
+	typedEndpoint<QuestLiveIdRequest, GradeQuestResultResponse>({
 		requiresSession: true,
 	});
 	app.post('/v1/out_quest_live/grade/get_result', (c) => {

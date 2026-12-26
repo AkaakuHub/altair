@@ -15,6 +15,7 @@ import type {
 	MusicLearningResultResponse,
 	MusicLearningSelectResponse,
 } from '../response-types/quest-extended-response-types.ts';
+import type { QuestLiveIdRequest } from '../response-types/quest-request-types.ts';
 import { getCurrentQuestLiveState } from '../route-support/current-quest-live-state.ts';
 import { typedEndpoint } from '../route-support/endpoint-source.ts';
 import { resolveMasterReleaseBoundSessionDatabase } from '../route-support/master-release-bound-session.ts';
@@ -89,7 +90,7 @@ export function createQuestMusicLearningRoutes(
 		persistRouteState(routeContext);
 		return respondStored(c, defaultHeaders, response);
 	});
-	typedEndpoint<EmptyRequest, MusicLearningResultResponse>({
+	typedEndpoint<QuestLiveIdRequest, MusicLearningResultResponse>({
 		requiresSession: true,
 	});
 	app.post('/v1/out_quest_live/music_learning/get_result', (c) => {

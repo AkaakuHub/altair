@@ -6,7 +6,6 @@ import {
 	setQuestStart,
 } from '../../active-master-database/quest-live-lifecycle-responses.ts';
 import { readJson } from '../../http/read-json.ts';
-import type { EmptyRequest } from '../../response-types/empty-request.ts';
 import type {
 	QuestLiveFinishResponse,
 	QuestLiveInfoResponse,
@@ -15,6 +14,8 @@ import type {
 } from '../../response-types/quest-live-response-types.ts';
 import type {
 	QuestLiveFinishRequest,
+	QuestLiveIdRequest,
+	QuestLiveRetireRequest,
 	QuestLiveStartRequest,
 } from '../../response-types/quest-request-types.ts';
 import { typedEndpoint } from '../../route-support/endpoint-source.ts';
@@ -48,7 +49,9 @@ export function createQuestLiveLifecycleRoutes(
 		persistRouteState(routeContext);
 		return respondStored(c, defaultHeaders, response);
 	});
-	typedEndpoint<EmptyRequest, QuestLiveInfoResponse>({ requiresSession: true });
+	typedEndpoint<QuestLiveIdRequest, QuestLiveInfoResponse>({
+		requiresSession: true,
+	});
 	app.post('/v1/in_quest_live/get_live_info', (c) => {
 		const session = getRequestUserLiveSession(c, routeContext);
 		if (session instanceof Response) return session;
@@ -95,7 +98,7 @@ export function createQuestLiveLifecycleRoutes(
 		persistRouteState(routeContext);
 		return respondStored(c, defaultHeaders, response);
 	});
-	typedEndpoint<EmptyRequest, QuestLiveRetireResponse>({
+	typedEndpoint<QuestLiveRetireRequest, QuestLiveRetireResponse>({
 		requiresSession: true,
 	});
 	app.post('/v1/in_quest_live/set_retire', (c) => {
