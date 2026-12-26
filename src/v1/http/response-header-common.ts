@@ -10,7 +10,7 @@ import {
 	resourceVersionPlaceholder,
 	stateHeaderValue,
 } from './response-header-definitions.ts';
-import { renderStateHeaderValue } from './response-state-headers.ts';
+import { createStateHeaderRenderer } from './response-state-headers.ts';
 
 export function applyHeaders(
 	c: Context,
@@ -37,6 +37,7 @@ export function applyHeaders(
 		resourceVersions,
 		state.resourceVersionOverrides,
 	);
+	const renderState = createStateHeaderRenderer(state, responseHeaderContext);
 	for (const [name, value] of headers) {
 		c.header(
 			name,
@@ -45,8 +46,7 @@ export function applyHeaders(
 				value,
 				dateGmt,
 				responseResourceVersion,
-				state,
-				responseHeaderContext,
+				renderState(name),
 			),
 		);
 	}
@@ -57,10 +57,8 @@ function renderHeaderValue(
 	value: string,
 	dateGmt: string,
 	responseResourceVersion: string,
-	state: ServerState,
-	context: ResponseHeaderContext,
+	stateHeader: string | undefined,
 ): string {
-	const stateHeader = renderStateHeaderValue(name, state, context);
 	if (stateHeader !== undefined) return stateHeader;
 	if (value === stateHeaderValue) {
 		throw new Error(`Missing state response header renderer: ${name}`);
