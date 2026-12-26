@@ -1,5 +1,8 @@
 import { expect, test } from 'bun:test';
 import { z } from 'zod';
+import { createSqliteServerStateStore } from '../../src/sqlite-server-state-store.ts';
+import { setQuestStart } from '../../src/v1/active-master-database/quest-live-lifecycle-responses.ts';
+import { prepareQuestLiveWrite } from '../../src/v1/route-support/quest-live-write.ts';
 import { createInMemoryServerStateStore } from '../support/inMemoryServerStateStore.ts';
 import { config, createTestApp, registerNewUser } from '../test-app.ts';
 import { createDocumentedRequest } from './documentedRequest.ts';
@@ -92,11 +95,17 @@ test('ライブ設定から開始・進行情報・終了・リタイアまで�
 		deck_data: { d_deck_datas_id: deck.d_deck_datas_id },
 	});
 	expect(
-		liveSchema.parse(await request('post', '/v1/in_quest_live/get_live_info')),
+		liveSchema.parse(
+			await request('post', '/v1/in_quest_live/get_live_info', {
+				quest_live_id: selected.quest_live_id,
+			}),
+		),
 	).toEqual(selected);
-	const started = z
-		.object({ quest_start_time: z.string().min(1) })
-		.parse(await request('post', '/v1/in_quest_live/set_start'));
+	const started = z.object({ quest_start_time: z.string().min(1) }).parse(
+		await request('post', '/v1/in_quest_live/set_start', {
+			quest_live_id: selected.quest_live_id,
+		}),
+	);
 	const live = saved.getState().userLives[0]?.currentQuestLive;
 	if (live == null) throw new Error('Missing current quest live');
 	expect(live.startTime).toBe(started.quest_start_time);
@@ -107,6 +116,8 @@ test('ライブ設定から開始・進行情報・終了・リタイアまで�
 	expect(live.questLiveId).toBe('sample-live');
 	expect(
 		await request('post', '/v1/in_quest_live/set_finish', {
+			quest_live_id: live.questLiveId,
+			character_voices_id_list: [],
 			score: 12345,
 			play_report: '{}',
 		}),
@@ -117,7 +128,12 @@ test('ライブ設定から開始・進行情報・終了・リタイアまで�
 		applied_campaign_types: [],
 	});
 	expect(live).toMatchObject({ score: 12345, playReport: '{}' });
-	expect(await request('post', '/v1/in_quest_live/set_retire')).toEqual({
+	expect(
+		await request('post', '/v1/in_quest_live/set_retire', {
+			quest_live_id: live.questLiveId,
+			character_voices_id_list: [],
+		}),
+	).toEqual({
 		quest_live_type: 1,
 		return_resource: 0,
 	});
@@ -164,27 +180,81 @@ test('最高LOVEの編成はライブ開始後にデッキを変更しても維�
 	const first = before.deck_data[0];
 	if (!first) throw new Error('Missing quest deck');
 	expect(Object.keys(before.best_love_deck)).toHaveLength(0);
-	const selected = z.object({ music_id: z.number() }).parse(
-		await request('post', '/v1/out_quest_live/set_live_setting', {
-			...query,
-			deck_id: first.d_deck_datas_id,
-		}),
-	);
-	await request('post', '/v1/in_quest_live/set_start');
+	const selected = z
+		.object({ music_id: z.number(), quest_live_id: z.string() })
+		.parse(
+			await request('post', '/v1/out_quest_live/set_live_setting', {
+				...query,
+				deck_id: first.d_deck_datas_id,
+			}),
+		);
+	await request('post', '/v1/in_quest_live/set_start', {
+		quest_live_id: selected.quest_live_id,
+	});
 	await request('post', '/v1/user/deck/modify_deck_list', {
 		modify_deck_list: [
 			{ ...first, deck_name: '変更後', deck_cards_list: [{ slot_no: 1 }] },
 		],
 	});
 	await request('post', '/v1/in_quest_live/set_finish', {
+		quest_live_id: selected.quest_live_id,
+		character_voices_id_list: [],
 		score: 12345,
 		play_report: '{}',
 	});
-	await request('post', '/v1/out_quest_live/get_result');
+	await request('post', '/v1/out_quest_live/get_result', {
+		quest_live_id: selected.quest_live_id,
+	});
 	const after = await get();
 	expect(after.best_love_musics_id).toBe(selected.music_id);
 	expect(after.best_love_deck).toMatchObject(first);
 	expect(
 		after.deck_data[0]?.deck_cards_list[0]?.d_card_datas_id,
 	).toBeUndefined();
+});
+
+test('スクステ開始の部分保存は失敗時に元の状態を維持し、成功時はSQLiteから復元できる', async () => {
+	const { saved, request, stage } = await prepare();
+	await request('post', '/v1/out_quest_live/set_live_setting', {
+		quest_live_type: 1,
+		stage_id: stage.id,
+	});
+	const state = saved.getState();
+	const live = state.userLives[0];
+	if (!live?.currentQuestLive) throw Error('Missing quest live');
+	const previous = structuredClone(state);
+	const store = createSqliteServerStateStore(':memory:');
+	try {
+		store.write(state);
+		const context = {
+			state,
+			config: { ...config, activeLoginBonusIds: [], stateStore: store },
+		};
+		const failed = prepareQuestLiveWrite(
+			{
+				...context,
+				config: {
+					...context.config,
+					stateStore: {
+						...store,
+						write() {
+							throw Error('write');
+						},
+					},
+				},
+			},
+			live.playerId,
+		);
+		setQuestStart({}, failed.userLive);
+		expect(failed.commit).toThrow();
+		expect(state).toEqual(previous);
+		const next = prepareQuestLiveWrite(context, live.playerId);
+		const result = setQuestStart({}, next.userLive);
+		next.commit();
+		expect(result).toBeDefined();
+		expect(live.currentQuestLive.startTime.length).toBeGreaterThan(0);
+		expect(store.read()).toEqual(state);
+	} finally {
+		store.close();
+	}
 });

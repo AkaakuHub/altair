@@ -24,11 +24,9 @@ import {
 	isSessionVisibleInRequestMasterRelease,
 	resolveMasterReleaseBoundSessionDatabase,
 } from '../../route-support/master-release-bound-session.ts';
-import {
-	getRequestUserLiveSession,
-	getRequestUserLiveState,
-} from '../../route-support/request-user-state.ts';
-import { persistRouteState } from '../../route-support/route-state.ts';
+import { prepareQuestLiveWrite } from '../../route-support/quest-live-write.ts';
+import { getRequestUserLiveSession } from '../../route-support/request-user-state.ts';
+import { getRequestUser } from '../../route-support/route-state.ts';
 import type { StateRouteContext } from '../../route-support/state-route-context.ts';
 
 export function createQuestLiveLifecycleRoutes(
@@ -40,13 +38,15 @@ export function createQuestLiveLifecycleRoutes(
 		requiresSession: true,
 	});
 	app.post('/v1/in_quest_live/set_start', async (c) => {
-		const userLiveResult = getRequestUserLiveState(c, routeContext);
-		if (userLiveResult instanceof Response) return userLiveResult;
-		const response = setQuestStart(
-			await readJson(c.req.raw),
-			userLiveResult.value,
+		const user = getRequestUser(c, routeContext);
+		if (user instanceof Response) return user;
+		const body = await readJson(c.req.raw);
+		const { userLive, commit } = prepareQuestLiveWrite(
+			routeContext,
+			user.playerId,
 		);
-		persistRouteState(routeContext);
+		const response = setQuestStart(body, userLive);
+		if (response !== undefined) commit();
 		return respondStored(c, defaultHeaders, response);
 	});
 	typedEndpoint<QuestLiveIdRequest, QuestLiveInfoResponse>({
@@ -83,9 +83,13 @@ export function createQuestLiveLifecycleRoutes(
 		requiresSession: true,
 	});
 	app.post('/v1/in_quest_live/set_finish', async (c) => {
-		const userLiveResult = getRequestUserLiveState(c, routeContext);
-		if (userLiveResult instanceof Response) return userLiveResult;
-		const userLive = userLiveResult.value;
+		const user = getRequestUser(c, routeContext);
+		if (user instanceof Response) return user;
+		const body = await readJson(c.req.raw);
+		const { userLive, commit } = prepareQuestLiveWrite(
+			routeContext,
+			user.playerId,
+		);
 		if (userLive.currentQuestLive !== null) {
 			const database = resolveMasterReleaseBoundSessionDatabase(
 				c,
@@ -94,18 +98,22 @@ export function createQuestLiveLifecycleRoutes(
 			);
 			if (database instanceof Response) return database;
 		}
-		const response = setQuestFinish(await readJson(c.req.raw), userLive);
-		persistRouteState(routeContext);
+		const response = setQuestFinish(body, userLive);
+		if (response !== undefined) commit();
 		return respondStored(c, defaultHeaders, response);
 	});
 	typedEndpoint<QuestLiveRetireRequest, QuestLiveRetireResponse>({
 		requiresSession: true,
 	});
 	app.post('/v1/in_quest_live/set_retire', (c) => {
-		const userLiveResult = getRequestUserLiveState(c, routeContext);
-		if (userLiveResult instanceof Response) return userLiveResult;
-		const response = setQuestRetire(userLiveResult.value);
-		persistRouteState(routeContext);
+		const user = getRequestUser(c, routeContext);
+		if (user instanceof Response) return user;
+		const { userLive, commit } = prepareQuestLiveWrite(
+			routeContext,
+			user.playerId,
+		);
+		const response = setQuestRetire(userLive);
+		if (response !== undefined) commit();
 		return respondStored(c, defaultHeaders, response);
 	});
 	return app;

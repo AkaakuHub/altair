@@ -1,6 +1,7 @@
 import type { Context } from 'hono';
 import { persistServerState } from '../../server-state.ts';
 import type { RegisteredUserState } from '../../server-state-schema.ts';
+import type { ServerStateScope } from '../../server-state-store-port.ts';
 import { resolveRequestUser } from './request-user.ts';
 import type { StateRouteContext } from './state-route-context.ts';
 
@@ -37,8 +38,11 @@ export function withRequestUser(
 
 export function persistRouteState(
 	routeContext: Pick<StateRouteContext, 'config' | 'state'>,
+	scopes?: readonly ServerStateScope[],
 ): void {
-	persistServerState(routeContext.config.stateStore, routeContext.state);
+	if (scopes === undefined)
+		persistServerState(routeContext.config.stateStore, routeContext.state);
+	else routeContext.config.stateStore.write(routeContext.state, scopes);
 }
 
 export function persistRouteStateIfChanged(

@@ -28,10 +28,11 @@ import { createQuestLiveFriendCardList } from '../../responses/quest-friend-card
 import { createUserCardDataListWithMemberFanLevels } from '../../responses/user-card-response.ts';
 import { typedEndpoint } from '../../route-support/endpoint-source.ts';
 import { createFanLevelList } from '../../route-support/fan-level-response-mapper.ts';
+import { prepareQuestLiveWrite } from '../../route-support/quest-live-write.ts';
 import { isJsonRecord } from '../../route-support/request-fields.ts';
 import { getRequestUserLiveSession } from '../../route-support/request-user-state.ts';
 import {
-	persistRouteState,
+	getRequestUser,
 	persistRouteStateIfChanged,
 } from '../../route-support/route-state.ts';
 import type { StateRouteContext } from '../../route-support/state-route-context.ts';
@@ -106,9 +107,13 @@ export function createQuestLiveSettingRoutes(
 		requiresSession: true,
 	});
 	app.post('/v1/out_quest_live/set_live_setting', async (c) => {
-		const session = getRequestUserLiveSession(c, routeContext);
-		if (session instanceof Response) return session;
-		const { user, userLive } = session;
+		const user = getRequestUser(c, routeContext);
+		if (user instanceof Response) return user;
+		const body = await readJson(c.req.raw);
+		const { state, userLive, commit } = prepareQuestLiveWrite(
+			routeContext,
+			user.playerId,
+		);
 		const canonicalUserDeck = ensureUserDecks(
 			state,
 			userLive.playerId,
@@ -128,7 +133,7 @@ export function createQuestLiveSettingRoutes(
 		);
 		const userStatus = routeContext.resolveUserStatus(c, user);
 		const status = userStatus.ensure(state, userLive.playerId).value;
-		const body = await readJson(c.req.raw);
+
 		if (isJsonRecord(body) && body.quest_live_type === 6) {
 			const runtime = ensureGrandPrixRuntimeState(state);
 			const grandPrix = userLive.grandPrixes.find(
@@ -160,7 +165,7 @@ export function createQuestLiveSettingRoutes(
 		if (response === undefined) {
 			return routeContext.respondError(c, 'questLiveSettingInvalid');
 		}
-		persistRouteState(routeContext);
+		commit();
 		return respondStored(c, defaultHeaders, response);
 	});
 	return app;
