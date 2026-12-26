@@ -107,7 +107,7 @@ export function createQuestLiveSettingRoutes(
 		requiresSession: true,
 	});
 	app.post('/v1/out_quest_live/set_live_setting', async (c) => {
-		const user = getRequestUser(c, routeContext);
+		const user = getRequestUser(c, routeContext, 'stored');
 		if (user instanceof Response) return user;
 		const body = await readJson(c.req.raw);
 		const { state, userLive, commit } = prepareQuestLiveWrite(

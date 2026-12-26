@@ -48,7 +48,7 @@ export function getRequestUserLiveSession(
 			created: boolean;
 	  }
 	| Response {
-	const user = getRequestUser(c, routeContext);
+	const user = getRequestUser(c, routeContext, 'stored');
 	if (user instanceof Response) {
 		return user;
 	}

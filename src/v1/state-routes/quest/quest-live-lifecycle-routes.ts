@@ -38,7 +38,7 @@ export function createQuestLiveLifecycleRoutes(
 		requiresSession: true,
 	});
 	app.post('/v1/in_quest_live/set_start', async (c) => {
-		const user = getRequestUser(c, routeContext);
+		const user = getRequestUser(c, routeContext, 'stored');
 		if (user instanceof Response) return user;
 		const body = await readJson(c.req.raw);
 		const { userLive, commit } = prepareQuestLiveWrite(
@@ -83,7 +83,7 @@ export function createQuestLiveLifecycleRoutes(
 		requiresSession: true,
 	});
 	app.post('/v1/in_quest_live/set_finish', async (c) => {
-		const user = getRequestUser(c, routeContext);
+		const user = getRequestUser(c, routeContext, 'stored');
 		if (user instanceof Response) return user;
 		const body = await readJson(c.req.raw);
 		const { userLive, commit } = prepareQuestLiveWrite(
@@ -106,7 +106,7 @@ export function createQuestLiveLifecycleRoutes(
 		requiresSession: true,
 	});
 	app.post('/v1/in_quest_live/set_retire', (c) => {
-		const user = getRequestUser(c, routeContext);
+		const user = getRequestUser(c, routeContext, 'stored');
 		if (user instanceof Response) return user;
 		const { userLive, commit } = prepareQuestLiveWrite(
 			routeContext,

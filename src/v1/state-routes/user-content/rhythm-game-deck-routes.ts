@@ -32,7 +32,7 @@ export function createRhythmGameDeckRoutes(
 	function updateDeck(change: typeof modifyRhythmGameDeckList) {
 		return async (c: Context) => {
 			const body = await readJson(c.req.raw);
-			const user = getRequestUser(c, routeContext);
+			const user = getRequestUser(c, routeContext, 'stored');
 			if (user instanceof Response) {
 				return user;
 			}
@@ -87,7 +87,7 @@ export function createRhythmGameDeckRoutes(
 		requiresSession: true,
 	});
 	app.post('/v1/rhythm_game_deck/set_deck_name', async (c) => {
-		const user = getRequestUser(c, routeContext);
+		const user = getRequestUser(c, routeContext, 'stored');
 		if (user instanceof Response) {
 			return user;
 		}

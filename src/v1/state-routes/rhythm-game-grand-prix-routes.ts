@@ -73,7 +73,7 @@ export function createRhythmGameGrandPrixRoutes(
 		RhythmGameGrandPrixTopResponse
 	>();
 	app.post('/v1/rhythm_game_grand_prix/top', async (c) => {
-		const user = getRequestUser(c, routeContext);
+		const user = getRequestUser(c, routeContext, 'stored');
 		if (user instanceof Response) {
 			return user;
 		}
@@ -226,7 +226,7 @@ export function createRhythmGameGrandPrixRoutes(
 		RhythmGameGrandPrixEmptyResponse
 	>();
 	app.post('/v1/rhythm_game_grand_prix/set_start_live', async (c) => {
-		const user = getRequestUser(c, routeContext);
+		const user = getRequestUser(c, routeContext, 'stored');
 		if (user instanceof Response) {
 			return user;
 		}
@@ -268,7 +268,7 @@ export function createRhythmGameGrandPrixRoutes(
 		RhythmGameGrandPrixSetFinishLiveResponse
 	>();
 	app.post('/v1/rhythm_game_grand_prix/set_finish_live', async (c) => {
-		const user = getRequestUser(c, routeContext);
+		const user = getRequestUser(c, routeContext, 'stored');
 		if (user instanceof Response) {
 			return user;
 		}

@@ -11,9 +11,11 @@ export function getRequestUser(
 		StateRouteContext,
 		'applyResponseHeaders' | 'defaultHeaders' | 'respondError' | 'state'
 	>,
+	response: 'direct' | 'stored' = 'direct',
 ): RegisteredUserState | Response {
 	const { defaultHeaders, state } = routeContext;
-	routeContext.applyResponseHeaders(c, defaultHeaders);
+	if (response === 'direct')
+		routeContext.applyResponseHeaders(c, defaultHeaders);
 	const user = resolveRequestUser(c.req.raw.headers, state);
 	if (user === undefined) {
 		return routeContext.respondError(c, 'requestUserNotFound');

@@ -43,7 +43,7 @@ export function createRhythmGameLiveRoutes(
 		requiresSession: true,
 	});
 	app.post('/v1/rhythm_game_live/set_start', async (c) => {
-		const user = getRequestUser(c, routeContext);
+		const user = getRequestUser(c, routeContext, 'stored');
 		if (user instanceof Response) {
 			return user;
 		}
@@ -72,7 +72,7 @@ export function createRhythmGameLiveRoutes(
 		requiresSession: true,
 	});
 	app.post('/v1/rhythm_game_live/set_finish', async (c) => {
-		const user = getRequestUser(c, routeContext);
+		const user = getRequestUser(c, routeContext, 'stored');
 		if (user instanceof Response) {
 			return user;
 		}
