@@ -68,7 +68,7 @@ export async function connectAccount(
 		context.state,
 		user,
 		randomUUID(),
-		request.platformType ?? accountLink.platformType,
+		request.platformType ?? user.platformType ?? accountLink.platformType,
 	);
 	ensureHomeUserState(context, c, connectedUser.playerId);
 	const status = context

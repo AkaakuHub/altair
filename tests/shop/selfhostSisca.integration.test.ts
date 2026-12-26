@@ -13,14 +13,14 @@ test.each([1, 2])(
 		const check = '/v1/shop/check_purchase';
 		const buy = '/v1/jewel_shop/set_purchase';
 		expect((await postJson(app, list, {})).ok).toBe(false);
-		expect(
-			(
-				await postJson(app, '/v1/register/set_new_user', {
-					name: 'テスト',
-					platform_type: platform,
-				})
-			).status,
-		).toBe(200);
+		const registration = await postJson(app, '/v1/register/set_new_user', {
+			name: 'テスト',
+			platform_type: platform,
+		});
+		expect(registration.status).toBe(200);
+		const device = z
+			.object({ player_id: z.string(), device_specific_id: z.string() })
+			.parse(await registration.json());
 		const data = z
 			.object({
 				jewel_shop_item_info: z.array(
@@ -91,6 +91,11 @@ test.each([1, 2])(
 			jewelFree: jewelFree + 52,
 			jewelPaidApple: platform === 2 ? 137 : 0,
 		});
+		const login = await postJson(app, '/v1/user/login', device);
+		expect(login.status).toBe(200);
+		const home = await postJson(app, '/v1/home/get_home', {});
+		expect(home.status).toBe(200);
+		expect(Number(home.headers.get('x-sisca-paid'))).toBe(137);
 		const state = getState();
 		const user = state.registeredUsers[0];
 		const status = state.userStatuses[0];

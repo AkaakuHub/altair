@@ -14,6 +14,7 @@ import {
 } from '../../state/home-highlighted-badge-projection.ts';
 import { getCommonMissionStarTotal } from '../../state/mission-star-progress-sync.ts';
 import { ensureUserProfileSettings } from '../../state/profile-settings-state.ts';
+import { createSiscaBalanceForUser } from '../../state/sisca-state.ts';
 import { ensureHomeUserState } from './account-home-user-state.ts';
 import { createProfileInfoForUser } from './account-profile-info.ts';
 import { projectHomeBeginnerMissionStatus } from './home-beginner-mission-status.ts';
@@ -98,6 +99,12 @@ export function getHome(
 		context.applyResponseHeaders(c, context.defaultHeaders, {
 			user: requestUser,
 		});
+		const { paid } = createSiscaBalanceForUser(
+			context.state,
+			requestUser,
+			context.resolveUserStatus(c, requestUser),
+		);
+		c.header('x-sisca-paid', String(paid));
 		const response = createNewUserHomeResponse(
 			createProfileInfoForUser(context, c, requestUser.playerId),
 			settings.finishedSimpleTutorialIds,
