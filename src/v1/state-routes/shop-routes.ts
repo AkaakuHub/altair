@@ -24,12 +24,14 @@ import { ensureActiveShopExchangeState } from '../route-support/shop-exchange-ro
 import type { StateRouteContext } from '../route-support/state-route-context.ts';
 import { createGpPrizeExchangeRoutes } from './gp-prize-exchange-routes.ts';
 import { createItemExchangeRoutes } from './item-exchange-routes.ts';
+import { createJewelShopRoutes } from './jewel-shop-routes.ts';
 import { createPetalExchangeRoutes } from './petal-exchange-routes.ts';
 import { createSiscaStoreRoutes } from './sisca-store-routes.ts';
 import { createStickerExchangeRoutes } from './sticker-exchange-routes.ts';
 
 export function createShopRoutes(routeContext: StateRouteContext): Hono {
 	const app = new Hono();
+	app.route('/', createJewelShopRoutes(routeContext));
 	const { defaultHeaders, state } = routeContext;
 
 	typedEndpoint<EmptyRequest, ShopListResponse>({ requiresSession: true });

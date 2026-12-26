@@ -1,12 +1,6 @@
 import { Hono } from 'hono';
-import { z } from 'zod';
 import { projectUserInventory } from '../../application/user-owned-master-projection.ts';
 import { createUserOwnedMasterSupport } from '../../master-data/user-owned-master-support.ts';
-import {
-	addFreeSisca,
-	addPaidSisca,
-	createSiscaBalanceForUser,
-} from '../../state/sisca-state.ts';
 import { ensureUserSiscaStore } from '../../state/sisca-store-state.ts';
 import { markSiscaShopNewArrivalRead } from '../../state/user-header-state.ts';
 import { ensureUserInventory } from '../../state/user-inventory-aggregate.ts';
@@ -32,32 +26,9 @@ import {
 import { purchaseSiscaStoreItemForUser } from '../route-support/sisca-store-purchase.ts';
 import type { StateRouteContext } from '../route-support/state-route-context.ts';
 
-const selfhostSiscaAddition = z.strictObject({
-	free: z.int().nonnegative(),
-	paid: z.int().nonnegative(),
-});
-
 export function createSiscaStoreRoutes(routeContext: StateRouteContext): Hono {
 	const app = new Hono();
 	const { defaultHeaders, state, userItemsGetList } = routeContext;
-
-	app.post('/v1/selfhost/sisca/add', async (c) => {
-		const user = getRequestUser(c, routeContext);
-		if (user instanceof Response) return user;
-		const parsed = selfhostSiscaAddition.safeParse(await readJson(c.req.raw));
-		if (!parsed.success || (parsed.data.free === 0 && parsed.data.paid === 0))
-			return c.json({ error: 'invalidSiscaAmount' }, 400);
-		const { free, paid } = parsed.data;
-		const userStatus = routeContext.resolveUserStatus(c, user);
-		const balance = createSiscaBalanceForUser(state, user, userStatus);
-		if (!Number.isSafeInteger(balance.free + balance.paid + free + paid))
-			return c.json({ error: 'invalidSiscaAmount' }, 400);
-		if (free) addFreeSisca(state, user.playerId, free, userStatus);
-		if (paid) addPaidSisca(state, user, paid, userStatus);
-		persistRouteState(routeContext);
-		routeContext.applyResponseHeaders(c, defaultHeaders, { user });
-		return c.json(createSiscaBalanceForUser(state, user, userStatus));
-	});
 
 	typedEndpoint<EmptyRequest, SiscaStoreListResponse>({
 		requiresSession: true,

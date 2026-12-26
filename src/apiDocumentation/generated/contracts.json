@@ -6890,6 +6890,171 @@
         "get_item_list"
       ]
     },
+    "JewelShopGetListResponse.3f637a7c": {
+      "type": "object",
+      "properties": {
+        "bundle_id": {
+          "type": "string"
+        },
+        "jewel_shop_item_info": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "payment_items_id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "product_id": {
+                "type": "string"
+              },
+              "tier": {
+                "type": "number"
+              },
+              "price": {
+                "type": "number"
+              },
+              "item_num": {
+                "type": "number"
+              },
+              "paid_jewel": {
+                "type": "number"
+              },
+              "free_jewel": {
+                "type": "number"
+              },
+              "item_id": {
+                "type": "number"
+              },
+              "limit_num": {
+                "type": "number"
+              },
+              "buyable_num": {
+                "type": "number"
+              },
+              "start_time": {
+                "type": "string"
+              },
+              "end_time": {
+                "type": "string"
+              },
+              "new_flag": {
+                "type": "boolean"
+              },
+              "is_visible_end_time": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "buyable_num",
+              "end_time",
+              "free_jewel",
+              "is_visible_end_time",
+              "item_id",
+              "item_num",
+              "limit_num",
+              "name",
+              "new_flag",
+              "paid_jewel",
+              "payment_items_id",
+              "price",
+              "product_id",
+              "start_time",
+              "tier"
+            ]
+          }
+        }
+      },
+      "required": [
+        "bundle_id",
+        "jewel_shop_item_info"
+      ]
+    },
+    "ShopCheckPurchaseRequest.cc91c7f9": {
+      "type": "object",
+      "properties": {
+        "product_id": {
+          "type": "string"
+        },
+        "shop_type": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "product_id",
+        "shop_type"
+      ]
+    },
+    "ShopCheckPurchaseResponse.9b5b0d68": {
+      "type": "object",
+      "properties": {
+        "receipt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "receipt"
+      ]
+    },
+    "JewelShopSetPurchaseRequest.bd707ebb": {
+      "type": "object",
+      "properties": {
+        "product_id": {
+          "type": "string"
+        },
+        "shop_type": {
+          "type": "number"
+        },
+        "receipt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "receipt",
+        "shop_type"
+      ]
+    },
+    "JewelShopSetPurchaseResponse.7b7bedbf": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "boolean"
+        },
+        "payment_items_id": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "product_id": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "number"
+        },
+        "paid_jewel": {
+          "type": "number"
+        },
+        "free_jewel": {
+          "type": "number"
+        },
+        "membership_status": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "free_jewel",
+        "name",
+        "paid_jewel",
+        "payment_items_id",
+        "product_id",
+        "result",
+        "tier"
+      ]
+    },
     "MonthDisplayedRequest.a13affc7": {
       "type": "object",
       "properties": {
@@ -17802,6 +17967,27 @@
       "path": "/v1/item_exchange/set_limit_break_material_convert",
       "requestSchema": "EmptyRequest.2b810c0d",
       "responseSchema": "ItemExchangeSetLimitBreakMaterialConvertResponse.b9bcede6",
+      "requiresSession": true
+    },
+    {
+      "method": "post",
+      "path": "/v1/jewel_shop/get_list",
+      "requestSchema": "EmptyRequest.2b810c0d",
+      "responseSchema": "JewelShopGetListResponse.3f637a7c",
+      "requiresSession": true
+    },
+    {
+      "method": "post",
+      "path": "/v1/shop/check_purchase",
+      "requestSchema": "ShopCheckPurchaseRequest.cc91c7f9",
+      "responseSchema": "ShopCheckPurchaseResponse.9b5b0d68",
+      "requiresSession": true
+    },
+    {
+      "method": "post",
+      "path": "/v1/jewel_shop/set_purchase",
+      "requestSchema": "JewelShopSetPurchaseRequest.bd707ebb",
+      "responseSchema": "JewelShopSetPurchaseResponse.7b7bedbf",
       "requiresSession": true
     },
     {
