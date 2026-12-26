@@ -18,6 +18,10 @@ export function isUserStatusState(value: unknown): value is UserStatusState {
 		typeof value.jewelFree === 'number' &&
 		typeof value.jewelPaidApple === 'number' &&
 		typeof value.jewelPaidGoogle === 'number' &&
+		(value.jewelPaidWeb === undefined ||
+			(typeof value.jewelPaidWeb === 'number' &&
+				Number.isSafeInteger(value.jewelPaidWeb) &&
+				value.jewelPaidWeb >= 0)) &&
 		typeof value.jewelStaminaRecoveryCount === 'number' &&
 		(value.jewelStaminaRecoveryGameDate === null ||
 			typeof value.jewelStaminaRecoveryGameDate === 'string') &&

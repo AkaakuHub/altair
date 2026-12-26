@@ -58,6 +58,7 @@ export type FanLevelPointHistoryState = {
 
 export type UserStatusState = {
 	playerId: string;
+	jewelPaidWeb?: number;
 	jewelFree: number;
 	jewelPaidApple: number;
 	jewelPaidGoogle: number;
@@ -76,5 +77,5 @@ export type UserStatusState = {
 
 export type UserStatusUpdateValues = Omit<
 	UserStatusState,
-	'playerId' | 'seasonFanLevels'
+	'playerId' | 'seasonFanLevels' | 'jewelPaidWeb'
 >;

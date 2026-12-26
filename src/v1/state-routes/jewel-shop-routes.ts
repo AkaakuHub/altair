@@ -67,7 +67,12 @@ const purchase = check.extend({
 		})
 		.pipe(testReceipt),
 });
-type Confirmation = { receipt: string; productId: string; expires: number };
+type Confirmation = {
+	platformType: number | undefined;
+	receipt: string;
+	productId: string;
+	expires: number;
+};
 export function createJewelShopRoutes(context: StateRouteContext) {
 	const app = new Hono();
 	const pending = new Map<string, Confirmation>();
@@ -90,6 +95,7 @@ export function createJewelShopRoutes(context: StateRouteContext) {
 		const receipt = crypto.randomUUID();
 		const expires = Date.now() + 60000;
 		pending.set(user.playerId, {
+			platformType: user.platformType,
 			productId: input.data.product_id,
 			receipt,
 			expires,
@@ -116,6 +122,7 @@ export function createJewelShopRoutes(context: StateRouteContext) {
 		const { paid_jewel, free_jewel, confirmation: token } = input.data.receipt;
 		if (
 			!confirmation ||
+			confirmation.platformType !== user.platformType ||
 			confirmation.expires <= Date.now() ||
 			confirmation.productId !== product.product_id ||
 			confirmation.receipt !== token

@@ -1,3 +1,4 @@
+import { detectResourceVersionPlatform } from '../../resource-versions.ts';
 import type {
 	RegisteredUserState,
 	ServerState,
@@ -16,7 +17,20 @@ export function resolveRequestUser(
 	if (token === undefined) {
 		return undefined;
 	}
-	return getUsersBySessionToken(state.registeredUsers).get(token);
+	const user = getUsersBySessionToken(state.registeredUsers).get(token);
+	if (!user) return;
+	const device = detectResourceVersionPlatform(headers, undefined);
+	const platformType =
+		headers.get('x-platform-type') === '3'
+			? 3
+			: device === 'ios'
+				? 2
+				: device === 'android'
+					? 1
+					: user.platformType;
+	return platformType === undefined || platformType === user.platformType
+		? user
+		: { ...user, platformType };
 }
 
 function getUsersBySessionToken(

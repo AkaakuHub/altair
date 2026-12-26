@@ -4,7 +4,7 @@ import { consumeSisca } from '../../src/state/sisca-state.ts';
 import { createInMemoryServerStateStore } from '../support/inMemoryServerStateStore.ts';
 import { createTestApp, postJson } from '../test-app.ts';
 
-test.each([1, 2])(
+test.each([1, 2, 3])(
 	'プラットフォーム%iで本人の購入を一度だけ反映し同じ残高から消費する',
 	async (platform) => {
 		const { store, getState } = createInMemoryServerStateStore();
@@ -90,6 +90,7 @@ test.each([1, 2])(
 			jewelPaidGoogle: jewelPaidGoogle + (platform === 1 ? 137 : 0),
 			jewelFree: jewelFree + 52,
 			jewelPaidApple: platform === 2 ? 137 : 0,
+			jewelPaidWeb: platform === 3 ? 137 : 0,
 		});
 		const login = await postJson(app, '/v1/user/login', device);
 		expect(login.status).toBe(200);
@@ -105,7 +106,63 @@ test.each([1, 2])(
 			free: jewelFree + 52,
 			paid: 100,
 		});
+		expect(status.jewelPaidWeb).toBe(platform === 3 ? 100 : 0);
 		expect(status.jewelPaidApple).toBe(platform === 2 ? 100 : 0);
 		expect(status.jewelPaidGoogle).toBe(platform === 1 ? 100 : 0);
 	},
 );
+
+test('同一ユーザーが端末を切り替えても有償は3種類に分かれ無償だけ共有する', async () => {
+	const { store, getState } = createInMemoryServerStateStore();
+	const app = createTestApp({ requestLogEnabled: false, stateStore: store });
+	await postJson(app, '/v1/register/set_new_user', {
+		name: 'テスト',
+		platform_type: 1,
+	});
+	const order = { shop_type: 1, product_id: 'selfhost.test.sisca' };
+	const devices = [
+		{ 'user-agent': 'inspix-android' },
+		{ 'user-agent': 'inspix-ios' },
+		{ 'user-agent': 'iPhone', 'x-platform-type': '3' },
+	];
+	const before = getState().userStatuses[0]?.jewelFree;
+	if (before === undefined) throw Error();
+	for (const [i, headers] of devices.entries()) {
+		const check = await postJson(
+			app,
+			'/v1/shop/check_purchase',
+			order,
+			headers,
+		);
+		const { receipt: confirmation } = z
+			.object({ receipt: z.uuid() })
+			.parse(await check.json());
+		const body = {
+			...order,
+			receipt: JSON.stringify({
+				confirmation,
+				paid_jewel: i + 1,
+				free_jewel: 10,
+			}),
+		};
+		const other = devices[(i + 1) % devices.length];
+		expect(
+			(await postJson(app, '/v1/jewel_shop/set_purchase', body, other)).status,
+		).toBe(409);
+		expect(
+			(await postJson(app, '/v1/jewel_shop/set_purchase', body, headers))
+				.status,
+		).toBe(200);
+	}
+	for (const [i, headers] of devices.entries()) {
+		const home = await postJson(app, '/v1/home/get_home', {}, headers);
+		expect(Number(home.headers.get('x-sisca-paid'))).toBe(i + 1);
+		expect(Number(home.headers.get('jewel_free'))).toBe(before + 30);
+	}
+	expect(getState().userStatuses[0]).toMatchObject({
+		jewelPaidGoogle: 1,
+		jewelPaidApple: 2,
+		jewelPaidWeb: 3,
+	});
+	expect(getState().registeredUsers[0]?.platformType).toBe(1);
+});
