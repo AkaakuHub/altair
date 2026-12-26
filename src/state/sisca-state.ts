@@ -35,12 +35,11 @@ export function addPaidSisca(
 	amount: number,
 	userStatus: UserStatusAccess,
 ): void {
-	const status = userStatus.ensure(state, user.playerId).value;
-	if (user.platformType === 2) {
-		status.jewelPaidApple += amount;
-		return;
-	}
-	status.jewelPaidGoogle += amount;
+	addPlatformPaidSisca(
+		userStatus.ensure(state, user.playerId).value,
+		user,
+		amount,
+	);
 }
 
 export type SiscaBalance = {
@@ -117,23 +116,19 @@ function createSiscaBalance(
 	};
 }
 
-function getPlatformPaidSisca(
+function paidSiscaField(user: RegisteredUserState) {
+	return user.platformType === 2 ? 'jewelPaidApple' : 'jewelPaidGoogle';
+}
+export function getPlatformPaidSisca(
 	status: UserStatusState,
 	user: RegisteredUserState,
 ): number {
-	return user.platformType === 2
-		? status.jewelPaidApple
-		: status.jewelPaidGoogle;
+	return status[paidSiscaField(user)];
 }
-
 function addPlatformPaidSisca(
 	status: UserStatusState,
 	user: RegisteredUserState,
 	amount: number,
 ): void {
-	if (user.platformType === 2) {
-		status.jewelPaidApple += amount;
-		return;
-	}
-	status.jewelPaidGoogle += amount;
+	status[paidSiscaField(user)] += amount;
 }

@@ -3,6 +3,7 @@ import type {
 	RegisteredUserState,
 	ServerState,
 } from '../../server-state-schema.ts';
+import { getPlatformPaidSisca } from '../../state/sisca-state.ts';
 import { getSiscaStoreMasterFromDatabase } from '../active-master-database/sisca-store-responses.ts';
 import { canReceiveItemFromDatabase } from './item-receive-availability.ts';
 import { projectUserOwnedState } from './project-user-owned-state.ts';
@@ -20,8 +21,7 @@ export function hasAvailableSiscaStorePurchaseFromDatabase(
 		(candidate) => candidate.playerId === user.playerId,
 	);
 	if (!status) return false;
-	const paid =
-		user.platformType === 2 ? status.jewelPaidApple : status.jewelPaidGoogle;
+	const paid = getPlatformPaidSisca(status, user);
 	const store = state.userSiscaStores.find(
 		(candidate) => candidate.playerId === user.playerId,
 	);
