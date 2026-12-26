@@ -39,7 +39,7 @@ function getResponseGachaHeaderState(
 	return (
 		context.gachaHeaderState ??
 		getActiveGachaHeaderState(
-			context.getGachaSeriesAdminSummary(),
+			context.getGachaHeaderSeries(),
 			state.gachaSeriesActivations,
 		)
 	);

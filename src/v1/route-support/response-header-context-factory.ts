@@ -7,7 +7,7 @@ import {
 	getChapterRankFromDatabase,
 } from '../../master-data/chapter-master-data.ts';
 import { getMusicIdentityFingerprints } from '../../master-data/entity-identity-fingerprints.ts';
-import { getGachaSeriesAdminSummaryFromDatabase } from '../../master-data/gacha-series-master.ts';
+import { getGachaHeaderSeriesFromDatabase } from '../../master-data/gacha-series-master.ts';
 import { getReceivableRhythmGameClassDataFromDatabase } from '../../master-data/rhythm-game-class-missions.ts';
 import type {
 	RegisteredUserState,
@@ -61,8 +61,8 @@ export function createResponseHeaderContextFactory(
 				getActiveChapterMasterFromDatabase(getMasterDatabase(), runtime),
 			getChapterRank: (currentPoint) =>
 				getChapterRankFromDatabase(getMasterDatabase(), currentPoint),
-			getGachaSeriesAdminSummary: () =>
-				getGachaSeriesAdminSummaryFromDatabase(getMasterDatabase()),
+			getGachaHeaderSeries: () =>
+				getGachaHeaderSeriesFromDatabase(getMasterDatabase()),
 			hasAvailablePetalExchange: (serverState, requestUser) =>
 				hasAvailablePetalExchangeFromDatabase(
 					getMasterDatabase(),

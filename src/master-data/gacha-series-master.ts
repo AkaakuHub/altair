@@ -88,7 +88,21 @@ export function getGachaSeriesAdminSummaryFromDatabase(
 	});
 }
 
-function isPartyGacha(row: GachaSeriesSummaryRow): boolean {
+type GachaHeaderRow = Pick<
+	GachaSeriesSummaryRow,
+	'id' | 'gacha_series_name' | 'gacha_type' | 'title'
+>;
+
+export function getGachaHeaderSeriesFromDatabase(database: Database) {
+	return database
+		.query<GachaHeaderRow, []>(
+			'SELECT s.id, s.gacha_series_name, s.gacha_type, d.title FROM master_gacha_series s JOIN top_webview_gacha_detail d ON d.gacha_series_id = s.id',
+		)
+		.all()
+		.map((row) => ({ gachaSeriesId: row.id, isPartyGacha: isPartyGacha(row) }));
+}
+
+function isPartyGacha(row: GachaHeaderRow): boolean {
 	return (
 		partyGachaTypes.has(row.gacha_type) ||
 		row.title.includes('PARTY!') ||

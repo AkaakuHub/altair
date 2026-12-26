@@ -2,7 +2,10 @@ import { Database } from 'bun:sqlite';
 import { expect, test } from 'bun:test';
 import { z } from 'zod';
 import { getGachaPurchaseCostBySeriesIdFromDatabase } from '../../src/master-data/gacha-draw-master.ts';
-import { getGachaSeriesAdminSummaryFromDatabase } from '../../src/master-data/gacha-series-master.ts';
+import {
+	getGachaHeaderSeriesFromDatabase,
+	getGachaSeriesAdminSummaryFromDatabase,
+} from '../../src/master-data/gacha-series-master.ts';
 import { createInMemoryServerStateStore } from '../support/inMemoryServerStateStore.ts';
 import {
 	config,
@@ -10,6 +13,20 @@ import {
 	postJson,
 	registerNewUser,
 } from '../test-app.ts';
+
+test('通知に使うシリーズとPARTY判定が全件一致する', () => {
+	const database = config.activeMasterRepository?.selection.database;
+	if (!database) throw Error('Master is missing');
+	const expected = getGachaSeriesAdminSummaryFromDatabase(database).map(
+		({ gachaSeriesId, isPartyGacha }) => ({ gachaSeriesId, isPartyGacha }),
+	);
+	expect(expected.length).toBeGreaterThan(0);
+	expect(
+		getGachaHeaderSeriesFromDatabase(database).sort(
+			(a, b) => a.gachaSeriesId - b.gachaSeriesId,
+		),
+	).toEqual(expected.sort((a, b) => a.gachaSeriesId - b.gachaSeriesId));
+});
 
 test('有効なガチャの表示情報と抽選価格を同じマスターから返す', async () => {
 	const saved = createInMemoryServerStateStore();

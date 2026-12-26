@@ -27,7 +27,7 @@ export function applyHeaders(
 		gachaHeaderState:
 			context.gachaHeaderState ??
 			getActiveGachaHeaderState(
-				context.getGachaSeriesAdminSummary(),
+				context.getGachaHeaderSeries(),
 				state.gachaSeriesActivations,
 			),
 	};

@@ -1,5 +1,5 @@
 import type { ActiveGachaHeaderState } from '../../application/gacha-availability-service.ts';
-import type { GachaSeriesSummaryMaster } from '../../master-data/gacha-series-master.ts';
+import type { getGachaHeaderSeriesFromDatabase } from '../../master-data/gacha-series-master.ts';
 import type {
 	ChapterRuntimeState,
 	RegisteredUserState,
@@ -26,7 +26,9 @@ export type ResponseHeaderContext = RouteResponseHeaderContext & {
 	) => ReturnType<typeof getUserStatusView>;
 	getActiveChapterMaster: (runtime: ChapterRuntimeState) => ActiveChapterMaster;
 	getChapterRank: (currentPoint: number) => ChapterRankMaster;
-	getGachaSeriesAdminSummary: () => readonly GachaSeriesSummaryMaster[];
+	getGachaHeaderSeries: () => ReturnType<
+		typeof getGachaHeaderSeriesFromDatabase
+	>;
 	hasAvailablePetalExchange: (
 		state: ServerState,
 		user: RegisteredUserState | undefined,
