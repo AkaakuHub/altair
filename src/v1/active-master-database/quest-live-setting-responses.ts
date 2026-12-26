@@ -17,6 +17,10 @@ import {
 } from '../route-support/request-fields.ts';
 import { stamina } from './basic-data.ts';
 import { findGradeChallengeStageMusic } from './grade-challenge-stage.ts';
+import {
+	isOpenGradeLiveSquare,
+	projectGradeQuest,
+} from './grade-quest-projection.ts';
 import { booleanField, numberField } from './json-utils.ts';
 import { getCharacterBonusFromDatabase } from './live-character-bonus.ts';
 import { musicListForQuestFromDatabase } from './music-list-data.ts';
@@ -90,6 +94,23 @@ export function setQuestLiveSetting(
 	const stageId = requiredNumberField(body, 'stage_id');
 	const questLiveType = requiredNumberField(body, 'quest_live_type');
 	if (stageId === null || questLiveType === null) return undefined;
+	if (questLiveType === 4) {
+		const current = userLive.currentGradeQuest;
+		if (
+			!current ||
+			current.masterReleaseId !== masterReleaseId ||
+			userLive.currentQuestLive?.gradeResultPending
+		)
+			return undefined;
+		const quest = projectGradeQuest(database, current);
+		if (
+			!quest?.squares.some(
+				(square) =>
+					square.targetId === stageId && isOpenGradeLiveSquare(square),
+			)
+		)
+			return undefined;
+	}
 	const stage = findQuestLiveSettingStageMusic(
 		database,
 		questLiveType,

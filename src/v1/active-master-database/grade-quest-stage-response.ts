@@ -1,7 +1,10 @@
 import type { Database } from 'bun:sqlite';
 import type { UserLiveState } from '../../state/user-live-state.ts';
 import { getGradeQuestStageMusicList } from './grade-quest-master.ts';
-import { projectGradeQuest } from './grade-quest-projection.ts';
+import {
+	isOpenGradeLiveSquare,
+	projectGradeQuest,
+} from './grade-quest-projection.ts';
 import { numberField } from './json-utils.ts';
 
 export function getGradeStageData(
@@ -20,9 +23,10 @@ export function getGradeStageData(
 	return {
 		body: {
 			live_point: square?.livePoint ?? 0,
-			music_list: square
-				? getGradeQuestStageMusicList(database, square.targetId)
-				: [],
+			music_list:
+				square && isOpenGradeLiveSquare(square)
+					? getGradeQuestStageMusicList(database, square.targetId)
+					: [],
 		},
 		statusCode: 200,
 	};

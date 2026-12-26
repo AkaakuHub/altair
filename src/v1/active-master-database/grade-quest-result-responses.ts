@@ -6,6 +6,7 @@ import { getGradeQuestRequiredLivePoint } from './grade-quest-master.ts';
 import {
 	createGradeQuestRewardList,
 	createGradeQuestSquareList,
+	isOpenGradeLiveSquare,
 	openGradeQuestSquares,
 	type ProjectedGradeQuest,
 	projectGradeQuest,
@@ -28,8 +29,7 @@ export function getGradeResult(database: Database, userLive: UserLiveState) {
 	const square = gradeQuest.squares.find(
 		(value) =>
 			value.targetId === currentQuestLive.stageId &&
-			(value.squareType === 3 || value.squareType === 7) &&
-			value.status === 1,
+			isOpenGradeLiveSquare(value),
 	);
 	if (!square) return undefined;
 	const score = currentQuestLive.score;

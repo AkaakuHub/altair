@@ -100,6 +100,12 @@ export function projectGradeQuest(
 	};
 }
 
+export function isOpenGradeLiveSquare(square: ProjectedGradeQuestSquare) {
+	return (
+		square.status === 1 && (square.squareType === 3 || square.squareType === 7)
+	);
+}
+
 export function openGradeQuestSquares(gradeQuest: ProjectedGradeQuest): void {
 	for (const square of gradeQuest.squares) {
 		if (square.status !== 0 || square.openSquareIds.length === 0) {
