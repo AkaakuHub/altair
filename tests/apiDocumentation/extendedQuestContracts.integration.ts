@@ -95,9 +95,11 @@ test('グランプリのトップ・選択・一覧・詳細・ランキング�
 	if (stage === null) throw new Error('Missing Grand Prix stage fixture');
 	ensureGrandPrixRuntimeState(saved.getState()).activeGrandPrixId =
 		series.grand_prixes_id;
-	await request('post', '/v1/out_quest_live/grand_prix/get_top_info');
+	await request('post', '/v1/out_quest_live/grand_prix/get_top_info', {
+		grand_prix_id: series.grand_prixes_id,
+	});
 	await request('post', '/v1/out_quest_live/grand_prix/get_stage_select', {
-		quest_id: series.id,
+		grand_prix_id: series.grand_prixes_id,
 	});
 	const stages = z
 		.object({ stage_list: z.array(z.object({ stage_id: z.number() })) })
@@ -113,9 +115,12 @@ test('グランプリのトップ・選択・一覧・詳細・ランキング�
 		stage_id: stage.id,
 	});
 	await request('post', '/v1/out_quest_live/grand_prix/get_ranking_list', {
-		ranking_type: 1,
+		grand_prix_id: series.grand_prixes_id,
+		ranking_type: 21,
+		get_rank_type: 0,
+		target_rank: 0,
 	});
 	await request('post', '/v1/out_quest_live/grand_prix/get_history', {
-		quest_id: series.id,
+		grand_prix_id: series.grand_prixes_id,
 	});
 });

@@ -21,8 +21,8 @@ export function getGrandPrixQuestStageRows(
 	seriesId: number,
 ) {
 	return database
-		.query<{ id: number }, [number]>(
-			'SELECT id FROM master_grand_prix_quest_stages WHERE grand_prix_series_id = ? ORDER BY order_id',
+		.query<{ id: number; quest_rank: number }, [number]>(
+			'SELECT id,quest_rank FROM master_grand_prix_quest_stages WHERE grand_prix_series_id = ? ORDER BY order_id',
 		)
 		.all(seriesId);
 }

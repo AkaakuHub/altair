@@ -4,6 +4,10 @@ import {
 	getGrandPrixQuestStageRows,
 } from '../../master-data/grand-prix-master-queries.ts';
 import { getGrandPrixRankingMasterFromDatabase } from '../../master-data/grand-prix-ranking-master.ts';
+import {
+	grandPrixClearStatus,
+	grandPrixStageRule,
+} from '../../master-data/grand-prix-stage-rules.ts';
 import type {
 	GrandPrixRuntimeState,
 	RegisteredUserState,
@@ -17,7 +21,11 @@ import {
 } from '../../state/grand-prix-ranking-aggregate.ts';
 import { getGrandPrixRankingScoreSource } from '../../state/grand-prix-ranking-score.ts';
 import { isGrandPrixPlayable } from '../../state/grand-prix-runtime-status.ts';
-import type { UserGrandPrixState } from '../../state/user-grand-prix-state.ts';
+import {
+	findGrandPrixStageProgress,
+	type UserGrandPrixState,
+} from '../../state/user-grand-prix-state.ts';
+
 import {
 	grandPrixQuestPlayCount,
 	grandPrixQuestSummary,
@@ -121,6 +129,60 @@ function createGrandPrixStageRankingInfo(
 	};
 }
 
+function stageAccess(
+	database: Database,
+	questId: number,
+	grandPrix: UserGrandPrixState,
+	runtime: GrandPrixRuntimeState,
+) {
+	const rows = getGrandPrixQuestStageRows(database, questId);
+	const scores = new Map(
+		rows.map((row) => [
+			row.quest_rank,
+			grandPrixClearStatus(
+				row.quest_rank,
+				findGrandPrixStageProgress(grandPrix, row.id).highScore,
+			),
+		]),
+	);
+	return rows.map((row) => {
+		const requires = grandPrixStageRule(row.quest_rank).requires;
+		const locked =
+			!isGrandPrixPlayable(runtime) ||
+			grandPrix.grandPrixId !== runtime.activeGrandPrixId ||
+			(requires !== null && !scores.get(requires));
+		return {
+			stage_id: row.id,
+			clear_status: scores.get(row.quest_rank) ?? 0,
+			is_lock: locked,
+			playable_count: locked ? 0 : runtime.dailyPlayableCount,
+		};
+	});
+}
+
+export function canEnterGrandPrixStage(
+	database: Database,
+	stageId: number,
+	grandPrix: UserGrandPrixState,
+	runtime: GrandPrixRuntimeState,
+) {
+	const row = database
+		.query<{ grand_prix_series_id: number }, [number, number]>(
+			'SELECT st.grand_prix_series_id FROM master_grand_prix_quest_stages st JOIN master_grand_prix_quest_series s ON st.grand_prix_series_id=s.id WHERE st.id=? AND s.grand_prixes_id=?',
+		)
+		.get(stageId, runtime.activeGrandPrixId);
+	if (!row) return false;
+	return stageAccess(
+		database,
+		row.grand_prix_series_id,
+		grandPrix,
+		runtime,
+	).some(
+		(stage) =>
+			stage.stage_id === stageId && !stage.is_lock && stage.playable_count > 0,
+	);
+}
+
 export function getGrandPrixStageList(
 	database: Database,
 	body: unknown,
@@ -128,16 +190,16 @@ export function getGrandPrixStageList(
 	runtime: GrandPrixRuntimeState,
 ) {
 	const questId = numberField(body, 'quest_id');
-	const rows = getGrandPrixQuestStageRows(database, questId);
-	const questPlayCount = grandPrixQuestPlayCount(database, grandPrix, questId);
-	const playable = isGrandPrixPlayable(runtime);
+	const rows = stageAccess(database, questId, grandPrix, runtime);
+	const questPlayCount = rows.reduce(
+		(sum, row) =>
+			sum + findGrandPrixStageProgress(grandPrix, row.stage_id).playCount,
+		0,
+	);
 	return {
 		body: {
 			stage_list: rows.map((row) => ({
-				stage_id: row.id,
-				clear_status: 3,
-				is_lock: !playable,
-				playable_count: playable ? runtime.dailyPlayableCount : 0,
+				...row,
 				play_count: questPlayCount,
 				play_count_bonus_value: 10000,
 			})),
@@ -172,16 +234,19 @@ export function getGrandPrixStageData(
 					grandPrix,
 					stage.grand_prix_series_id,
 				);
+	const access =
+		stage &&
+		stageAccess(database, stage.grand_prix_series_id, grandPrix, runtime).find(
+			(row) => row.stage_id === stageId,
+		);
 	const stageMusic =
 		stage === null ? null : grandPrixStageMusic(runtime, stageId, stage);
 	return {
 		body: {
 			stage_name: stage?.name ?? '',
-			clear_status: 3,
+			clear_status: access?.clear_status ?? 0,
 			stage_reward_list: [] satisfies [],
-			playable_count: isGrandPrixPlayable(runtime)
-				? runtime.dailyPlayableCount
-				: 0,
+			playable_count: access?.playable_count ?? 0,
 			play_count: questPlayCount,
 			play_count_bonus_value: 10000,
 			skip_guarantee_point: 0,
@@ -190,7 +255,7 @@ export function getGrandPrixStageData(
 					? [{ m_musics_id: stageMusic.questMusicsDetail, is_enable: true }]
 					: musicListWithScoreFromDatabase(database),
 			is_today_playable:
-				isGrandPrixPlayable(runtime) && runtime.dailyPlayableCount > 0,
+				!!access && !access.is_lock && access.playable_count > 0,
 		},
 		statusCode: 200,
 	};

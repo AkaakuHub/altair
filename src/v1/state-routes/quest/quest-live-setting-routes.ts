@@ -5,9 +5,11 @@ import {
 	projectUserCards,
 } from '../../../application/user-owned-master-projection.ts';
 import { createUserOwnedMasterSupport } from '../../../master-data/user-owned-master-support.ts';
+import { ensureGrandPrixRuntimeState } from '../../../server-state.ts';
 import { ensureUserCards } from '../../../state/user-card-aggregate-state.ts';
 import { ensureUserDecks } from '../../../state/user-deck-aggregate.ts';
 import { getDefaultDecks } from '../../../state/user-deck-defaults.ts';
+import { canEnterGrandPrixStage } from '../../active-master-database/grand-prix-stage-responses.ts';
 import {
 	getQuestLiveSetting,
 	setQuestLiveSetting,
@@ -26,6 +28,7 @@ import { createQuestLiveFriendCardList } from '../../responses/quest-friend-card
 import { createUserCardDataListWithMemberFanLevels } from '../../responses/user-card-response.ts';
 import { typedEndpoint } from '../../route-support/endpoint-source.ts';
 import { createFanLevelList } from '../../route-support/fan-level-response-mapper.ts';
+import { isJsonRecord } from '../../route-support/request-fields.ts';
 import { getRequestUserLiveSession } from '../../route-support/request-user-state.ts';
 import {
 	persistRouteState,
@@ -125,10 +128,27 @@ export function createQuestLiveSettingRoutes(
 		);
 		const userStatus = routeContext.resolveUserStatus(c, user);
 		const status = userStatus.ensure(state, userLive.playerId).value;
+		const body = await readJson(c.req.raw);
+		if (isJsonRecord(body) && body.quest_live_type === 6) {
+			const runtime = ensureGrandPrixRuntimeState(state);
+			const grandPrix = userLive.grandPrixes.find(
+				(row) => row.grandPrixId === runtime.activeGrandPrixId,
+			) ?? { grandPrixId: runtime.activeGrandPrixId, stageProgressList: [] };
+			if (
+				typeof body.stage_id !== 'number' ||
+				!canEnterGrandPrixStage(
+					masterRelease.database,
+					body.stage_id,
+					grandPrix,
+					runtime,
+				)
+			)
+				return routeContext.respondError(c, 'questLiveSettingInvalid');
+		}
 		const response = setQuestLiveSetting(
 			masterRelease.database,
 			masterRelease.masterReleaseId,
-			await readJson(c.req.raw),
+			body,
 			userLive,
 			userDeck,
 			createUserCardDataListWithMemberFanLevels(

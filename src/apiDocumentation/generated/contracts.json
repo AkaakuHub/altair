@@ -9912,25 +9912,24 @@
           "items": {
             "type": "object",
             "properties": {
-              "stage_id": {
-                "type": "number"
-              },
-              "clear_status": {
-                "type": "number",
-                "default": 3
-              },
-              "is_lock": {
-                "type": "boolean"
-              },
-              "playable_count": {
-                "type": "number"
-              },
               "play_count": {
                 "type": "number"
               },
               "play_count_bonus_value": {
                 "type": "number",
                 "default": 10000
+              },
+              "stage_id": {
+                "type": "number"
+              },
+              "clear_status": {
+                "type": "number"
+              },
+              "is_lock": {
+                "type": "boolean"
+              },
+              "playable_count": {
+                "type": "number"
               }
             },
             "required": [
@@ -9955,8 +9954,7 @@
           "type": "string"
         },
         "clear_status": {
-          "type": "number",
-          "default": 3
+          "type": "number"
         },
         "stage_reward_list": {
           "type": "array",

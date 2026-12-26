@@ -13,12 +13,12 @@ function fixture() {
 	const database = new Database(':memory:');
 	database.exec(`
  CREATE TABLE master_grand_prix_quest_series(id INTEGER, grand_prixes_id INTEGER, order_id INTEGER);
- CREATE TABLE master_grand_prix_quest_stages(id INTEGER, grand_prix_series_id INTEGER, order_id INTEGER);
+ CREATE TABLE master_grand_prix_quest_stages(id INTEGER, grand_prix_series_id INTEGER, order_id INTEGER, quest_rank INTEGER);
  CREATE TABLE master_grand_prix_rhythm_game_series(id INTEGER, grand_prixes_id INTEGER, order_id INTEGER, quest_musics_type INTEGER, quest_musics_detail INTEGER);
  CREATE TABLE master_grand_prix_reward_datas(id INTEGER, grand_prix_rewards_id INTEGER, reward_type INTEGER, reward_item_id INTEGER, reward_num INTEGER);
  CREATE TABLE master_musics(id INTEGER, sound_id INTEGER);
  INSERT INTO master_grand_prix_quest_series VALUES(1,42,2),(2,42,1),(3,43,1);
- INSERT INTO master_grand_prix_quest_stages VALUES(21,2,2),(22,2,1),(23,3,1);
+ INSERT INTO master_grand_prix_quest_stages VALUES(21,2,2,2),(22,2,1,1),(23,3,1,1);
  INSERT INTO master_grand_prix_rhythm_game_series VALUES(5,42,2,2,7),(6,42,1,2,8),(9,43,1,2,9);
  INSERT INTO master_grand_prix_reward_datas VALUES(102,11,2,202,4),(101,11,1,201,3),(103,12,1,203,9);
  INSERT INTO master_musics VALUES(7,70);
