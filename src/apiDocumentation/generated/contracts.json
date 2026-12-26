@@ -7881,8 +7881,9 @@
         },
         "grade_add_skill_list": {
           "type": "array",
-          "minItems": 0,
-          "maxItems": 0
+          "items": {
+            "type": "number"
+          }
         },
         "playable_count": {
           "type": "number"

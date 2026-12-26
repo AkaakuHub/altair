@@ -65,7 +65,7 @@ export function createQuestLiveInfoBody(
 					) ?? 0)
 				: 0,
 		grade_retry_count: currentQuestLive.questLiveType === 4 ? 1 : 0,
-		grade_add_skill_list: [] satisfies [],
+		grade_add_skill_list: currentQuestLive.gradeAddSkillIds ?? [],
 		playable_count: currentQuestLive.questLiveType === 6 ? 1 : 0,
 		play_count: questLiveGrandPrixPlayCount(
 			database,

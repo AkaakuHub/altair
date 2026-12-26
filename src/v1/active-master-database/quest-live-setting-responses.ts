@@ -94,6 +94,7 @@ export function setQuestLiveSetting(
 	const stageId = requiredNumberField(body, 'stage_id');
 	const questLiveType = requiredNumberField(body, 'quest_live_type');
 	if (stageId === null || questLiveType === null) return undefined;
+	let gradeAddSkillIds: number[] | undefined;
 	if (questLiveType === 4) {
 		const current = userLive.currentGradeQuest;
 		if (
@@ -103,6 +104,7 @@ export function setQuestLiveSetting(
 		)
 			return undefined;
 		const quest = projectGradeQuest(database, current);
+		gradeAddSkillIds = current.activeAddSkillIds.slice();
 		if (
 			!quest?.squares.some(
 				(square) =>
@@ -126,6 +128,7 @@ export function setQuestLiveSetting(
 		deckId.length > 0 ? findUserDeckById(userDeck, deckId) : undefined;
 	const deckData = deck ? createDeckResponse(deck) : {};
 	userLive.currentQuestLive = {
+		...(gradeAddSkillIds && { gradeAddSkillIds }),
 		masterReleaseId,
 		questLiveId: `${questLiveType}_${stageId}`,
 		questLiveType,
