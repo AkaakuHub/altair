@@ -35,7 +35,12 @@ export function getGrandPrixResult(
 		grandPrix.grandPrixId,
 		currentQuestLive,
 	);
-	const dailyScore = calculateGrandPrixDailyScore(score, pointBonusList);
+	const dailyScore = calculateGrandPrixDailyScore(
+		currentQuestLive.score2 === undefined
+			? score
+			: BigInt(currentQuestLive.score2),
+		pointBonusList,
+	);
 	const progressBefore = applyGrandPrixResultProgress({
 		grandPrix,
 		stageId,

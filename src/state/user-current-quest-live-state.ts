@@ -12,10 +12,20 @@ export type UserCurrentQuestLiveState = {
 	characterBonus: JsonObject;
 	startTime: string;
 	score: number;
+	score2?: string;
 	playReport: string;
 	gradeResultPending?: true;
 	gradeAddSkillIds?: number[];
 };
+
+export function isQuestScoreText(score: number, text: unknown): text is string {
+	return (
+		typeof text === 'string' &&
+		/^(0|[1-9]\d{0,18})$/.test(text) &&
+		BigInt(text) <= 9_223_372_036_854_775_807n &&
+		Number(text) === score
+	);
+}
 
 export function isUserCurrentQuestLiveState(
 	value: unknown,
@@ -35,6 +45,8 @@ export function isUserCurrentQuestLiveState(
 		isJsonObject(value.characterBonus) &&
 		typeof value.startTime === 'string' &&
 		typeof value.score === 'number' &&
+		(value.score2 === undefined ||
+			isQuestScoreText(value.score, value.score2)) &&
 		typeof value.playReport === 'string' &&
 		(value.gradeAddSkillIds === undefined ||
 			(value.questLiveType === 4 &&

@@ -23,10 +23,13 @@ export const grandPrixPointCalculationContract = {
 } as const;
 
 export function calculateGrandPrixPoint(
-	score: number,
+	score: number | bigint,
 	bonuses: readonly GrandPrixPointBonusInput[],
 ): GrandPrixPointCalculation {
-	requireNonnegativeSafeInteger(score, 'score');
+	if (typeof score === 'bigint') {
+		if (score < 0n || score > 9_223_372_036_854_775_807n)
+			throw new Error('Grand Prix score must be a nonnegative Int64');
+	} else requireNonnegativeSafeInteger(score, 'score');
 	const basePoint =
 		BigInt(score) / BigInt(grandPrixPointCalculationContract.scoreDivisor);
 	let limitBreakFactorFixed4 = grandPrixPointCalculationContract.fixedScale;

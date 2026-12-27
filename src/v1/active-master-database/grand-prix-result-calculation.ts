@@ -26,7 +26,7 @@ export function playReportCardBonusTargets(
 }
 
 export function calculateGrandPrixDailyScore(
-	score: number,
+	score: number | bigint,
 	pointBonusList: JsonRecord[],
 ): number {
 	return calculateGrandPrixScorePoint(score, pointBonusList);

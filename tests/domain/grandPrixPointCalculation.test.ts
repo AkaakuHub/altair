@@ -131,3 +131,12 @@ test('Grand Prix pointは未対応typeと整数契約違反を拒否する', () 
 		]),
 	).toThrow('Grand Prix point exceeds the safe integer range');
 });
+
+test('LOVEの下3桁が999のとき、Numberへの丸めで基礎ポイントを繰り上げない', () => {
+	const score = 13_367_809_924_960_999n;
+	expect(calculateGrandPrixPoint(score, []).dailyPoint).toBe(
+		13_367_809_924_960,
+	);
+	expect(() => calculateGrandPrixPoint(Number(score), [])).toThrow(Error);
+	expect(() => calculateGrandPrixPoint(1n << 63n, [])).toThrow(Error);
+});

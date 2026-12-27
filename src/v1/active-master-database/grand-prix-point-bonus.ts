@@ -19,7 +19,7 @@ export function createGrandPrixPointBonusListFromDatabase(
 }
 
 export function calculateGrandPrixScorePoint(
-	score: number,
+	score: number | bigint,
 	pointBonusList: JsonRecord[],
 ): number {
 	return calculateGrandPrixPoint(

@@ -1,3 +1,4 @@
+import { isQuestScoreText } from '../../state/user-current-quest-live-state.ts';
 import type { UserLiveState } from '../../state/user-live-state.ts';
 import { getStringField } from '../route-support/request-fields.ts';
 import { jstIsoNow } from './basic-data.ts';
@@ -21,12 +22,21 @@ export function setQuestStart(body: unknown, userLive: UserLiveState) {
 export function setQuestFinish(body: unknown, userLive: UserLiveState) {
 	const currentQuestLive = userLive.currentQuestLive;
 	if (!currentQuestLive) return undefined;
+	const score = numberField(body, 'score');
+	const score2 = getStringField(body, 'score2');
+	if (
+		score2
+			? !isQuestScoreText(score, score2)
+			: !Number.isSafeInteger(score) || score < 0
+	)
+		return undefined;
 	if (currentQuestLive.questLiveType === 4) {
 		if (!currentQuestLive.startTime || currentQuestLive.gradeResultPending)
 			return undefined;
 		currentQuestLive.gradeResultPending = true;
 	}
-	currentQuestLive.score = numberField(body, 'score');
+	currentQuestLive.score = score;
+	currentQuestLive.score2 = score2 || String(score);
 	currentQuestLive.playReport = getStringField(body, 'play_report');
 	return {
 		body: {
