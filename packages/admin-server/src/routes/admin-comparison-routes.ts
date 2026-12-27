@@ -11,6 +11,7 @@ import {
 	comparisonSummary,
 	prepareComparisonAccounts,
 } from '../../../../src/state/comparison-accounts.ts';
+import { prepareComparisonDeck } from '../../../../src/state/comparison-deck.ts';
 import { persistAdminState } from '../route-support/admin-route-helpers.ts';
 
 const groupSchema = z.strictObject({
@@ -31,6 +32,30 @@ export function registerComparisonRoutes(
 	state: ServerState,
 ) {
 	if (!process.env.TAILNET_ADMIN_ORIGIN) return;
+	app.post('/comparison-deck', async (c) => {
+		const input = z
+			.strictObject({
+				source: groupSchema.shape.source,
+				target: groupSchema.shape.source,
+				deckId: z.string().min(1),
+				targetDeckId: z.string().min(1),
+			})
+			.safeParse(await c.req.json());
+		if (!input.success) return c.body(null, 400);
+		const { source, deckId, target, targetDeckId } = input.data;
+		const next = prepareComparisonDeck(
+			state,
+			source,
+			deckId,
+			target,
+			targetDeckId,
+		);
+		if (!next) return c.body(null, 409);
+		serverStateSchema.parse(next);
+		persistAdminState(config, next);
+		Object.assign(state, next);
+		return c.body(null, 204);
+	});
 	const file = join(
 		dirname(config.stateDbPath),
 		'config',
