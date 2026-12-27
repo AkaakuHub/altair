@@ -52,9 +52,9 @@ function grandPrixCardPointBonus(
 	target: GrandPrixCardBonusTarget,
 ) {
 	const card = database
-		.query('SELECT style FROM master_card_datas WHERE id = ?')
-		.get(target.cardId) as { style: number } | null;
-	if (card === null || card.style === 0) {
+		.query('SELECT rarity FROM master_card_datas WHERE id = ?')
+		.get(target.cardId) as { rarity: number } | null;
+	if (card === null || card.rarity === 0) {
 		return undefined;
 	}
 	const row = database
@@ -67,7 +67,7 @@ function grandPrixCardPointBonus(
 				'LIMIT 1',
 			].join(' '),
 		)
-		.get(grandPrixId, card.style, target.limitBreakCount) as {
+		.get(grandPrixId, card.rarity, target.limitBreakCount) as {
 		target_type: number;
 		target_detail: number;
 		target_num: number;

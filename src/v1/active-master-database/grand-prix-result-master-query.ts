@@ -66,3 +66,21 @@ export function findGrandPrixStageRank(
 			.get(stageId)?.quest_rank ?? 0
 	);
 }
+
+export function grandPrixScoreRule(database: Database, stageId: number) {
+	const row = database
+		.query<
+			{
+				quest_rank: number;
+				grand_prix_series_id: number;
+				start_time: string;
+				play_limit_count: number;
+			},
+			[number]
+		>(
+			'SELECT st.quest_rank, st.grand_prix_series_id, g.start_time, s.play_limit_count FROM master_grand_prix_quest_stages st JOIN master_grand_prix_quest_series s ON st.grand_prix_series_id=s.id JOIN master_grand_prix g ON g.id=s.grand_prixes_id WHERE st.id=?',
+		)
+		.get(stageId);
+	if (!row) throw new Error(`GrandPrixQuestStages: ${stageId}`);
+	return row;
+}

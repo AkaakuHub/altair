@@ -1,0 +1,51 @@
+[
+	{
+		"minRank": 1,
+		"maxRank": 10,
+		"basePoint": 2910000,
+		"additionalPoint": 10000,
+		"calculationType": 1
+	},
+	{
+		"minRank": 11,
+		"maxRank": 100,
+		"basePoint": 2455000,
+		"additionalPoint": 5000,
+		"calculationType": 1
+	},
+	{
+		"minRank": 101,
+		"maxRank": 1000,
+		"basePoint": 1551000,
+		"additionalPoint": 1000,
+		"calculationType": 1
+	},
+	{
+		"minRank": 1,
+		"maxRank": 500,
+		"basePoint": 1500000,
+		"additionalPoint": 100,
+		"calculationType": 2
+	},
+	{
+		"minRank": 501,
+		"maxRank": 3000,
+		"basePoint": 1000000,
+		"additionalPoint": 200,
+		"calculationType": 2
+	},
+	{
+		"minRank": 3001,
+		"maxRank": 5000,
+		"basePoint": 500000,
+		"additionalPoint": 250,
+		"calculationType": 2
+	},
+	{
+		"minRank": 5001,
+		"maxRank": 10000,
+		"basePoint": 50000,
+		"additionalPoint": 90,
+		"calculationType": 2
+	}
+]

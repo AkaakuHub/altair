@@ -10,6 +10,7 @@ export function applyGrandPrixResultProgress(input: {
 	grandPrix: UserGrandPrixState;
 	stageId: number;
 	score: number;
+	scoreText?: string;
 	dailyScore: number;
 	isRehearsal: boolean;
 	identityFingerprint?: EntityIdentityFingerprint;
@@ -28,6 +29,7 @@ export function applyGrandPrixResultProgress(input: {
 			input.dailyScore,
 			input.identityFingerprint,
 			input.sourceMasterReleaseId,
+			input.scoreText,
 		);
 	}
 	return progressBefore;

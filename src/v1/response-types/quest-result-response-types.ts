@@ -25,9 +25,15 @@ export type StandardQuestResultResponse = NonNullable<
 export type QuestSkipResponse = NonNullable<
 	ReturnType<typeof skipQuest>
 >['body'];
-export type GrandPrixResultResponse = NonNullable<
-	ReturnType<typeof getGrandPrixResult>
->['body'];
+type GrandPrixResultBody = ReturnType<typeof getGrandPrixResult>['body'];
+export type GrandPrixResultResponse = {
+	[Key in keyof GrandPrixResultBody]: Key extends
+		| 'best_love'
+		| 'result_love'
+		| 'before_best_love'
+		? number
+		: GrandPrixResultBody[Key];
+};
 export type QuestResultResponse =
 	| StandardQuestResultResponse
 	| GrandPrixResultResponse;

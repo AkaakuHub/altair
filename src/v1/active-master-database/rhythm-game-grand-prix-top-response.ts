@@ -14,7 +14,7 @@ import {
 	getGrandPrixCircleRanking,
 	getGrandPrixPersonalRanking,
 } from '../../state/grand-prix-ranking-aggregate.ts';
-import { getGrandPrixRankingScoreSource } from '../../state/grand-prix-ranking-score.ts';
+import { grandPrixDailyRankings } from '../../state/grand-prix-ranking-score.ts';
 import { isGrandPrixPlayable } from '../../state/grand-prix-runtime-status.ts';
 import { findRhythmGameGrandPrixSeriesProgress } from '../../state/rhythm-game-grand-prix-series-progress.ts';
 import type { UserLiveState } from '../../state/user-live-state.ts';
@@ -65,16 +65,11 @@ export function getRhythmGameGrandPrixTop(
 		circleRanking?.memberRankings.find(
 			(memberRanking) => memberRanking.playerId === user.playerId,
 		)?.rank ?? 0;
-	const rankingScoreSource = getGrandPrixRankingScoreSource(
+	const rankingScoreSource = grandPrixDailyRankings(
 		state,
 		grandPrixId,
-		user.playerId,
 		rankingMaster,
-	);
-	const currentRanking =
-		runtime.grandPrixType === 2
-			? (circleRanking?.rank ?? 0)
-			: (personalRanking?.rank ?? 0);
+	).get(user.playerId);
 	const dailyTotalPoint = seriesRows.reduce((total, series) => {
 		const identityFingerprint =
 			createRhythmGameGrandPrixSeriesIdentityFingerprint(series);
@@ -115,12 +110,9 @@ export function getRhythmGameGrandPrixTop(
 					top_used_list: [],
 				};
 			}),
-			ranking: currentRanking,
-			ranking_score: rankingScoreSource.point,
-			rank_display_type: rhythmGameGrandPrixRankDisplayType(
-				rankingScoreSource.point,
-				currentRanking,
-			),
+			ranking: rankingScoreSource?.rhythm?.rank ?? 0,
+			ranking_score: rankingScoreSource?.rhythm?.score ?? 0,
+			rank_display_type: rankingScoreSource?.rhythm?.displayType ?? 1,
 			daily_total_grand_prix_point: dailyTotalPoint,
 			personal_ranking_info: {
 				personal_total_point: personalRanking?.point ?? 0,
@@ -135,8 +127,8 @@ export function getRhythmGameGrandPrixTop(
 			},
 			status: rhythmGameGrandPrixStatus(runtime),
 			predicated_ranking_score_info: {
-				ranking_score: rankingScoreSource.point,
-				contents_type: rankingScoreSource.contentsType,
+				ranking_score: rankingScoreSource?.score ?? 0,
+				contents_type: rankingScoreSource?.contentsType ?? 2,
 			},
 			get_points: [],
 		},
@@ -154,14 +146,4 @@ export function rhythmGameGrandPrixStatus(
 		return 1;
 	}
 	return 4;
-}
-
-export function rhythmGameGrandPrixRankDisplayType(
-	point: number,
-	rank: number,
-): number {
-	if (point <= 0) {
-		return 1;
-	}
-	return rank > 0 ? 4 : 2;
 }

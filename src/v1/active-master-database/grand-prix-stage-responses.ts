@@ -1,4 +1,5 @@
 import type { Database } from 'bun:sqlite';
+import { grandPrixPlayBonus } from '../../domain/grand-prix-point-calculation.ts';
 import {
 	getGrandPrixQuestSeriesRows,
 	getGrandPrixQuestStageRows,
@@ -13,13 +14,8 @@ import type {
 	RegisteredUserState,
 	ServerState,
 } from '../../server-state-schema.ts';
-import type { CircleState } from '../../state/circle-types.ts';
-import {
-	findGrandPrixRankingState,
-	getGrandPrixCircleRanking,
-	getGrandPrixPersonalRanking,
-} from '../../state/grand-prix-ranking-aggregate.ts';
-import { getGrandPrixRankingScoreSource } from '../../state/grand-prix-ranking-score.ts';
+
+import { grandPrixDailyRankings } from '../../state/grand-prix-ranking-score.ts';
 import { isGrandPrixPlayable } from '../../state/grand-prix-runtime-status.ts';
 import {
 	findGrandPrixStageProgress,
@@ -29,20 +25,18 @@ import {
 import {
 	grandPrixQuestPlayCount,
 	grandPrixQuestSummary,
+	loveJson,
 } from './grand-prix-result-responses.ts';
 import { numberField, numberValue } from './json-utils.ts';
 import { musicListWithScoreFromDatabase } from './music-list-data.ts';
 
-type GrandPrixStageSelectSource = Pick<
-	ServerState,
-	'grandPrixRankings' | 'userLives'
->;
+type GrandPrixStageSelectSource = Pick<ServerState, 'userLives'>;
 
 export function getGrandPrixStageSelect(
 	database: Database,
 	grandPrix: UserGrandPrixState,
 	runtime: GrandPrixRuntimeState,
-	circle: CircleState | null,
+
 	user: RegisteredUserState,
 	state: GrandPrixStageSelectSource,
 ) {
@@ -54,78 +48,34 @@ export function getGrandPrixStageSelect(
 		(sum, value) => sum + numberValue(value.daily_point),
 		0,
 	);
-	const bestPoint = stages.reduce(
-		(sum, value) => sum + numberValue(value.high_score),
-		0,
-	);
-	const rankingScoreSource = getGrandPrixRankingScoreSource(
+	const bestPoint = stages.reduce((total, row) => total + row.high_score, 0n);
+	const rankingScoreSource = grandPrixDailyRankings(
 		state,
 		grandPrix.grandPrixId,
-		user.playerId,
 		getGrandPrixRankingMasterFromDatabase(database, grandPrix.grandPrixId),
-	);
+	).get(user.playerId);
 	return {
 		body: {
 			daily_total_point: dailyTotalPoint,
-			best_point: bestPoint,
-			stages,
+			best_point: loveJson(bestPoint),
+			stages: stages.map((row) => ({
+				...row,
+				high_score: loveJson(row.high_score),
+			})),
 			stage_ranking_info_list: [
-				createGrandPrixStageRankingInfo(
-					database,
-					dailyTotalPoint,
-					grandPrix.grandPrixId,
-					runtime,
-					circle,
-					user,
-					state,
-				),
+				{
+					quest_id: 0,
+					rank_display_type: rankingScoreSource?.school?.displayType ?? 1,
+					rank: rankingScoreSource?.school?.rank ?? 0,
+					point: dailyTotalPoint,
+				},
 			],
 			predicated_ranking_score_info: {
-				ranking_score: rankingScoreSource.point,
-				contents_type: rankingScoreSource.contentsType,
+				ranking_score: rankingScoreSource?.score ?? 0,
+				contents_type: rankingScoreSource?.contentsType ?? 1,
 			},
 		},
 		statusCode: 200,
-	};
-}
-
-function createGrandPrixStageRankingInfo(
-	database: Database,
-	dailyTotalPoint: number,
-	grandPrixId: number,
-	runtime: GrandPrixRuntimeState,
-	circle: CircleState | null,
-	user: RegisteredUserState,
-	state: Pick<ServerState, 'grandPrixRankings'>,
-): { quest_id: 0; rank_display_type: number; rank: number; point: number } {
-	if (dailyTotalPoint <= 0) {
-		return { quest_id: 0, rank_display_type: 1, rank: 0, point: 0 };
-	}
-	const ranking = findGrandPrixRankingState(
-		state,
-		grandPrixId,
-		getGrandPrixRankingMasterFromDatabase(database, grandPrixId)
-			.identityFingerprint,
-	);
-	const userRanking =
-		runtime.grandPrixType === 2
-			? getGrandPrixCircleRanking(ranking, circle)?.memberRankings.find(
-					(memberRanking) => memberRanking.playerId === user.playerId,
-				)
-			: getGrandPrixPersonalRanking(ranking, user.playerId);
-	if (userRanking === undefined) {
-		return {
-			quest_id: 0,
-			rank_display_type: 2,
-			rank: 0,
-			point: dailyTotalPoint,
-		};
-	}
-	return {
-		quest_id: 0,
-		rank_display_type: 4,
-		rank: userRanking.rank,
-		point: userRanking.point,
 	};
 }
 
@@ -201,7 +151,7 @@ export function getGrandPrixStageList(
 			stage_list: rows.map((row) => ({
 				...row,
 				play_count: questPlayCount,
-				play_count_bonus_value: 10000,
+				play_count_bonus_value: grandPrixPlayBonus(questPlayCount + 1),
 			})),
 		},
 		statusCode: 200,
@@ -248,7 +198,7 @@ export function getGrandPrixStageData(
 			stage_reward_list: [] satisfies [],
 			playable_count: access?.playable_count ?? 0,
 			play_count: questPlayCount,
-			play_count_bonus_value: 10000,
+			play_count_bonus_value: grandPrixPlayBonus(questPlayCount + 1),
 			skip_guarantee_point: 0,
 			music_list:
 				stageMusic?.questMusicsType === 2 && stageMusic.questMusicsDetail > 0

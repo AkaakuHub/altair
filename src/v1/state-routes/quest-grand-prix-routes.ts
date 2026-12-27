@@ -87,7 +87,7 @@ export function createGrandPrixQuestRoutes(
 				routeContext.resolveMasterDatabase(c, session.user),
 				session.grandPrix,
 				ensureGrandPrixRuntimeState(state),
-				ensureCircleState(state),
+
 				session.user,
 				state,
 			),

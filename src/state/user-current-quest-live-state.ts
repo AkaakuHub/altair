@@ -14,6 +14,7 @@ export type UserCurrentQuestLiveState = {
 	score: number;
 	score2?: string;
 	playReport: string;
+	grandPrixResultClaimed?: true;
 	gradeResultPending?: true;
 	gradeAddSkillIds?: number[];
 };
@@ -54,6 +55,8 @@ export function isUserCurrentQuestLiveState(
 				value.gradeAddSkillIds.every(
 					(id) => Number.isSafeInteger(id) && id > 0,
 				))) &&
+		(value.grandPrixResultClaimed === undefined ||
+			(value.questLiveType === 6 && value.grandPrixResultClaimed === true)) &&
 		(value.gradeResultPending === undefined ||
 			value.gradeResultPending === true)
 	);

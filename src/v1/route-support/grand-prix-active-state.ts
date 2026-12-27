@@ -16,6 +16,7 @@ import {
 } from '../active-master-database/grand-prix-result-master-query.ts';
 import { getGrandPrixResult } from '../active-master-database/grand-prix-result-responses.ts';
 import type { StoredResponse } from '../active-master-database/types.ts';
+import { projectUserOwnedState } from './project-user-owned-state.ts';
 import { getRequestUserLiveSession } from './request-user-state.ts';
 import type { StateRouteContext } from './state-route-context.ts';
 
@@ -84,7 +85,11 @@ export function createActiveGrandPrixResult(
 	database: Database,
 ): StoredResponse | Response | undefined {
 	const { state } = routeContext;
-	if (userLive.currentQuestLive?.questLiveType !== 6) {
+	if (
+		userLive.currentQuestLive?.questLiveType !== 6 ||
+		userLive.currentQuestLive.grandPrixResultClaimed ||
+		userLive.currentQuestLive.score2 === undefined
+	) {
 		return routeContext.respondError(c, 'questLiveNotStarted');
 	}
 	const grandPrixId =
@@ -97,6 +102,7 @@ export function createActiveGrandPrixResult(
 		database,
 		grandPrix,
 		userLive.currentQuestLive,
+		projectUserOwnedState(database, state, userLive.playerId).cards,
 	);
 	if (userLive.currentQuestLive.isRehearsal !== true) {
 		updateGrandPrixRankingsFromProgress(
@@ -106,5 +112,6 @@ export function createActiveGrandPrixResult(
 			userLive.currentQuestLive.masterReleaseId,
 		);
 	}
+	userLive.currentQuestLive.grandPrixResultClaimed = true;
 	return response;
 }

@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { calculateGrandPrixPoint } from '../../src/domain/grand-prix-point-calculation.ts';
 import { calculateGrandPrixScorePoint } from '../../src/v1/active-master-database/grand-prix-point-bonus.ts';
 
-test('公式run 73・74のscoreと型別bonusからdaily pointを再現する', () => {
+test('記録73・74の7例でLOVEと種別ごとのボーナスから日次Ptを再現する', () => {
 	const cases = [
 		{
 			score: 5_074_693_189_631_943,

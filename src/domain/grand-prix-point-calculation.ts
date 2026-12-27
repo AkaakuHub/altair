@@ -1,3 +1,4 @@
+import { grandPrixStageRule } from '../master-data/grand-prix-stage-rules.ts';
 export type GrandPrixPointBonusTargetType = 1 | 3 | 4 | 5;
 
 export type GrandPrixPointBonusInput = Readonly<{
@@ -90,4 +91,58 @@ function requirePositiveSafeInteger(value: number, field: string): void {
 	if (!Number.isSafeInteger(value) || value <= 0) {
 		throw new Error(`${field} must be a positive safe integer`);
 	}
+}
+
+const singerFactors = new Map([
+	[1, 30000],
+	[2, 23300],
+	[3, 19000],
+	[4, 16100],
+	[6, 12300],
+	[8, 10000],
+	[9, 9100],
+	[11, 7700],
+]);
+
+export function grandPrixPlayBonus(attempt: number) {
+	requirePositiveSafeInteger(attempt, 'attempt');
+	return attempt <= 3 ? 10000 : Math.max(5000, 9500 - (attempt - 4) * 300);
+}
+
+export function grandPrixStageBonuses(input: {
+	rank: number;
+	stars: number;
+	singers: number;
+	attempt: number;
+	startTime: string;
+	unlimited: boolean;
+}) {
+	const rankBonus = grandPrixStageRule(input.rank).scoreBonuses[input.stars];
+	if (rankBonus === undefined) throw new Error('Invalid clear status');
+	const bonuses = [
+		{
+			target_type: 3,
+			target_detail: input.rank,
+			target_num: input.stars,
+			bonus_value: rankBonus,
+		},
+	];
+	if (input.startTime >= '2025-08-01') {
+		const factor = singerFactors.get(input.singers);
+		if (!factor) throw new Error(`Unsupported singer count: ${input.singers}`);
+		bonuses.push({
+			target_type: 4,
+			target_detail: 0,
+			target_num: input.singers,
+			bonus_value: factor,
+		});
+	}
+	if (input.unlimited)
+		bonuses.push({
+			target_type: 5,
+			target_detail: 0,
+			target_num: input.attempt,
+			bonus_value: grandPrixPlayBonus(input.attempt),
+		});
+	return bonuses;
 }

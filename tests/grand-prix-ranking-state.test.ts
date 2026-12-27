@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test';
-import { assignGrandPrixRanks } from '../src/state/grand-prix-ranking-aggregate.ts';
-import { getGrandPrixRankingScoreSource } from '../src/state/grand-prix-ranking-score.ts';
+import {
+	assignGrandPrixRanks,
+	grandPrixDailyScore,
+} from '../src/domain/grand-prix-ranking.ts';
+import { grandPrixDailyRankings } from '../src/state/grand-prix-ranking-score.ts';
 
 describe('grand prix ranking state', () => {
 	test('同点は同順位とし次順位を参加数まで飛ばす', () => {
@@ -74,7 +77,7 @@ describe('grand prix ranking state', () => {
 		};
 
 		expect(
-			getGrandPrixRankingScoreSource(state, 10, 'player', {
+			grandPrixDailyRankings(state, 10, {
 				identityFingerprint: { domain: 'grand-prix', value: '10' },
 				schoolStageSeries: [
 					{ stageIds: [101, 102], stageIdentityFingerprints: new Map() },
@@ -82,7 +85,22 @@ describe('grand prix ranking state', () => {
 				],
 				rhythmGameSeriesIds: [301, 302],
 				rhythmGameSeriesIdentityFingerprints: new Map(),
-			}),
-		).toEqual({ point: 130, contentsType: 2 });
+			}).get('player'),
+		).toMatchObject({
+			score: 3000000,
+			school: { point: 120, rank: 1 },
+			rhythm: { point: 130, rank: 1 },
+		});
 	});
+});
+
+test('GrandPrixDailyPointsの実順位と割合の各境界を換算する', () => {
+	expect(
+		[1, 10, 11, 100, 101, 121, 1000, 1001, 30000, 50000, 100000].map(
+			(rank) => grandPrixDailyScore(rank, 100000).score,
+		),
+	).toEqual([
+		3000000, 2910000, 2900000, 2455000, 2450000, 2430000, 1551000, 1539900,
+		1000000, 500000, 50000,
+	]);
 });

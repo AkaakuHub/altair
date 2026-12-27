@@ -1,3 +1,4 @@
+import { assignGrandPrixRanks } from '../domain/grand-prix-ranking.ts';
 import type { ServerState } from '../server-state-schema.ts';
 import type { CircleState } from './circle-types.ts';
 import type { EntityIdentityFingerprint } from './entity-provenance.ts';
@@ -8,13 +9,8 @@ import type {
 	GrandPrixRankingMaster,
 	GrandPrixRankingState,
 } from './grand-prix-ranking-definition.ts';
-import { getGrandPrixRankingScoreSource } from './grand-prix-ranking-score.ts';
+import { grandPrixDailyRankings } from './grand-prix-ranking-score.ts';
 import { findCompatibleMasterBoundProgress } from './master-bound-progress.ts';
-
-type RankingInput = {
-	id: string;
-	point: number;
-};
 
 export function ensureGrandPrixRankingState(
 	state: Pick<ServerState, 'grandPrixRankings'>,
@@ -96,16 +92,12 @@ export function updateGrandPrixRankingsFromProgress(
 			rankingState,
 		];
 	}
+	const scores = grandPrixDailyRankings(state, grandPrixId, master);
 	rankingState.personalRankings = assignGrandPrixRanks(
 		state.registeredUsers
 			.map((user) => ({
 				id: user.playerId,
-				point: getGrandPrixRankingScoreSource(
-					state,
-					grandPrixId,
-					user.playerId,
-					master,
-				).point,
+				point: scores.get(user.playerId)?.score ?? 0,
 			}))
 			.filter((ranking) => ranking.point > 0),
 	).map((ranking) => ({
@@ -116,7 +108,7 @@ export function updateGrandPrixRankingsFromProgress(
 	rankingState.circleRankings =
 		state.circle === null
 			? []
-			: [createCircleRanking(state, grandPrixId, state.circle, master)].filter(
+			: [createCircleRanking(scores, state.circle)].filter(
 					(ranking): ranking is GrandPrixCircleRankingState =>
 						ranking !== undefined,
 				);
@@ -142,42 +134,15 @@ export function getGrandPrixCircleRanking(
 	);
 }
 
-export function assignGrandPrixRanks<T extends RankingInput>(
-	rankings: readonly T[],
-): Array<T & { rank: number }> {
-	const sorted = [...rankings].sort(
-		(left, right) =>
-			right.point - left.point || left.id.localeCompare(right.id),
-	);
-	let previousPoint: number | undefined;
-	let previousRank = 0;
-	return sorted.map((ranking, index) => {
-		const rank =
-			ranking.point === previousPoint && previousRank > 0
-				? previousRank
-				: index + 1;
-		previousPoint = ranking.point;
-		previousRank = rank;
-		return { ...ranking, rank };
-	});
-}
-
 function createCircleRanking(
-	state: Pick<ServerState, 'userLives'>,
-	grandPrixId: number,
+	scores: ReadonlyMap<string, { score: number }>,
 	circle: CircleState,
-	master: GrandPrixRankingMaster,
 ): GrandPrixCircleRankingState | undefined {
 	const memberRankings = assignGrandPrixRanks(
 		circle.members
 			.map((member) => ({
 				id: member.playerId,
-				point: getGrandPrixRankingScoreSource(
-					state,
-					grandPrixId,
-					member.playerId,
-					master,
-				).point,
+				point: scores.get(member.playerId)?.score ?? 0,
 			}))
 			.filter((ranking) => ranking.point > 0),
 	).map((ranking) => ({

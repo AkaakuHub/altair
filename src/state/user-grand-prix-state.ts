@@ -1,13 +1,17 @@
+import { jstGameDate } from '../master-data/master-time.ts';
 import type { EntityIdentityFingerprint } from './entity-provenance.ts';
 import { isSameEntityIdentity } from './entity-provenance.ts';
 import { isArrayOf, isRecord } from './json-state-utils.ts';
 import { findCompatibleMasterBoundProgress } from './master-bound-progress.ts';
+import { isQuestScoreText } from './user-current-quest-live-state.ts';
 
 export type GrandPrixStageProgressState = {
 	stageId: number;
 	sourceMasterReleaseId?: string;
 	identityFingerprint?: EntityIdentityFingerprint;
 	highScore: number;
+	highScoreText?: string;
+	playDate?: string;
 	dailyBestScore: number;
 	playCount: number;
 };
@@ -39,10 +43,17 @@ export function ensureUserGrandPrixState(
 	return grandPrix;
 }
 
+function onGameDay(progress: GrandPrixStageProgressState, day: string) {
+	if (progress.playDate === undefined || progress.playDate === day)
+		return progress;
+	return { ...progress, dailyBestScore: 0, playCount: 0 };
+}
+
 export function findGrandPrixStageProgress(
 	grandPrix: UserGrandPrixState,
 	stageId: number,
 	identityFingerprint?: EntityIdentityFingerprint,
+	day = jstGameDate(new Date()),
 ): GrandPrixStageProgressState {
 	if (identityFingerprint !== undefined) {
 		const compatible = findCompatibleMasterBoundProgress(
@@ -50,13 +61,13 @@ export function findGrandPrixStageProgress(
 			(progress) => progress.stageId === stageId,
 			identityFingerprint,
 		);
-		if (compatible !== undefined) return compatible;
+		if (compatible !== undefined) return onGameDay(compatible, day);
 	}
 	const existing = grandPrix.stageProgressList.find(
 		(progress) => progress.stageId === stageId,
 	);
 	if (existing) {
-		return existing;
+		return onGameDay(existing, day);
 	}
 	return {
 		stageId,
@@ -73,17 +84,27 @@ export function recordGrandPrixStageResult(
 	dailyScore: number,
 	identityFingerprint?: EntityIdentityFingerprint,
 	sourceMasterReleaseId?: string,
+	scoreText?: string,
+	day = jstGameDate(new Date()),
 ): GrandPrixStageProgressState {
 	const current = findGrandPrixStageProgress(
 		grandPrix,
 		stageId,
 		identityFingerprint,
+		day,
 	);
+	const highScoreText =
+		BigInt(scoreText ?? score) >
+		BigInt(current.highScoreText ?? current.highScore)
+			? scoreText
+			: current.highScoreText;
 	const next = {
 		stageId,
 		...(sourceMasterReleaseId === undefined ? {} : { sourceMasterReleaseId }),
 		...(identityFingerprint === undefined ? {} : { identityFingerprint }),
 		highScore: Math.max(current.highScore, score),
+		...(highScoreText === undefined ? {} : { highScoreText }),
+		playDate: day,
 		dailyBestScore: Math.max(current.dailyBestScore, dailyScore),
 		playCount: current.playCount + 1,
 	};
@@ -129,6 +150,9 @@ function isGrandPrixStageProgressState(
 				typeof value.identityFingerprint.domain === 'string' &&
 				typeof value.identityFingerprint.value === 'string')) &&
 		typeof value.highScore === 'number' &&
+		(value.highScoreText === undefined ||
+			isQuestScoreText(value.highScore, value.highScoreText)) &&
+		(value.playDate === undefined || typeof value.playDate === 'string') &&
 		typeof value.dailyBestScore === 'number' &&
 		typeof value.playCount === 'number'
 	);

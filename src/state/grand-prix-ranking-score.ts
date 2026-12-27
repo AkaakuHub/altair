@@ -1,3 +1,7 @@
+import {
+	assignGrandPrixRanks,
+	grandPrixDailyScore,
+} from '../domain/grand-prix-ranking.ts';
 import type { GrandPrixRankingMaster } from './grand-prix-ranking-definition.ts';
 import { findRhythmGameGrandPrixSeriesProgress } from './rhythm-game-grand-prix-series-progress.ts';
 import { findGrandPrixStageProgress } from './user-grand-prix-state.ts';
@@ -9,47 +13,55 @@ type GrandPrixRankingProgressState = {
 	>;
 };
 
-type GrandPrixRankingScoreSource = {
-	point: number;
+type Live = GrandPrixRankingProgressState['userLives'][number];
+type Ranking = ReturnType<typeof grandPrixDailyScore> & { point: number };
+type Daily = {
+	score: number;
 	contentsType: 1 | 2;
+	school?: Ranking;
+	rhythm?: Ranking;
 };
-
-export function getGrandPrixRankingScoreSource(
+export function grandPrixDailyRankings(
 	state: GrandPrixRankingProgressState,
 	grandPrixId: number,
-	playerId: string,
 	master: GrandPrixRankingMaster,
-): GrandPrixRankingScoreSource {
-	const schoolStagePoint = calculateSchoolStageGrandPrixPoint(
-		state,
-		grandPrixId,
-		playerId,
-		master,
-	);
-	const rhythmGamePoint = calculateRhythmGameGrandPrixPoint(
-		state,
-		grandPrixId,
-		playerId,
-		master,
-	);
-	if (rhythmGamePoint > schoolStagePoint) {
-		return { point: rhythmGamePoint, contentsType: 2 };
+) {
+	const result = new Map<string, Daily>();
+	for (const mode of ['school', 'rhythm'] as const) {
+		const calculate =
+			mode === 'school'
+				? calculateSchoolStageGrandPrixPoint
+				: calculateRhythmGameGrandPrixPoint;
+		const ranks = assignGrandPrixRanks(
+			state.userLives
+				.map((live) => ({
+					id: live.playerId,
+					point: calculate(live, grandPrixId, master),
+				}))
+				.filter((row) => row.point > 0),
+		);
+		for (const row of ranks) {
+			const value = grandPrixDailyScore(row.rank, ranks.length);
+			const daily: Daily = result.get(row.id) ?? { score: 0, contentsType: 1 };
+			daily[mode] = { ...value, point: row.point };
+			if (value.score > daily.score) {
+				daily.score = value.score;
+				daily.contentsType = mode === 'school' ? 1 : 2;
+			}
+			result.set(row.id, daily);
+		}
 	}
-	return {
-		point: schoolStagePoint,
-		contentsType: schoolStagePoint > 0 ? 1 : 2,
-	};
+	return result;
 }
 
 function calculateSchoolStageGrandPrixPoint(
-	state: GrandPrixRankingProgressState,
+	live: Live,
 	grandPrixId: number,
-	playerId: string,
 	master: GrandPrixRankingMaster,
 ): number {
-	const grandPrix = state.userLives
-		.find((live) => live.playerId === playerId)
-		?.grandPrixes.find((current) => current.grandPrixId === grandPrixId);
+	const grandPrix = live.grandPrixes.find(
+		(current) => current.grandPrixId === grandPrixId,
+	);
 	if (grandPrix === undefined) return 0;
 	return master.schoolStageSeries.reduce((total, series) => {
 		const seriesPoint = series.stageIds.reduce((max, stageId) => {
@@ -65,16 +77,13 @@ function calculateSchoolStageGrandPrixPoint(
 }
 
 function calculateRhythmGameGrandPrixPoint(
-	state: GrandPrixRankingProgressState,
+	live: Live,
 	grandPrixId: number,
-	playerId: string,
 	master: GrandPrixRankingMaster,
 ): number {
-	const grandPrix = state.userLives
-		.find((live) => live.playerId === playerId)
-		?.rhythmGameGrandPrixes.find(
-			(current) => current.grandPrixId === grandPrixId,
-		);
+	const grandPrix = live.rhythmGameGrandPrixes.find(
+		(current) => current.grandPrixId === grandPrixId,
+	);
 	if (grandPrix === undefined) return 0;
 	return master.rhythmGameSeriesIds.reduce((total, seriesId) => {
 		const progress = findRhythmGameGrandPrixSeriesProgress(

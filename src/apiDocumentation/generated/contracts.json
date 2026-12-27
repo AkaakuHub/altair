@@ -8322,7 +8322,7 @@
     "QuestLiveSettingUpdateRequest.375b0102": {
       "$ref": "#/components/schemas/QuestLiveSettingUpdateRequest"
     },
-    "QuestResultResponse.bc6cbb73": {
+    "QuestResultResponse.9fd86d3f": {
       "$ref": "#/components/schemas/QuestResultResponse"
     },
     "QuestSkipRequest.4c5e808e": {
@@ -9785,126 +9785,10 @@
         "within_guild_ranking"
       ]
     },
-    "GrandPrixStageSelectResponse.2b47f8b1": {
-      "type": "object",
-      "properties": {
-        "daily_total_point": {
-          "type": "number"
-        },
-        "best_point": {
-          "type": "number"
-        },
-        "stages": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "quest_id": {
-                "type": "number"
-              },
-              "daily_stage_id": {
-                "type": "number"
-              },
-              "daily_point": {
-                "type": "number"
-              },
-              "daily_music_id": {
-                "type": "number"
-              },
-              "daily_rank": {
-                "type": "number"
-              },
-              "high_score": {
-                "type": "number"
-              },
-              "high_score_rank": {
-                "type": "number"
-              },
-              "is_lock": {
-                "type": "boolean"
-              },
-              "playable_count": {
-                "type": "number"
-              },
-              "play_count": {
-                "type": "number"
-              },
-              "play_count_bonus_value": {
-                "type": "number",
-                "default": 10000
-              }
-            },
-            "required": [
-              "daily_music_id",
-              "daily_point",
-              "daily_rank",
-              "daily_stage_id",
-              "high_score",
-              "high_score_rank",
-              "is_lock",
-              "play_count",
-              "play_count_bonus_value",
-              "playable_count",
-              "quest_id"
-            ]
-          }
-        },
-        "stage_ranking_info_list": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "quest_id": {
-                "type": "number",
-                "const": 0
-              },
-              "rank_display_type": {
-                "type": "number"
-              },
-              "rank": {
-                "type": "number"
-              },
-              "point": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "point",
-              "quest_id",
-              "rank",
-              "rank_display_type"
-            ]
-          }
-        },
-        "predicated_ranking_score_info": {
-          "type": "object",
-          "properties": {
-            "ranking_score": {
-              "type": "number"
-            },
-            "contents_type": {
-              "enum": [
-                1,
-                2
-              ],
-              "type": "number"
-            }
-          },
-          "required": [
-            "contents_type",
-            "ranking_score"
-          ]
-        }
-      },
-      "required": [
-        "best_point",
-        "daily_total_point",
-        "predicated_ranking_score_info",
-        "stage_ranking_info_list",
-        "stages"
-      ]
+    "GrandPrixStageSelectResponse.4c3f8143": {
+      "$ref": "#/components/schemas/GrandPrixStageSelectResponse"
     },
-    "GrandPrixStageListResponse.7b677f1d": {
+    "GrandPrixStageListResponse.19b5225b": {
       "type": "object",
       "properties": {
         "stage_list": {
@@ -9916,8 +9800,7 @@
                 "type": "number"
               },
               "play_count_bonus_value": {
-                "type": "number",
-                "default": 10000
+                "type": "number"
               },
               "stage_id": {
                 "type": "number"
@@ -9947,7 +9830,7 @@
         "stage_list"
       ]
     },
-    "GrandPrixStageDataResponse.ea251257": {
+    "GrandPrixStageDataResponse.93f92614": {
       "type": "object",
       "properties": {
         "stage_name": {
@@ -9968,8 +9851,7 @@
           "type": "number"
         },
         "play_count_bonus_value": {
-          "type": "number",
-          "default": 10000
+          "type": "number"
         },
         "skip_guarantee_point": {
           "type": "number",
@@ -10151,139 +10033,8 @@
         "get_point_histories"
       ]
     },
-    "GrandPrixResultResponse.7d6231f2": {
-      "type": "object",
-      "properties": {
-        "quest_live_type": {
-          "type": "number",
-          "default": 6
-        },
-        "stage_id": {
-          "type": "number"
-        },
-        "quest_result": {
-          "type": "boolean",
-          "default": true
-        },
-        "result_love": {
-          "type": "number"
-        },
-        "best_love": {
-          "type": "number"
-        },
-        "before_best_love": {
-          "type": "number"
-        },
-        "add_style_point": {
-          "type": "number",
-          "default": 0
-        },
-        "is_challenge_mode": {
-          "type": "boolean",
-          "default": false
-        },
-        "music_id": {
-          "type": "number"
-        },
-        "reward_list": {
-          "type": "array",
-          "minItems": 0,
-          "maxItems": 0
-        },
-        "play_report": {
-          "type": "string"
-        },
-        "mastary_level_before": {
-          "type": "number"
-        },
-        "mastary_level_after": {
-          "type": "number"
-        },
-        "mastary_level_experience": {
-          "type": "number",
-          "default": 0
-        },
-        "mastary_level_total_experience_before": {
-          "type": "number",
-          "default": 0
-        },
-        "first_clear_flag": {
-          "type": "boolean",
-          "default": false
-        },
-        "first_complete_clear_flag": {
-          "type": "boolean",
-          "default": false
-        },
-        "is_limit_over_style_point": {
-          "type": "boolean",
-          "default": false
-        },
-        "daily_score": {
-          "type": "number"
-        },
-        "before_high_score": {
-          "type": "number"
-        },
-        "is_rehearsal": {
-          "type": "boolean"
-        },
-        "is_guarantee": {
-          "type": "boolean",
-          "default": false
-        },
-        "point_bonus_list": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "target_type": {
-                "type": "number"
-              },
-              "target_detail": {
-                "type": "number"
-              },
-              "target_num": {
-                "type": "number"
-              },
-              "bonus_value": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "bonus_value",
-              "target_detail",
-              "target_num",
-              "target_type"
-            ]
-          }
-        }
-      },
-      "required": [
-        "add_style_point",
-        "before_best_love",
-        "before_high_score",
-        "best_love",
-        "daily_score",
-        "first_clear_flag",
-        "first_complete_clear_flag",
-        "is_challenge_mode",
-        "is_guarantee",
-        "is_limit_over_style_point",
-        "is_rehearsal",
-        "mastary_level_after",
-        "mastary_level_before",
-        "mastary_level_experience",
-        "mastary_level_total_experience_before",
-        "music_id",
-        "play_report",
-        "point_bonus_list",
-        "quest_live_type",
-        "quest_result",
-        "result_love",
-        "reward_list",
-        "stage_id"
-      ]
+    "GrandPrixResultResponse.dfdbe9b5": {
+      "$ref": "#/components/schemas/GrandPrixResultResponse"
     },
     "MusicLearningSelectResponse.1dae6fed": {
       "type": "object",
@@ -16200,8 +15951,7 @@
           "type": "object",
           "properties": {
             "quest_live_type": {
-              "type": "number",
-              "default": 6
+              "type": "number"
             },
             "stage_id": {
               "type": "number"
@@ -16220,12 +15970,10 @@
               "type": "number"
             },
             "add_style_point": {
-              "type": "number",
-              "default": 0
+              "type": "number"
             },
             "is_challenge_mode": {
-              "type": "boolean",
-              "default": false
+              "type": "boolean"
             },
             "music_id": {
               "type": "number"
@@ -16239,10 +15987,12 @@
               "type": "string"
             },
             "mastary_level_before": {
-              "type": "number"
+              "type": "number",
+              "default": 1
             },
             "mastary_level_after": {
-              "type": "number"
+              "type": "number",
+              "default": 1
             },
             "mastary_level_experience": {
               "type": "number",
@@ -16253,76 +16003,30 @@
               "default": 0
             },
             "first_clear_flag": {
-              "type": "boolean",
-              "default": false
+              "type": "boolean"
             },
             "first_complete_clear_flag": {
-              "type": "boolean",
-              "default": false
+              "type": "boolean"
             },
             "is_limit_over_style_point": {
               "type": "boolean",
               "default": false
-            },
-            "daily_score": {
-              "type": "number"
-            },
-            "before_high_score": {
-              "type": "number"
-            },
-            "is_rehearsal": {
-              "type": "boolean"
-            },
-            "is_guarantee": {
-              "type": "boolean",
-              "default": false
-            },
-            "point_bonus_list": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "target_type": {
-                    "type": "number"
-                  },
-                  "target_detail": {
-                    "type": "number"
-                  },
-                  "target_num": {
-                    "type": "number"
-                  },
-                  "bonus_value": {
-                    "type": "number"
-                  }
-                },
-                "required": [
-                  "bonus_value",
-                  "target_detail",
-                  "target_num",
-                  "target_type"
-                ]
-              }
             }
           },
           "required": [
             "add_style_point",
             "before_best_love",
-            "before_high_score",
             "best_love",
-            "daily_score",
             "first_clear_flag",
             "first_complete_clear_flag",
             "is_challenge_mode",
-            "is_guarantee",
             "is_limit_over_style_point",
-            "is_rehearsal",
             "mastary_level_after",
             "mastary_level_before",
             "mastary_level_experience",
             "mastary_level_total_experience_before",
             "music_id",
             "play_report",
-            "point_bonus_list",
             "quest_live_type",
             "quest_result",
             "result_love",
@@ -16331,92 +16035,133 @@
           ]
         },
         {
-          "type": "object",
-          "properties": {
-            "quest_live_type": {
-              "type": "number"
-            },
-            "stage_id": {
-              "type": "number"
-            },
-            "quest_result": {
-              "type": "boolean",
-              "default": true
-            },
-            "result_love": {
-              "type": "number"
-            },
-            "best_love": {
-              "type": "number"
-            },
-            "before_best_love": {
-              "type": "number"
-            },
-            "add_style_point": {
-              "type": "number"
-            },
-            "is_challenge_mode": {
-              "type": "boolean"
-            },
-            "music_id": {
-              "type": "number"
-            },
-            "reward_list": {
-              "type": "array",
-              "minItems": 0,
-              "maxItems": 0
-            },
-            "play_report": {
-              "type": "string"
-            },
-            "mastary_level_before": {
-              "type": "number",
-              "default": 1
-            },
-            "mastary_level_after": {
-              "type": "number",
-              "default": 1
-            },
-            "mastary_level_experience": {
-              "type": "number",
-              "default": 0
-            },
-            "mastary_level_total_experience_before": {
-              "type": "number",
-              "default": 0
-            },
-            "first_clear_flag": {
-              "type": "boolean"
-            },
-            "first_complete_clear_flag": {
-              "type": "boolean"
-            },
-            "is_limit_over_style_point": {
-              "type": "boolean",
-              "default": false
-            }
-          },
-          "required": [
-            "add_style_point",
-            "before_best_love",
-            "best_love",
-            "first_clear_flag",
-            "first_complete_clear_flag",
-            "is_challenge_mode",
-            "is_limit_over_style_point",
-            "mastary_level_after",
-            "mastary_level_before",
-            "mastary_level_experience",
-            "mastary_level_total_experience_before",
-            "music_id",
-            "play_report",
-            "quest_live_type",
-            "quest_result",
-            "result_love",
-            "reward_list",
-            "stage_id"
-          ]
+          "$ref": "#/components/schemas/GrandPrixResultResponse"
         }
+      ]
+    },
+    "GrandPrixResultResponse": {
+      "type": "object",
+      "properties": {
+        "quest_live_type": {
+          "type": "number"
+        },
+        "stage_id": {
+          "type": "number"
+        },
+        "quest_result": {
+          "type": "boolean"
+        },
+        "result_love": {
+          "type": "number"
+        },
+        "best_love": {
+          "type": "number"
+        },
+        "before_best_love": {
+          "type": "number"
+        },
+        "add_style_point": {
+          "type": "number"
+        },
+        "is_challenge_mode": {
+          "type": "boolean"
+        },
+        "music_id": {
+          "type": "number"
+        },
+        "reward_list": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "play_report": {
+          "type": "string"
+        },
+        "mastary_level_before": {
+          "type": "number"
+        },
+        "mastary_level_after": {
+          "type": "number"
+        },
+        "mastary_level_experience": {
+          "type": "number"
+        },
+        "mastary_level_total_experience_before": {
+          "type": "number"
+        },
+        "first_clear_flag": {
+          "type": "boolean"
+        },
+        "first_complete_clear_flag": {
+          "type": "boolean"
+        },
+        "is_limit_over_style_point": {
+          "type": "boolean"
+        },
+        "daily_score": {
+          "type": "number"
+        },
+        "before_high_score": {
+          "type": "number"
+        },
+        "is_rehearsal": {
+          "type": "boolean"
+        },
+        "is_guarantee": {
+          "type": "boolean"
+        },
+        "point_bonus_list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target_type": {
+                "type": "number",
+                "default": 3
+              },
+              "target_detail": {
+                "type": "number"
+              },
+              "target_num": {
+                "type": "number"
+              },
+              "bonus_value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "bonus_value",
+              "target_detail",
+              "target_num",
+              "target_type"
+            ]
+          }
+        }
+      },
+      "required": [
+        "add_style_point",
+        "before_best_love",
+        "before_high_score",
+        "best_love",
+        "daily_score",
+        "first_clear_flag",
+        "first_complete_clear_flag",
+        "is_challenge_mode",
+        "is_guarantee",
+        "is_limit_over_style_point",
+        "is_rehearsal",
+        "mastary_level_after",
+        "mastary_level_before",
+        "mastary_level_experience",
+        "mastary_level_total_experience_before",
+        "music_id",
+        "play_report",
+        "point_bonus_list",
+        "quest_live_type",
+        "quest_result",
+        "result_love",
+        "reward_list",
+        "stage_id"
       ]
     },
     "StandardQuestStageDataRequest": {
@@ -16469,6 +16214,127 @@
             "grade_add_skills_id"
           ]
         }
+      ]
+    },
+    "GrandPrixStageSelectResponse": {
+      "type": "object",
+      "properties": {
+        "daily_total_point": {
+          "type": "number"
+        },
+        "best_point": {
+          "type": "number"
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/_high_score_number_quest_id_number_daily_stage_id_number_daily_point_number_daily_music_id_number_daily_rank_number_high_score_rank_number_is_lock_boolean_playable_count_number_play_count_number_play_count_bonus_value_number__"
+          }
+        },
+        "stage_ranking_info_list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quest_id": {
+                "type": "number",
+                "default": 0
+              },
+              "rank_display_type": {
+                "type": "number"
+              },
+              "rank": {
+                "type": "number"
+              },
+              "point": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "point",
+              "quest_id",
+              "rank",
+              "rank_display_type"
+            ]
+          }
+        },
+        "predicated_ranking_score_info": {
+          "type": "object",
+          "properties": {
+            "ranking_score": {
+              "type": "number"
+            },
+            "contents_type": {
+              "enum": [
+                1,
+                2
+              ],
+              "type": "number"
+            }
+          },
+          "required": [
+            "contents_type",
+            "ranking_score"
+          ]
+        }
+      },
+      "required": [
+        "best_point",
+        "daily_total_point",
+        "predicated_ranking_score_info",
+        "stage_ranking_info_list",
+        "stages"
+      ]
+    },
+    "_high_score_number_quest_id_number_daily_stage_id_number_daily_point_number_daily_music_id_number_daily_rank_number_high_score_rank_number_is_lock_boolean_playable_count_number_play_count_number_play_count_bonus_value_number__": {
+      "type": "object",
+      "properties": {
+        "high_score": {
+          "type": "number"
+        },
+        "quest_id": {
+          "type": "number"
+        },
+        "daily_stage_id": {
+          "type": "number"
+        },
+        "daily_point": {
+          "type": "number"
+        },
+        "daily_music_id": {
+          "type": "number"
+        },
+        "daily_rank": {
+          "type": "number"
+        },
+        "high_score_rank": {
+          "type": "number"
+        },
+        "is_lock": {
+          "type": "boolean"
+        },
+        "playable_count": {
+          "type": "number"
+        },
+        "play_count": {
+          "type": "number"
+        },
+        "play_count_bonus_value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "daily_music_id",
+        "daily_point",
+        "daily_rank",
+        "daily_stage_id",
+        "high_score",
+        "high_score_rank",
+        "is_lock",
+        "play_count",
+        "play_count_bonus_value",
+        "playable_count",
+        "quest_id"
       ]
     },
     "RhythmGameGrandPrixTopResponse": {
@@ -18389,7 +18255,7 @@
       "method": "post",
       "path": "/v1/out_quest_live/get_result",
       "requestSchema": "QuestLiveIdRequest.2b55b262",
-      "responseSchema": "QuestResultResponse.bc6cbb73",
+      "responseSchema": "QuestResultResponse.9fd86d3f",
       "requiresSession": true
     },
     {
@@ -18550,21 +18416,21 @@
       "method": "post",
       "path": "/v1/out_quest_live/grand_prix/get_stage_select",
       "requestSchema": "GrandPrixScopeRequest.e71b11a5",
-      "responseSchema": "GrandPrixStageSelectResponse.2b47f8b1",
+      "responseSchema": "GrandPrixStageSelectResponse.4c3f8143",
       "requiresSession": true
     },
     {
       "method": "post",
       "path": "/v1/out_quest_live/grand_prix/get_stage_list",
       "requestSchema": "QuestIdRequest.c2410480",
-      "responseSchema": "GrandPrixStageListResponse.7b677f1d",
+      "responseSchema": "GrandPrixStageListResponse.19b5225b",
       "requiresSession": true
     },
     {
       "method": "post",
       "path": "/v1/out_quest_live/grand_prix/get_stage_data",
       "requestSchema": "QuestStageIdRequest.ba7a9664",
-      "responseSchema": "GrandPrixStageDataResponse.ea251257",
+      "responseSchema": "GrandPrixStageDataResponse.93f92614",
       "requiresSession": true
     },
     {
@@ -18585,7 +18451,7 @@
       "method": "post",
       "path": "/v1/out_quest_live/grand_prix/get_result",
       "requestSchema": "QuestLiveIdRequest.2b55b262",
-      "responseSchema": "GrandPrixResultResponse.7d6231f2",
+      "responseSchema": "GrandPrixResultResponse.dfdbe9b5",
       "requiresSession": true
     },
     {

@@ -1,28 +1,38 @@
 import type { Database } from 'bun:sqlite';
 import { applyGrandPrixResultProgress } from '../../application/grand-prix-result-progress.ts';
+import {
+	grandPrixPlayBonus,
+	grandPrixStageBonuses,
+} from '../../domain/grand-prix-point-calculation.ts';
+import { grandPrixClearStatus } from '../../master-data/grand-prix-stage-rules.ts';
+import { musicSingerIds } from '../../master-data/music-singers.ts';
 import { getGrandPrixQuestStageIdentityFingerprint } from '../../master-data/quest-stage-identity.ts';
 import type { GrandPrixRuntimeState } from '../../server-state-schema.ts';
 import { isGrandPrixPlayable } from '../../state/grand-prix-runtime-status.ts';
+import { isJsonObject } from '../../state/json-state-utils.ts';
+import type { UserCardCollectionState } from '../../state/user-card-aggregate-state.ts';
 import type { UserCurrentQuestLiveState } from '../../state/user-current-quest-live-state.ts';
 import {
 	findGrandPrixStageProgress,
 	type UserGrandPrixState,
 } from '../../state/user-grand-prix-state.ts';
-import { createGrandPrixPointBonusListFromDatabase } from './grand-prix-point-bonus.ts';
 import {
-	calculateGrandPrixDailyScore,
-	playReportCardBonusTargets,
-} from './grand-prix-result-calculation.ts';
+	calculateGrandPrixScorePoint,
+	createGrandPrixPointBonusListFromDatabase,
+} from './grand-prix-point-bonus.ts';
+import { grandPrixMainCards } from './grand-prix-result-calculation.ts';
 import {
 	findGrandPrixStageMusicId,
 	findGrandPrixStageRank,
 	getGrandPrixQuestStageIds,
+	grandPrixScoreRule,
 } from './grand-prix-result-master-query.ts';
 
 export function getGrandPrixResult(
 	database: Database,
 	grandPrix: UserGrandPrixState,
 	currentQuestLive: UserCurrentQuestLiveState,
+	cards: UserCardCollectionState | undefined,
 ) {
 	const stageId = currentQuestLive.stageId;
 	const score = currentQuestLive.score;
@@ -30,36 +40,67 @@ export function getGrandPrixResult(
 		database,
 		stageId,
 	);
-	const pointBonusList = grandPrixPointBonusList(
+	const rule = grandPrixScoreRule(database, stageId);
+	const series = getGrandPrixQuestStageIds(
 		database,
-		grandPrix.grandPrixId,
-		currentQuestLive,
+		rule.grand_prix_series_id,
+	).map((id) => findGrandPrixStageProgress(grandPrix, id));
+	const singers = musicSingerIds(currentQuestLive.musicId);
+	const targets = grandPrixMainCards(
+		database,
+		currentQuestLive.deckData,
+		cards,
+		singers,
 	);
-	const dailyScore = calculateGrandPrixDailyScore(
+	const pointBonusList = [
+		...createGrandPrixPointBonusListFromDatabase(
+			database,
+			grandPrix.grandPrixId,
+			targets,
+		),
+		...grandPrixStageBonuses({
+			rank: rule.quest_rank,
+			stars: grandPrixClearStatus(rule.quest_rank, score),
+			singers: singers.length,
+			attempt: currentQuestLive.isRehearsal
+				? 1
+				: series.reduce((n, s) => n + s.playCount, 1),
+			startTime: rule.start_time,
+			unlimited: rule.play_limit_count === 0,
+		}),
+	];
+	const scoreValue =
 		currentQuestLive.score2 === undefined
 			? score
-			: BigInt(currentQuestLive.score2),
-		pointBonusList,
-	);
+			: BigInt(currentQuestLive.score2);
+	const dailyScore = calculateGrandPrixScorePoint(scoreValue, pointBonusList);
+	const resultLove = loveJson(scoreValue);
 	const progressBefore = applyGrandPrixResultProgress({
 		grandPrix,
 		stageId,
 		score,
 		dailyScore,
+		...(currentQuestLive.score2 === undefined
+			? {}
+			: { scoreText: currentQuestLive.score2 }),
 		isRehearsal: currentQuestLive.isRehearsal === true,
 		...(identityFingerprint === undefined ? {} : { identityFingerprint }),
 		...(currentQuestLive.masterReleaseId === undefined
 			? {}
 			: { sourceMasterReleaseId: currentQuestLive.masterReleaseId }),
 	});
+	const previousLove = BigInt(
+		progressBefore.highScoreText ?? progressBefore.highScore,
+	);
 	return {
 		body: {
 			quest_live_type: 6,
 			stage_id: stageId,
 			quest_result: true,
-			result_love: score,
-			best_love: Math.max(score, progressBefore.highScore),
-			before_best_love: progressBefore.highScore,
+			result_love: resultLove,
+			best_love:
+				scoreValue >= previousLove ? resultLove : loveJson(previousLove),
+			before_best_love: loveJson(previousLove),
 			add_style_point: 0,
 			is_challenge_mode: false,
 			music_id: currentQuestLive.musicId,
@@ -73,25 +114,13 @@ export function getGrandPrixResult(
 			first_complete_clear_flag: false,
 			is_limit_over_style_point: false,
 			daily_score: dailyScore,
-			before_high_score: progressBefore.dailyBestScore,
+			before_high_score: Math.max(0, ...series.map((p) => p.dailyBestScore)),
 			is_rehearsal: currentQuestLive.isRehearsal ?? false,
 			is_guarantee: false,
 			point_bonus_list: pointBonusList,
 		},
 		statusCode: 200,
 	};
-}
-
-function grandPrixPointBonusList(
-	database: Database,
-	grandPrixId: number,
-	currentQuestLive: UserCurrentQuestLiveState,
-) {
-	return createGrandPrixPointBonusListFromDatabase(
-		database,
-		grandPrixId,
-		playReportCardBonusTargets(currentQuestLive.playReport),
-	);
 }
 
 export function grandPrixQuestSummary(
@@ -105,19 +134,24 @@ export function grandPrixQuestSummary(
 	const progressList = stageIds.map((stageId) =>
 		findGrandPrixStageProgress(grandPrix, stageId),
 	);
-	const highScore = Math.max(
-		0,
-		...progressList.map((progress) => progress.highScore),
+	const best = progressList.reduce<(typeof progressList)[number] | undefined>(
+		(current, row) =>
+			!current ||
+			BigInt(row.highScoreText ?? row.highScore) >
+				BigInt(current.highScoreText ?? current.highScore)
+				? row
+				: current,
+		undefined,
 	);
+	const highScore = BigInt(best?.highScoreText ?? best?.highScore ?? 0);
 	const dailyBest = [...progressList]
 		.sort((left, right) => right.dailyBestScore - left.dailyBestScore)
 		.find((progress) => progress.dailyBestScore > 0);
+	const playCount = progressList.reduce((n, s) => n + s.playCount, 0);
 	const dailyStageId = dailyBest?.stageId ?? 0;
 	const dailyRank =
 		dailyStageId > 0 ? findGrandPrixStageRank(database, dailyStageId) : 0;
-	const highScoreStageId = [...progressList]
-		.sort((left, right) => right.highScore - left.highScore)
-		.find((progress) => progress.highScore > 0)?.stageId;
+	const highScoreStageId = highScore > 0n ? best?.stageId : undefined;
 	const highScoreRank =
 		highScoreStageId === undefined
 			? 0
@@ -133,11 +167,8 @@ export function grandPrixQuestSummary(
 		high_score_rank: highScoreRank,
 		is_lock: !playable,
 		playable_count: playable ? runtime.dailyPlayableCount : 0,
-		play_count: progressList.reduce(
-			(sum, progress) => sum + progress.playCount,
-			0,
-		),
-		play_count_bonus_value: 10000,
+		play_count: playCount,
+		play_count_bonus_value: grandPrixPlayBonus(playCount + 1),
 	};
 }
 
@@ -151,4 +182,14 @@ export function grandPrixQuestPlayCount(
 			sum + findGrandPrixStageProgress(grandPrix, stageId).playCount,
 		0,
 	);
+}
+
+export function loveJson(value: number | bigint) {
+	if (typeof value === 'number' || value <= BigInt(Number.MAX_SAFE_INTEGER))
+		return Number(value);
+	if (!('rawJSON' in JSON) || typeof JSON.rawJSON !== 'function')
+		throw new Error('JSON.rawJSON');
+	const token: unknown = JSON.rawJSON(value.toString());
+	if (!isJsonObject(token)) throw new Error('Invalid LOVE');
+	return token;
 }

@@ -50,9 +50,19 @@ export type GrandPrixRankingResponse = NonNullable<
 export type GrandPrixHistoryResponse = NonNullable<
 	ReturnType<typeof getGrandPrixHistory>
 >['body'];
-export type GrandPrixStageSelectResponse = NonNullable<
-	ReturnType<typeof getGrandPrixStageSelect>
->['body'];
+type StageSelectBody = ReturnType<typeof getGrandPrixStageSelect>['body'];
+type StageRow = StageSelectBody['stages'][number];
+export type GrandPrixStageSelectResponse = {
+	[Key in keyof StageSelectBody]: Key extends 'best_point'
+		? number
+		: Key extends 'stages'
+			? Array<{
+					[Field in keyof StageRow]: Field extends 'high_score'
+						? number
+						: StageRow[Field];
+				}>
+			: StageSelectBody[Key];
+};
 export type GrandPrixStageListResponse = NonNullable<
 	ReturnType<typeof getGrandPrixStageList>
 >['body'];

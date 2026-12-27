@@ -6,7 +6,11 @@ import { numberField } from './json-utils.ts';
 
 export function setQuestStart(body: unknown, userLive: UserLiveState) {
 	const currentQuestLive = userLive.currentQuestLive;
-	if (!currentQuestLive || currentQuestLive.gradeResultPending)
+	if (
+		!currentQuestLive ||
+		currentQuestLive.gradeResultPending ||
+		currentQuestLive.grandPrixResultClaimed
+	)
 		return undefined;
 	const questLiveId = getStringField(body, 'quest_live_id');
 	if (questLiveId.length > 0) {
@@ -21,7 +25,8 @@ export function setQuestStart(body: unknown, userLive: UserLiveState) {
 
 export function setQuestFinish(body: unknown, userLive: UserLiveState) {
 	const currentQuestLive = userLive.currentQuestLive;
-	if (!currentQuestLive) return undefined;
+	if (!currentQuestLive || currentQuestLive.grandPrixResultClaimed)
+		return undefined;
 	const score = numberField(body, 'score');
 	const score2 = getStringField(body, 'score2');
 	if (

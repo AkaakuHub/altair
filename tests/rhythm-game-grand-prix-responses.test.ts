@@ -10,10 +10,7 @@ import {
 } from '../src/v1/active-master-database/rhythm-game-grand-prix-deck-request.ts';
 import { rhythmGameGrandPrixCardBonusTargets } from '../src/v1/active-master-database/rhythm-game-grand-prix-live-responses.ts';
 import { createRhythmGameGrandPrixDeckCardInfoList } from '../src/v1/active-master-database/rhythm-game-grand-prix-response-values.ts';
-import {
-	rhythmGameGrandPrixRankDisplayType,
-	rhythmGameGrandPrixStatus,
-} from '../src/v1/active-master-database/rhythm-game-grand-prix-top-response.ts';
+import { rhythmGameGrandPrixStatus } from '../src/v1/active-master-database/rhythm-game-grand-prix-top-response.ts';
 
 describe('rhythm game grand prix responses', () => {
 	test('deck response is ordered without mutating canonical state', () => {
@@ -182,9 +179,6 @@ describe('rhythm game grand prix responses', () => {
 		expect(rhythmGameGrandPrixStatus({ status: 0 })).toBe(4);
 		expect(rhythmGameGrandPrixStatus({ status: 1 })).toBe(1);
 		expect(rhythmGameGrandPrixStatus({ status: 2 })).toBe(2);
-		expect(rhythmGameGrandPrixRankDisplayType(0, 10)).toBe(1);
-		expect(rhythmGameGrandPrixRankDisplayType(100, 0)).toBe(2);
-		expect(rhythmGameGrandPrixRankDisplayType(100, 10)).toBe(4);
 	});
 
 	test('card bonus targets only include cards supported by the session master release', () => {
